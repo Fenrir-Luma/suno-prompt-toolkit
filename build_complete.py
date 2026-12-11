@@ -24,6 +24,8 @@ History, and why this builder no longer assembles from parts:
   and conductor commands. The version-5 builder is preserved as
   ``build_complete_v5.py`` in this same directory, and the last
   version-5 complete file as ``suno_toolkit_complete_v5.py``.
+  Version 7 (2026-12-11) wires the Rockstar module in as
+  Section 7 of the complete file; its markers are checked below.
   This script's job is the other half:
   verify it, then package it as the compressed ``suno_toolkit.pyz``
   (a zipapp: ``__main__.py`` calling the complete module's ``main``,
@@ -58,6 +60,8 @@ PYZ = ROOT / "suno_toolkit.pyz"
 # the v6 file and packaging must stop, not proceed.
 REQUIRED_MARKERS = (
     "SECTION 6: songcraft",
+    "SECTION 7: rockstar",
+    "def rockstar_main",
     "def craft_main",
     "def selftest",
     "cue_style",

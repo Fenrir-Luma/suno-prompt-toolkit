@@ -30,14 +30,26 @@ descriptors per cue, one effect or one voice per section, and gear anchors
 (a real amp, a real mic, a real drum kit) instead of generic adjectives.
 Specificity is the defence against generic Suno sounds.
 
+## Docs
+
+- [docs/getting-started.md](docs/getting-started.md) — install nothing,
+  build your first prompt, learn the workflow.
+- [docs/how-suno-turns-words-into-music.md](docs/how-suno-turns-words-into-music.md) —
+  what Suno has actually said about how prompts become music, what is
+  informed inference, and what is still unknown. Researched 2026-11-28.
+
 ## Files
 
 | File | What it is |
 |---|---|
 | `suno_toolkit_complete.py` | The whole toolkit in one file. The editable source of truth. |
-| `suno_toolkit_rockstar.py` | Standalone Rockstar module: 13 genre templates, song structures, album roles, setlist arcs. Not wired into the complete file yet — use it on its own. |
+| `suno_toolkit_rockstar.py` | Standalone Rockstar module: 13 genre templates, song structures, album roles, setlist arcs. Also wired into the complete file as Section 7 — use either. |
 | `build_complete.py` | Rebuilds the runnable `suno_toolkit.pyz` package from the complete file. |
+| `docs/` | Guides: getting started, and how Suno turns words into music. |
 | `examples/earworm-spec.json` | A finished track spec (pop rock, 124 BPM) to build and learn from. |
+| `examples/monolith-spec.json` | Doom/sludge metal instrumental (72 BPM, A minor). |
+| `examples/mudslide-spec.json` | Grunge metal instrumental (100 BPM, E minor drop D). |
+| `examples/mudslide-vocal-spec.json` | Same track with lyrics, male low half-spoken vocal. |
 
 ## Quickstart
 
@@ -62,8 +74,10 @@ code blocks for each Suno field (Style of Music, Exclude Styles, Lyrics),
 settings, notes, and validation — ready to copy-paste.
 
 Other commands: `compose`, `check`, `density`, `extras`, `voices`,
-`luma-demo`, `craft`, `selftest`. Run any command without arguments to see
-its usage.
+`luma-demo`, `craft`, `rockstar`, `selftest`. Run any command without arguments to see
+its usage. The Rockstar commands are `rockstar demo`, `rockstar genres`,
+and `rockstar spec --genre … --tempo …` — see
+[docs/getting-started.md](docs/getting-started.md).
 
 ## Rebuilding the package
 
@@ -81,8 +95,8 @@ This verifies the v6 markers in the complete file and rebuilds
 - Character voices (Angus, Umbra, Deacon, Ray, Len, Vex) are built the same
   way as everything else: a consistent vocal description, signature carrier,
   tempo, modes, and structure laws, repeated every track.
-- The Rockstar module is standalone. Wiring it into the complete file is a
-  separate step.
+- The Rockstar module is wired into the complete file as Section 7
+  (v7, 2026-12-11) and also ships standalone.
 
 ## License
 

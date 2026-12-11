@@ -1,0 +1,145 @@
+{
+  "title": "Monolith",
+  "genres": [
+    "doom metal"
+  ],
+  "tempo_bpm": 72,
+  "moods": [
+    "crushing"
+  ],
+  "vocal": "instrumental, guitar-led",
+  "instruments": [
+    "baritone guitar in drop A tuning crushes a slow massive riff through a Sunn Model T amp",
+    "distorted bass guitar drones a low root note through an Ampeg SVT, shaking the low end",
+    "massive drum kit pounds slow thunderous hits, huge toms, deep kick, crashing cymbals",
+    "guitar feedback howls and sustains between riffs",
+    "faint sub-bass drone hums underneath the entire track"
+  ],
+  "production": [
+    "crushing",
+    "massive",
+    "wide stereo field",
+    "low sub drone carries underneath the entire track",
+    "heavy analog saturation"
+  ],
+  "arrangement": "feedback drone intro, slow sludge riff enters, full crushing band, bass-led breakdown, guitar solo, final monolith riff, feedback outro",
+  "ending": "slow ending, feedback drone fades to nothing",
+  "exclude": [
+    "vocals",
+    "singing",
+    "choir",
+    "blast beats",
+    "double kick drums",
+    "fast tempos",
+    "synth",
+    "piano",
+    "clean pop",
+    "acoustic guitar"
+  ],
+  "delivery": "sung",
+  "conductor": true,
+  "unified": true,
+  "anchor": "Baritone guitar in drop A through a Sunn Model T amp; distorted bass through Ampeg SVT; massive slow drums; sub-bass drone underneath",
+  "spec_blocks": {
+    "mood": "crushing, massive, slow, monolithic, oppressive",
+    "key": "A minor, drop A tuning, low-register weight, minor-key dread, no resolution",
+    "tempo": "72 BPM, slow crushing pace, half-time feel, massive downbeats, no rush",
+    "structure": "feedback drone intro, slow riff, full crushing band, bass-led breakdown, guitar solo, final riff, feedback outro",
+    "instrumentation": "baritone guitar, Sunn Model T amp, distorted bass, Ampeg SVT, massive slow drums, sub-bass drone, guitar feedback",
+    "sound_design": "sustained feedback howl, crushing low riff, sub-bass rumble, thunderous toms, cymbal swells, amp saturation",
+    "dynamics": "drone alone, slow riff building, full band maximum, stripped bass breakdown, guitar solo peak, final riff bigger than everything before, feedback fading",
+    "production": "crushing massive mix, guitars front and centre, shaking low end, wide stereo field, heavy analog saturation, deliberate weight",
+    "cinematic_quality": "a stone monolith grinding into the earth, slow and unstoppable"
+  },
+  "settings": {
+    "variety": 0,
+    "style_influence": 75,
+    "weirdness": 25,
+    "max_mode": true
+  },
+  "sections": [
+    {
+      "header": "Intro",
+      "cue": [
+        "feedback drone alone",
+        "sustained howl",
+        "building"
+      ],
+      "commands": [
+        "Feedback enter, sustained howl"
+      ],
+      "mood": "ominous, slow"
+    },
+    {
+      "header": "Verse 1",
+      "cue": [
+        "slow crushing riff",
+        "massive downbeats",
+        "guitar-led"
+      ],
+      "commands": [
+        "Guitars enter, slow crushing riff",
+        "Bass enter, low drone"
+      ],
+      "mood": "crushing, heavy"
+    },
+    {
+      "header": "Chorus",
+      "cue": [
+        "full band",
+        "maximum weight",
+        "slow and massive"
+      ],
+      "commands": [
+        "All instruments, full power",
+        "Drums enter, thunderous hits"
+      ],
+      "mood": "maximum, crushing"
+    },
+    {
+      "header": "Breakdown",
+      "cue": [
+        "bass alone",
+        "slow groove",
+        "stripped back"
+      ],
+      "commands": [
+        "Guitars drop out",
+        "Drums half-time, heavy"
+      ],
+      "mood": "low, crushing"
+    },
+    {
+      "header": "Guitar Solo",
+      "cue": [
+        "guitar solo",
+        "sustained notes",
+        "feedback"
+      ],
+      "commands": [
+        "Guitar solo, slow sustained notes"
+      ],
+      "mood": "soaring, heavy"
+    },
+    {
+      "header": "Final Chorus",
+      "cue": [
+        "final riff",
+        "bigger",
+        "maximum weight"
+      ],
+      "commands": [
+        "All instruments, maximum power"
+      ],
+      "mood": "maximum, monolithic"
+    },
+    {
+      "header": "Outro",
+      "cue": [
+        "feedback drone",
+        "slowing",
+        "fades to nothing"
+      ]
+    }
+  ]
+}
