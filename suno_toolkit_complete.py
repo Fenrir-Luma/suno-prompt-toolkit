@@ -6192,6 +6192,11 @@ class PromptEngineSpec:
     # than a duet, e.g. "Trio: low male, female, high tenor". When
     # set, it replaces the auto [Duet: male and female] header.
     ensemble_header: str = ""
+    # Suno v6.1 duration (2026-12-17): the "describe your song"
+    # field accepts a track length. Accepts "3:45", total seconds
+    # (225), or {"minutes": 3, "seconds": 45}. Rendered at the very
+    # start of Style as "duration three minutes 45 seconds".
+    duration: object = None
 
     @classmethod
     def from_dict(cls, data: dict) -> "PromptEngineSpec":
@@ -6227,6 +6232,7 @@ class PromptEngineSpec:
             cue_style=("bracket" if str(data.get("cue_style", "paren")).strip().lower()
                        in ("bracket", "brackets") else "paren"),
             ensemble_header=str(data.get("ensemble_header", "")).strip(),
+            duration=data.get("duration"),
         )
 
 
@@ -6509,6 +6515,57 @@ def _engine_cue_line(section: PromptEngineSection, notes: list[str],
     return f"({kind}: {', '.join(descriptors)})"
 
 
+
+_MINUTE_WORDS = ["zero", "one", "two", "three", "four", "five", "six",
+                 "seven", "eight", "nine", "ten", "eleven", "twelve"]
+
+
+def _engine_duration_phrase(duration) -> str:
+    """Render a spec duration as Suno v6.1 Style text.
+
+    Accepts "3:45", total seconds (225 or "225"), or a dict with
+    minutes/seconds. Returns e.g. "duration three minutes 45
+    seconds", or "" when no usable duration was supplied. Minutes
+    are spelled out (Fenrir's format, 2026-12-17); seconds stay
+    numeric. A whole-minute length omits the seconds.
+    """
+    minutes = seconds = None
+    if isinstance(duration, dict):
+        minutes = duration.get("minutes")
+        seconds = duration.get("seconds", 0)
+    elif isinstance(duration, (int, float)):
+        minutes, seconds = divmod(int(duration), 60)
+    elif isinstance(duration, str) and duration.strip():
+        text = duration.strip()
+        if ":" in text:
+            m, _, sec = text.partition(":")
+            try:
+                minutes, seconds = int(m), int(sec)
+            except ValueError:
+                return ""
+        elif text.isdigit():
+            minutes, seconds = divmod(int(text), 60)
+        else:
+            return ""
+    if minutes is None:
+        return ""
+    try:
+        minutes, seconds = int(minutes), int(seconds or 0)
+    except (TypeError, ValueError):
+        return ""
+    if minutes < 0 or seconds < 0 or (minutes == 0 and seconds == 0):
+        return ""
+    minutes += seconds // 60
+    seconds %= 60
+    minute_word = (_MINUTE_WORDS[minutes] if minutes < len(_MINUTE_WORDS)
+                   else str(minutes))
+    minute_label = "minute" if minutes == 1 else "minutes"
+    phrase = f"duration {minute_word} {minute_label}"
+    if seconds:
+        phrase += f" {seconds} second" + ("s" if seconds != 1 else "")
+    return phrase
+
+
 def _engine_build_style(spec: PromptEngineSpec, notes: list[str],
                         soft_limit: int = ENGINE_STYLE_SOFT_LIMIT) -> str:
     """Style in Fenrir order, front-loaded, trimmed toward soft_limit."""
@@ -6547,6 +6604,10 @@ def _engine_build_style(spec: PromptEngineSpec, notes: list[str],
         bpm_text = f"{bpm:g} BPM"
         genre_tempo = f"{genre_tempo}, {bpm_text}" if genre_tempo else bpm_text
     parts: list[str] = []
+    # Part 0 (v6.1): duration first, never trimmed away.
+    duration_phrase = _engine_duration_phrase(spec.duration)
+    if duration_phrase:
+        parts.append(duration_phrase)
     if genre_tempo:
         parts.append(genre_tempo)
     # Part 2: Vocals.
@@ -9791,6 +9852,17 @@ def selftest() -> int:
     check("craft: no-chorus refrain at the end of each verse passes the title check",
           lambda: not [i for i in craft_check(story, title="I Still Hear the Bell").issues
                        if i.area == "Title"])
+    check("duration: 3:45 renders Fenrir format",
+          lambda: _engine_duration_phrase("3:45") == "duration three minutes 45 seconds")
+    check("duration: seconds and dict forms agree",
+          lambda: _engine_duration_phrase(225) == _engine_duration_phrase({"minutes": 3, "seconds": 45}))
+    check("duration: whole minutes omit seconds, empty stays empty",
+          lambda: _engine_duration_phrase("4:00") == "duration four minutes"
+          and _engine_duration_phrase(None) == "")
+    check("duration: leads the built Style",
+          lambda: build_prompt_engine({"title": "T", "genres": ["rock"],
+                                       "duration": "3:45", "sections": []}).style
+          .startswith("duration three minutes 45 seconds"))
     check("craft: instrumental lyrics skip lyric checks at no score cost",
           lambda: (lambda r: "skipped" in r.issues[0].message and r.score == 100)(
               craft_check("[Intro]\n(instrumental: piano)\n\n[Outro]\n(instrumental: full stop)\n\n[End]")))
