@@ -5,6 +5,12 @@ that actually sound like what you asked for. No install, no dependencies, no
 account, no connection to Suno — it builds the prompt text, you paste it into
 Suno Custom Mode.
 
+## Try it in your browser
+
+**[Open the Suno Prompt Studio](https://fenrir-luma.github.io/suno-prompt-toolkit/app/)** — no install, no account.
+
+Pick from 100 genres, 100 moods, and 100 exclusions; paste your own lyrics (kept word for word) or a theme; get copy-paste Style, Exclude Styles, and staged Lyrics blocks with a plain-language checker. The never-repeat shuffle rerolls the flavour while your genre, voice, tempo, and lyrics stay locked — fingerprinted, so the same prompt never comes back twice in a session.
+
 Built from two tools that grew up together:
 
 - **Luma Musician v2.0** — phase-based prompt generation across 25 genres.
@@ -46,6 +52,7 @@ Specificity is the defence against generic Suno sounds.
 | `suno_toolkit_rockstar.py` | Standalone Rockstar module: 13 genre templates, song structures, album roles, setlist arcs. Also wired into the complete file as Section 7 — use either. |
 | `build_complete.py` | Rebuilds the runnable `suno_toolkit.pyz` package from the complete file. |
 | `docs/` | Guides: getting started, and how Suno turns words into music. |
+| `docs/app/index.html` | The Suno Prompt Studio web app (live on GitHub Pages). |
 | `examples/earworm-spec.json` | A finished track spec (pop rock, 124 BPM) to build and learn from. |
 | `examples/monolith-spec.json` | Doom/sludge metal instrumental (72 BPM, A minor). |
 | `examples/mudslide-spec.json` | Grunge metal instrumental (100 BPM, E minor drop D). |

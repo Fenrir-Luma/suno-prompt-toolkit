@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>Suno Prompt App Concept</title>
+<title>Cyberwolf Fenrir — Suno Prompt Studio</title>
+<meta name="description" content="Pick a genre, mood and voice from libraries of 100 and get a paste-ready, checked Suno prompt — Style, Exclude and Lyrics, with a never-repeat shuffle. Free, no account." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,8 +37,11 @@
   .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .brand .mark{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
   .brand .mark b{color:var(--blue)} .brand .mark i{color:var(--pink);font-style:normal}
-  .concept-tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.08em;
-    background:var(--pink-soft);color:#a11c5c;border:1px solid #f6c3da;padding:3px 10px;border-radius:999px;text-transform:uppercase}
+  .repo-link{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.08em;
+    background:var(--pink-soft);color:#a11c5c;border:1px solid #f6c3da;padding:6px 12px;border-radius:999px;
+    text-transform:uppercase;text-decoration:none}
+  .repo-link:hover{border-color:var(--pink);background:#fff}
+  footer a{color:#173a9e;font-weight:600}
   h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.02em;
      font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.04;margin:18px 0 12px;max-width:16ch}
   h1 .hl-blue{color:var(--blue)} h1 .hl-pink{color:var(--pink)}
@@ -271,10 +275,10 @@
   <header>
     <div class="brand">
       <span class="mark"><b>Cyberwolf</b> <i>Fenrir</i> · Suno Prompt Studio</span>
-      <span class="concept-tag">Concept prototype</span>
+      <a class="repo-link" href="https://github.com/fenrir-luma/suno-prompt-toolkit#readme" target="_blank" rel="noopener">Toolkit &amp; README on GitHub ↗</a>
     </div>
     <h1>Pick a sound. Get a <span class="hl-blue">paste-ready</span> Suno prompt, <span class="hl-pink">checked</span> the Fenrir way.</h1>
-    <p class="lede">Your toolkit, turned into something anyone can use: choose a genre, a voice and a mood, and it builds the full unified format — <strong>Style, Exclude and Lyrics</strong> — with the duration leading, exclusions kept separate, and every field checked before you paste it into Suno. Browse libraries of <strong>100 genres, 100 moods and 100 exclusions</strong>, each in its own section. Shuffle the flavour as often as you like — <strong>it never generates the same prompt twice</strong>.</p>
+    <p class="lede">Choose a genre, a voice and a mood, and the studio builds the full Cyberwolf Fenrir format — <strong>Style, Exclude and Lyrics</strong> — with the duration leading, exclusions kept separate, and every field checked before you paste it into Suno. Browse libraries of <strong>100 genres, 100 moods and 100 exclusions</strong>, each in its own section. Shuffle the flavour as often as you like — <strong>it never generates the same prompt twice</strong>.</p>
     <ul class="spec-strip">
       <li>100 genres · 100 moods · 100 exclusions</li>
       <li>Style 500–750 chars</li>
@@ -462,7 +466,7 @@
           <div><dt>Repeats blocked</dt><dd id="statBlocked">0</dd></div>
           <div><dt>Current prompt fingerprint</dt><dd id="statFingerprint">—</dd></div>
         </dl>
-        <p class="shuffle-note">The fingerprint memory lasts for this session in the prototype. In the full app it would follow each person, so their prompts never repeat either.</p>
+        <p class="shuffle-note">The fingerprint memory lasts for this session — close or reload the page and it starts fresh.</p>
       </div>
 
       <div class="field-card">
@@ -511,30 +515,30 @@
     </section>
   </main>
 
-  <!-- ============ ROADMAP ============ -->
+  <!-- ============ THE METHOD ============ -->
   <section class="road">
-    <h2>Where this could go</h2>
-    <p class="sub">No decision needed today. This is the shape of it — you direct, it gets built, and each step only happens if the last one felt right.</p>
+    <h2>The method behind it</h2>
+    <p class="sub">This studio runs the Cyberwolf Fenrir Suno toolkit — a format built and tested track by track. Three rules do most of the work.</p>
     <div class="road-row">
       <span class="num">01</span>
-      <h3>Yours first</h3>
-      <p>A private studio for your own tracks: your format, your checker, your accent tests — one tap instead of a chat thread. Libraries of 100 genres, 100 moods and 100 exclusions sit one tap away without crowding the builder, and the never-repeat shuffle keeps even your own prompts fresh. If it never goes further, it still earns its keep.</p>
+      <h3>Duration first</h3>
+      <p>Your target length leads the Style field, spelled out where Suno listens for it, so the track lands near the length you asked for instead of wandering.</p>
     </div>
     <div class="road-row">
       <span class="num">02</span>
-      <h3>Share the toolkit</h3>
-      <p>Open it to the SpinQueue community and Suno creators generally. The method is the product — nobody else is offering duration-first staging with a plain-language checker.</p>
+      <h3>Exclusions stay separate</h3>
+      <p>What you don't want goes in Exclude Styles — never as negatives inside Style. Accents get anchored the same way, with competing accents excluded automatically.</p>
     </div>
     <div class="road-row">
       <span class="num">03</span>
-      <h3>Sell the extras</h3>
-      <p>Preset packs, genre packs, accent-test packs, custom builds for other artists. The free studio brings people in; your ear is what they would pay for.</p>
+      <h3>Checked before you paste</h3>
+      <p>Every field is scored and explained in plain language before it reaches Suno, and the never-repeat shuffle keeps each new draw a combination you haven't seen this session.</p>
     </div>
   </section>
 
   <footer>
-    <span>Cyberwolf Fenrir — Suno Prompt Studio</span>
-    <span>Concept build · your method, your call</span>
+    <span>Cyberwolf Fenrir — Suno Prompt Studio · free to use, no account</span>
+    <span>Open source (MIT) — <a href="https://github.com/fenrir-luma/suno-prompt-toolkit#readme" target="_blank" rel="noopener">toolkit &amp; README on GitHub ↗</a></span>
   </footer>
 </div>
 
@@ -1679,7 +1683,7 @@ function downloadMd(){
     " · repeats blocked: " + state.blocked +
     "\n- Combinations in the pools for this setup: " +
     combinationCount(inp).toLocaleString("en-CA") + "+\n" +
-    "\nBuilt with the Cyberwolf Fenrir Suno Prompt Studio (concept).\n";
+    "\nBuilt with the Cyberwolf Fenrir Suno Prompt Studio — https://fenrir-luma.github.io/suno-prompt-toolkit/app/\n";
   var blob = new Blob([md], {type:"text/markdown"});
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
