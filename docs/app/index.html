@@ -1,0 +1,1952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Suno Prompt App Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --ink:#10131c; --muted:#5a6072; --line:#e3e6ef;
+    --panel:#f7f8fc; --panel2:#eef1f9;
+    --blue:#2456e6; --blue-soft:#e4ebff; --pink:#e5488c; --pink-soft:#fde7f1;
+    --good:#12805c; --good-soft:#e2f4ec; --warn:#a85b00; --warn-soft:#fdf0dd;
+    --code-bg:#10131c; --code-ink:#e8ecf7;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,select,input,textarea{font:inherit}
+  button{cursor:pointer}
+  button,select,input:not([type="checkbox"]){min-height:2.5rem}
+  :focus-visible{outline:3px solid var(--blue); outline-offset:2px; border-radius:6px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px 96px}
+
+  /* ---------- header ---------- */
+  header{padding:34px 0 8px}
+  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand .mark{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .brand .mark b{color:var(--blue)} .brand .mark i{color:var(--pink);font-style:normal}
+  .concept-tag{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.08em;
+    background:var(--pink-soft);color:#a11c5c;border:1px solid #f6c3da;padding:3px 10px;border-radius:999px;text-transform:uppercase}
+  h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.02em;
+     font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.04;margin:18px 0 12px;max-width:16ch}
+  h1 .hl-blue{color:var(--blue)} h1 .hl-pink{color:var(--pink)}
+  .lede{font-size:1.08rem;color:var(--muted);max-width:58ch;margin:0 0 20px}
+  .lede strong{color:var(--ink)}
+  .spec-strip{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+  .spec-strip li{font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:500;
+    border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px}
+  .wave{display:block;width:100%;height:44px;margin:14px 0 4px}
+  .wave rect{fill:var(--blue)} .wave rect:nth-child(3n){fill:var(--pink)} .wave rect:nth-child(4n){fill:#c7d4f7}
+
+  /* ---------- layout ---------- */
+  .studio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin-top:22px}
+  @media (max-width:920px){.studio{grid-template-columns:minmax(0,1fr)}}
+  .col-head{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}
+  .col-head .step{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.8rem;color:#fff;
+    background:var(--ink);border-radius:8px;padding:3px 9px}
+  .col-head h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;margin:0;letter-spacing:-.01em}
+  .col-head p{margin:0;color:var(--muted);font-size:.9rem}
+
+  /* ---------- controls ---------- */
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .preset{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;
+    font-weight:600;font-size:.9rem;min-height:2.5rem;transition:border-color .15s,background .15s}
+  .preset:hover{border-color:var(--blue)}
+  .preset[aria-pressed="true"]{background:var(--blue-soft);border-color:var(--blue);color:#173a9e}
+  fieldset{border:0;margin:0 0 22px;padding:0}
+  legend,.flabel{font-weight:700;font-size:.92rem;margin-bottom:8px;display:block;padding:0}
+  .hint{font-size:.83rem;color:var(--muted);margin:-4px 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 13px;
+    font-weight:600;font-size:.9rem;min-height:2.5rem;transition:border-color .15s,background .15s}
+  .chip:hover{border-color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip.excl[aria-pressed="true"]{background:var(--pink);border-color:var(--pink)}
+
+  /* ---------- library launchers (main UI stays compact) ---------- */
+  .launch-card{display:block;width:100%;text-align:left;border:1.5px solid var(--line);
+    background:#fff;border-radius:16px;padding:14px 16px;min-height:3.6rem;
+    transition:border-color .15s,background .15s}
+  .launch-card:hover{border-color:var(--blue);background:var(--panel)}
+  .launch-row{display:flex;align-items:center;gap:12px}
+  .launch-main{flex:1;min-width:0}
+  .launch-label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.06em}
+  .launch-value{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;
+    font-size:1.15rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .launch-sub{display:block;font-size:.85rem;color:var(--muted);margin-top:1px}
+  .launch-cta{flex:none;font-weight:700;font-size:.88rem;color:#173a9e;background:var(--blue-soft);
+    border:1.5px solid #b9ccff;border-radius:999px;padding:8px 14px}
+  .launch-card.pink:hover{border-color:var(--pink)}
+  .launch-card.pink .launch-cta{color:#a11c5c;background:var(--pink-soft);border-color:#f6c3da}
+  .selected-summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .selected-summary:empty{display:none}
+  .sel-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--pink);
+    background:var(--pink-soft);color:#a11c5c;border-radius:999px;padding:4px 6px 4px 11px;
+    font-weight:600;font-size:.83rem;min-height:2rem}
+  .sel-chip button{border:0;background:var(--pink);color:#fff;border-radius:50%;
+    width:20px;height:20px;min-height:20px;line-height:1;font-size:.8rem;padding:0}
+  .sel-more{align-self:center;font-size:.83rem;color:var(--muted);font-weight:600}
+
+  /* ---------- library picker sections ---------- */
+  .picker-view{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;
+    overscroll-behavior:contain}
+  .picker-view[hidden]{display:none}
+  .picker-inner{max-width:1020px;margin:0 auto;padding:0 20px 64px}
+  .picker-head{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    padding:16px 0 14px;margin-bottom:8px}
+  .picker-head-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .back-btn{flex:none;border:1.5px solid var(--ink);background:#fff;border-radius:999px;
+    padding:9px 16px;font-weight:700;font-size:.92rem;min-height:2.6rem}
+  .back-btn:hover{background:var(--ink);color:#fff}
+  .picker-title{flex:1;min-width:180px}
+  .picker-title h2{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;letter-spacing:-.01em}
+  .picker-title p{margin:1px 0 0;color:var(--muted);font-size:.9rem}
+  .picker-action{flex:none;border:1.5px solid var(--blue);background:var(--blue-soft);color:#173a9e;
+    border-radius:999px;padding:9px 16px;font-weight:700;font-size:.92rem;min-height:2.6rem}
+  .picker-action:hover{background:var(--blue);color:#fff}
+  .picker-action.done{border-color:var(--pink);background:var(--pink);color:#fff}
+  .picker-action.done:hover{opacity:.88}
+  .picker-search{margin-top:14px}
+  .picker-search input{width:100%;border:1.5px solid var(--line);border-radius:12px;
+    background:#fff;padding:12px 14px;color:var(--ink)}
+  .picker-search input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--blue-soft)}
+  .picker-count{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);margin:12px 2px 0}
+  .picker-group{padding:20px 0 4px;border-top:1px solid var(--line)}
+  .picker-group:first-of-type{border-top:0}
+  .picker-group h3{margin:0 0 12px;font-family:"Bricolage Grotesque",sans-serif;font-size:1.08rem}
+  .picker-group h3 span{color:var(--muted);font-family:"IBM Plex Mono",monospace;
+    font-size:.78rem;font-weight:500;margin-left:8px}
+  .picker-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .picker-chips .chip{padding:10px 15px;font-size:.95rem;border-radius:13px}
+  .picker-chips .chip[aria-pressed="true"]::before{content:"✓ "}
+  .picker-empty{color:var(--muted);padding:36px 0;text-align:center;font-size:1rem}
+  .picker-foot{position:sticky;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);padding:14px 0 calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;gap:12px;align-items:center}
+  .picker-foot p{flex:1;margin:0;color:var(--muted);font-size:.9rem}
+  .picker-foot .done-btn{flex:none;border:0;border-radius:14px;padding:14px 26px;min-height:3.2rem;
+    background:linear-gradient(92deg,var(--pink),#6a3df0);color:#fff;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1rem}
+  body.picker-open{overflow:hidden}
+  @media (max-width:560px){
+    .picker-foot{flex-direction:column;align-items:stretch}
+    .picker-foot p{text-align:center}
+  }
+  input[type="text"],textarea,select{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    padding:11px 13px;color:var(--ink)}
+  textarea{resize:vertical;line-height:1.5}
+  input[type="text"]:focus,textarea:focus,select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--blue-soft)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:480px){.grid2{grid-template-columns:1fr}}
+  .slider-row{display:flex;align-items:center;gap:14px}
+  .slider-row input[type="range"]{flex:1;accent-color:var(--blue);min-height:2.5rem}
+  .slider-val{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.92rem;min-width:9ch;text-align:right}
+  .slider-word{font-size:.83rem;color:var(--muted);margin-top:2px}
+  .dur-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  .build-btn{
+    width:100%;border:0;border-radius:16px;padding:17px 20px;min-height:3.6rem;
+    background:linear-gradient(92deg,var(--blue) 0%,#6a3df0 55%,var(--pink) 115%);
+    color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:.01em;
+    box-shadow:0 10px 26px rgba(36,86,230,.28);transition:transform .12s,box-shadow .12s}
+  .build-btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(36,86,230,.34)}
+  .build-btn:active{transform:translateY(0)}
+  .build-note{text-align:center;color:var(--muted);font-size:.86rem;margin:10px 0 0}
+
+  /* ---------- output ---------- */
+  .output-col{position:sticky;top:18px}
+  @media (max-width:920px){.output-col{position:static}}
+  .done-msg{display:none;background:var(--good-soft);border:1px solid #b7e3d2;color:#0b5c40;
+    border-radius:14px;padding:12px 16px;font-weight:600;margin-bottom:16px}
+  .done-msg.show{display:block}
+  .field-card{border:1.5px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;background:#fff}
+  .field-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .field-head h3{margin:0;font-size:1rem;font-family:"Bricolage Grotesque",sans-serif}
+  .field-head .paste{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:var(--muted)}
+  .field-head .count{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted)}
+  .field-head .count.bad{color:#b3261e;font-weight:600}
+  .copy-btn{border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:7px 14px;
+    font-weight:700;font-size:.86rem;min-height:2.5rem}
+  .copy-btn:hover{background:var(--ink);color:#fff}
+  .copy-btn.copied{background:var(--good);border-color:var(--good);color:#fff}
+  .field-card textarea{
+    border:0;border-radius:0;background:var(--code-bg);color:var(--code-ink);
+    font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.65;padding:16px}
+  .field-card textarea:focus{box-shadow:none;background:#141927}
+  .settings-line{font-family:"IBM Plex Mono",monospace;font-size:.8rem;background:var(--panel2);
+    border-radius:12px;padding:12px 16px;margin-bottom:16px;line-height:1.7}
+  .settings-line b{color:var(--blue)}
+  .out-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+  @media (max-width:480px){.out-actions{grid-template-columns:1fr}}
+  .out-actions button{border-radius:14px;padding:14px;font-weight:700;min-height:3.2rem;font-size:.98rem}
+  .btn-dark{background:var(--ink);color:#fff;border:1.5px solid var(--ink)}
+  .btn-light{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-light:hover,.btn-dark:hover{opacity:.88}
+
+  /* ---------- shuffle ---------- */
+  .shuffle-panel{border:1.5px solid var(--line);border-radius:var(--radius);
+    background:var(--panel);padding:18px;margin-bottom:16px}
+  .shuffle-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .shuffle-top h3{margin:0 0 4px;font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem}
+  .shuffle-top p{margin:0;color:var(--muted);font-size:.9rem;max-width:44ch}
+  .shuffle-btn{flex:none;border:0;border-radius:14px;padding:14px 20px;min-height:3.2rem;
+    background:linear-gradient(92deg,var(--pink) 0%,#6a3df0 60%,var(--blue) 120%);
+    color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.02rem;
+    box-shadow:0 8px 22px rgba(229,72,140,.28);transition:transform .12s,box-shadow .12s}
+  .shuffle-btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(229,72,140,.34)}
+  .shuffle-btn:active{transform:translateY(0)}
+  .shuffle-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin:16px 0 0;
+    border-top:1px solid var(--line);padding-top:14px}
+  .shuffle-stats dt{font-size:.8rem;color:var(--muted);font-weight:600}
+  .shuffle-stats dd{margin:2px 0 0;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1rem}
+  .shuffle-note{margin:12px 0 0;font-size:.83rem;color:var(--muted)}
+
+  /* ---------- checker ---------- */
+  .checker{border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--panel)}
+  .checker h3{margin:0 0 4px;font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem}
+  .checker .sub{margin:0 0 16px;color:var(--muted);font-size:.88rem}
+  .scores{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-bottom:16px}
+  @media (max-width:480px){.scores{grid-template-columns:1fr}}
+  .score .s-top{display:flex;justify-content:space-between;font-size:.88rem;font-weight:700;margin-bottom:5px}
+  .score .s-top span:last-child{font-family:"IBM Plex Mono",monospace}
+  .bar{height:8px;border-radius:99px;background:#dde2ef;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:var(--blue);transition:width .5s ease}
+  .score:nth-child(2) .bar i{background:#6a3df0}
+  .score:nth-child(3) .bar i{background:var(--pink)}
+  .score:nth-child(4) .bar i{background:var(--good)}
+  .notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .notes li{display:flex;gap:10px;font-size:.9rem;align-items:flex-start}
+  .notes .dot{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+    font-size:.72rem;font-weight:700;margin-top:1px}
+  .notes .ok .dot{background:var(--good-soft);color:var(--good)}
+  .notes .warn .dot{background:var(--warn-soft);color:var(--warn)}
+
+  /* ---------- roadmap ---------- */
+  .road{margin-top:64px;border-top:2px solid var(--ink);padding-top:30px}
+  .road h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 8px;letter-spacing:-.01em}
+  .road .sub{color:var(--muted);max-width:60ch;margin:0 0 24px}
+  .road-row{display:grid;grid-template-columns:64px 1fr 1.4fr;gap:18px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
+  @media (max-width:640px){.road-row{grid-template-columns:44px 1fr}.road-row p{grid-column:2}}
+  .road-row .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.7rem;color:var(--blue)}
+  .road-row:nth-child(4) .num{color:#6a3df0} .road-row:nth-child(5) .num{color:var(--pink)}
+  .road-row h3{margin:0;font-size:1.08rem}
+  .road-row p{margin:0;color:var(--muted);font-size:.95rem}
+  footer{margin-top:44px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* ---------- mobile action bar ---------- */
+  .mobile-bar{display:none}
+  @media (max-width:920px){
+    .mobile-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;
+      background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+      padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mobile-bar button{flex:1;border-radius:13px;padding:13px;font-weight:700;min-height:3.2rem}
+    .mobile-bar .m-build{border:0;color:#fff;background:linear-gradient(92deg,var(--blue),var(--pink))}
+    .mobile-bar .m-shuffle{background:var(--pink-soft);border:1.5px solid var(--pink);color:#a11c5c}
+    .mobile-bar .m-copy{background:#fff;border:1.5px solid var(--ink)}
+    .wrap{padding-bottom:130px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto} *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <span class="mark"><b>Cyberwolf</b> <i>Fenrir</i> · Suno Prompt Studio</span>
+      <span class="concept-tag">Concept prototype</span>
+    </div>
+    <h1>Pick a sound. Get a <span class="hl-blue">paste-ready</span> Suno prompt, <span class="hl-pink">checked</span> the Fenrir way.</h1>
+    <p class="lede">Your toolkit, turned into something anyone can use: choose a genre, a voice and a mood, and it builds the full unified format — <strong>Style, Exclude and Lyrics</strong> — with the duration leading, exclusions kept separate, and every field checked before you paste it into Suno. Browse libraries of <strong>100 genres, 100 moods and 100 exclusions</strong>, each in its own section. Shuffle the flavour as often as you like — <strong>it never generates the same prompt twice</strong>.</p>
+    <ul class="spec-strip">
+      <li>100 genres · 100 moods · 100 exclusions</li>
+      <li>Style 500–750 chars</li>
+      <li>Lyrics under 4,700</li>
+      <li>Duration-first</li>
+      <li>v6.1 “describe your song” ready</li>
+      <li>Accent anchoring built in</li>
+      <li>Never-repeat shuffle</li>
+    </ul>
+    <svg class="wave" id="wave" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </header>
+
+  <main class="studio">
+    <!-- ============ CONTROLS ============ -->
+    <section aria-label="Track builder">
+      <div class="col-head"><span class="step">1</span><div>
+        <h2>Build the track</h2><p>Start from a preset, or set it up your own way.</p>
+      </div></div>
+
+      <div class="presets" id="presets" role="group" aria-label="Starting presets"></div>
+
+      <fieldset>
+        <label class="flabel" for="title">Track title</label>
+        <input type="text" id="title" value="Signal in the Static" maxlength="80">
+      </fieldset>
+
+      <fieldset>
+        <label class="flabel" for="theme">What is it about?</label>
+        <p class="hint">A short image works best — it becomes the hook if you leave the lyrics blank.</p>
+        <input type="text" id="theme" value="driving home as the city wakes up" maxlength="90">
+      </fieldset>
+
+      <fieldset>
+        <legend class="flabel">Genre</legend>
+        <button class="launch-card" type="button" id="genreLaunch" aria-haspopup="dialog">
+          <span class="launch-row">
+            <span class="launch-main">
+              <span class="launch-value" id="genreValue">Alt rock</span>
+              <span class="launch-sub" id="genreSub"></span>
+            </span>
+            <span class="launch-cta" id="genreCta">Browse 100 →</span>
+          </span>
+        </button>
+      </fieldset>
+
+      <fieldset>
+        <legend class="flabel">Mood</legend>
+        <button class="launch-card" type="button" id="moodLaunch" aria-haspopup="dialog">
+          <span class="launch-row">
+            <span class="launch-main">
+              <span class="launch-value" id="moodValue">Defiant</span>
+              <span class="launch-sub" id="moodSub"></span>
+            </span>
+            <span class="launch-cta" id="moodCta">Browse 100 →</span>
+          </span>
+        </button>
+      </fieldset>
+
+      <div class="grid2">
+        <fieldset>
+          <label class="flabel" for="voice">Voice</label>
+          <select id="voice">
+            <option value="female">Female lead</option>
+            <option value="male">Male lead</option>
+            <option value="duet">Duet — both voices</option>
+            <option value="spoken">Spoken word</option>
+            <option value="instrumental">Instrumental</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <label class="flabel" for="accent">Accent</label>
+          <select id="accent">
+            <option value="none">No accent spec</option>
+            <option value="scottish">Scottish</option>
+            <option value="irish">Irish</option>
+            <option value="southern">Southern US</option>
+            <option value="cockney">Cockney London</option>
+            <option value="australian">Australian</option>
+          </select>
+        </fieldset>
+      </div>
+
+      <fieldset>
+        <label class="flabel" for="tempo">Tempo</label>
+        <div class="slider-row">
+          <input type="range" id="tempo" min="50" max="180" step="1" value="104">
+          <span class="slider-val" id="tempoVal">104 BPM</span>
+        </div>
+        <div class="slider-word" id="tempoWord"></div>
+      </fieldset>
+
+      <div class="grid2">
+        <fieldset>
+          <label class="flabel" for="key">Key</label>
+          <select id="key">
+            <option>D minor</option><option>A minor</option><option>E minor</option>
+            <option>G major</option><option>C major</option><option>F major</option>
+            <option>B♭ minor</option><option>F♯ minor</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <label class="flabel" for="structure">Structure</label>
+          <select id="structure">
+            <option value="standard">Standard — verse / chorus / bridge</option>
+            <option value="simple">Simple — verse / chorus</option>
+            <option value="epic">Epic — long build, big finish</option>
+          </select>
+        </fieldset>
+      </div>
+
+      <fieldset>
+        <legend>Target length</legend>
+        <p class="hint">Spelled into the front of Style, exactly where Suno listens for it.</p>
+        <div class="dur-row">
+          <select id="durMin" aria-label="Minutes">
+            <option value="2">2 minutes</option>
+            <option value="3" selected>3 minutes</option>
+            <option value="4">4 minutes</option>
+            <option value="5">5 minutes</option>
+          </select>
+          <select id="durSec" aria-label="Seconds">
+            <option value="0">0 seconds</option>
+            <option value="15">15 seconds</option>
+            <option value="30" selected>30 seconds</option>
+            <option value="45">45 seconds</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <label class="flabel" for="energy">Energy</label>
+        <div class="slider-row">
+          <input type="range" id="energy" min="1" max="10" step="1" value="6">
+          <span class="slider-val" id="energyVal">6 / 10</span>
+        </div>
+        <div class="slider-word" id="energyWord"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="flabel">Keep out</legend>
+        <p class="hint">These land in Exclude Styles — never as negatives inside Style.</p>
+        <div class="launch-card pink" style="cursor:default">
+          <div class="launch-row">
+            <div class="launch-main">
+              <span class="launch-value" id="excludeValue">1 selected</span>
+              <span class="launch-sub">Tap × to drop one, or browse the full library.</span>
+            </div>
+            <button class="launch-cta" type="button" id="excludeLaunch" aria-haspopup="dialog"
+              style="min-height:2.6rem">Browse 100 →</button>
+          </div>
+          <div class="selected-summary" id="excludeSummary"></div>
+        </div>
+        <p class="hint" id="autoExclude" style="margin-top:10px"></p>
+      </fieldset>
+
+      <fieldset>
+        <label class="flabel" for="userLyrics">Your lyrics <span style="color:var(--muted);font-weight:500">(optional)</span></label>
+        <p class="hint">Paste your own and they are kept word for word, staged section by section. Leave blank and the studio drafts a scaffold from your theme.</p>
+        <textarea id="userLyrics" rows="6" placeholder="Your words, exactly as written…"></textarea>
+      </fieldset>
+
+      <button class="build-btn" id="buildBtn" type="button">Build my prompt</button>
+      <p class="build-note">Every build draws a fresh combination — never the same prompt twice. Nothing leaves this page.</p>
+    </section>
+
+    <!-- ============ OUTPUT ============ -->
+    <section class="output-col" aria-label="Generated Suno fields" id="output">
+      <div class="col-head"><span class="step">2</span><div>
+        <h2>Paste it into Suno</h2><p>Every field is editable — tweak, then copy.</p>
+      </div></div>
+
+      <div class="done-msg" id="doneMsg" role="status"></div>
+
+      <div class="shuffle-panel">
+        <div class="shuffle-top">
+          <div>
+            <h3>Never-repeat shuffle</h3>
+            <p>Reroll the flavour — gear anchor, production, mood wording, vocal delivery, lyric scaffold — while genre, voice, accent, tempo, key, length and your own lyrics stay locked. Every build and shuffle is fingerprinted; a repeat draw gets thrown back and redrawn. The rules never shuffle, only the surface.</p>
+          </div>
+          <button class="shuffle-btn" type="button" id="shuffleBtn">Shuffle the flavour</button>
+        </div>
+        <dl class="shuffle-stats">
+          <div><dt>Combinations in the pools for this setup</dt><dd id="statCombos">—</dd></div>
+          <div><dt>Builds &amp; shuffles this session</dt><dd id="statGenerated">0</dd></div>
+          <div><dt>Repeats blocked</dt><dd id="statBlocked">0</dd></div>
+          <div><dt>Current prompt fingerprint</dt><dd id="statFingerprint">—</dd></div>
+        </dl>
+        <p class="shuffle-note">The fingerprint memory lasts for this session in the prototype. In the full app it would follow each person, so their prompts never repeat either.</p>
+      </div>
+
+      <div class="field-card">
+        <div class="field-head">
+          <h3>Style of Music</h3>
+          <span class="paste">→ pastes into “describe your song”</span>
+          <span class="count" id="styleCount"></span>
+          <button class="copy-btn" type="button" data-copy="styleOut">Copy</button>
+        </div>
+        <textarea id="styleOut" rows="6" aria-label="Style of Music output" spellcheck="false"></textarea>
+      </div>
+
+      <div class="field-card">
+        <div class="field-head">
+          <h3>Exclude Styles</h3>
+          <span class="paste">→ pastes into Exclude Styles</span>
+          <span class="count" id="excludeCount"></span>
+          <button class="copy-btn" type="button" data-copy="excludeOut">Copy</button>
+        </div>
+        <textarea id="excludeOut" rows="3" aria-label="Exclude Styles output" spellcheck="false"></textarea>
+      </div>
+
+      <div class="field-card">
+        <div class="field-head">
+          <h3>Lyrics</h3>
+          <span class="paste">→ pastes into Lyrics</span>
+          <span class="count" id="lyricsCount"></span>
+          <button class="copy-btn" type="button" data-copy="lyricsOut">Copy</button>
+        </div>
+        <textarea id="lyricsOut" rows="18" aria-label="Lyrics output" spellcheck="false"></textarea>
+      </div>
+
+      <div class="settings-line" id="settingsLine"></div>
+
+      <div class="out-actions">
+        <button class="btn-dark" type="button" id="copyAllBtn">Copy all three fields</button>
+        <button class="btn-light" type="button" id="downloadBtn">Download .md file</button>
+      </div>
+
+      <div class="checker" aria-label="Prompt checker">
+        <h3>The checker</h3>
+        <p class="sub">Four scores, reported separately — in plain language, not checker-speak. Edit any field above and it re-checks live.</p>
+        <div class="scores" id="scores"></div>
+        <ul class="notes" id="notes"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ROADMAP ============ -->
+  <section class="road">
+    <h2>Where this could go</h2>
+    <p class="sub">No decision needed today. This is the shape of it — you direct, it gets built, and each step only happens if the last one felt right.</p>
+    <div class="road-row">
+      <span class="num">01</span>
+      <h3>Yours first</h3>
+      <p>A private studio for your own tracks: your format, your checker, your accent tests — one tap instead of a chat thread. Libraries of 100 genres, 100 moods and 100 exclusions sit one tap away without crowding the builder, and the never-repeat shuffle keeps even your own prompts fresh. If it never goes further, it still earns its keep.</p>
+    </div>
+    <div class="road-row">
+      <span class="num">02</span>
+      <h3>Share the toolkit</h3>
+      <p>Open it to the SpinQueue community and Suno creators generally. The method is the product — nobody else is offering duration-first staging with a plain-language checker.</p>
+    </div>
+    <div class="road-row">
+      <span class="num">03</span>
+      <h3>Sell the extras</h3>
+      <p>Preset packs, genre packs, accent-test packs, custom builds for other artists. The free studio brings people in; your ear is what they would pay for.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Cyberwolf Fenrir — Suno Prompt Studio</span>
+    <span>Concept build · your method, your call</span>
+  </footer>
+</div>
+
+<!-- ============ LIBRARY SECTIONS ============ -->
+<section class="picker-view" id="picker-genre" role="dialog" aria-modal="true"
+  aria-labelledby="picker-genre-title" hidden>
+  <div class="picker-inner">
+    <div class="picker-head">
+      <div class="picker-head-row">
+        <button class="back-btn" type="button" data-close-picker>← Back to builder</button>
+        <div class="picker-title">
+          <h2 id="picker-genre-title">Choose a genre</h2>
+          <p>Tap one and you are straight back to the builder — tempo sets itself.</p>
+        </div>
+        <button class="picker-action" type="button" data-random="genre">Surprise me</button>
+      </div>
+      <div class="picker-search">
+        <input type="search" id="search-genre" placeholder="Search 100 genres — try “jazz”, “metal”, “folk”…" aria-label="Search genres">
+      </div>
+      <p class="picker-count" id="count-genre" role="status"></p>
+    </div>
+    <div id="list-genre"></div>
+  </div>
+</section>
+
+<section class="picker-view" id="picker-mood" role="dialog" aria-modal="true"
+  aria-labelledby="picker-mood-title" hidden>
+  <div class="picker-inner">
+    <div class="picker-head">
+      <div class="picker-head-row">
+        <button class="back-btn" type="button" data-close-picker>← Back to builder</button>
+        <div class="picker-title">
+          <h2 id="picker-mood-title">Choose a mood</h2>
+          <p>Tap one and you are straight back to the builder.</p>
+        </div>
+        <button class="picker-action" type="button" data-random="mood">Surprise me</button>
+      </div>
+      <div class="picker-search">
+        <input type="search" id="search-mood" placeholder="Search 100 moods — try “calm”, “dark”, “joy”…" aria-label="Search moods">
+      </div>
+      <p class="picker-count" id="count-mood" role="status"></p>
+    </div>
+    <div id="list-mood"></div>
+  </div>
+</section>
+
+<section class="picker-view" id="picker-exclude" role="dialog" aria-modal="true"
+  aria-labelledby="picker-exclude-title" hidden>
+  <div class="picker-inner">
+    <div class="picker-head">
+      <div class="picker-head-row">
+        <button class="back-btn" type="button" data-close-picker>← Back to builder</button>
+        <div class="picker-title">
+          <h2 id="picker-exclude-title">Keep out of the track</h2>
+          <p>Tap as many as you like — they land in Exclude Styles.</p>
+        </div>
+        <button class="picker-action" type="button" id="excludeClear">Clear all</button>
+        <button class="picker-action done" type="button" data-close-picker id="excludeDoneTop">Done</button>
+      </div>
+      <div class="picker-search">
+        <input type="search" id="search-exclude" placeholder="Search 100 exclusions — try “choir”, “solo”, “cheesy”…" aria-label="Search exclusions">
+      </div>
+      <p class="picker-count" id="count-exclude" role="status"></p>
+    </div>
+    <div id="list-exclude"></div>
+    <div class="picker-foot">
+      <p id="excludeFootText">Nothing selected yet.</p>
+      <button class="done-btn" type="button" data-close-picker>Done — back to builder</button>
+    </div>
+  </div>
+</section>
+
+<div class="mobile-bar">
+  <button class="m-build" type="button" id="mobileBuild">Build</button>
+  <button class="m-shuffle" type="button" id="mobileShuffle">Shuffle</button>
+  <button class="m-copy" type="button" id="mobileCopy">Copy all</button>
+</div>
+
+<script>
+"use strict";
+
+/* ---------------- data ---------------- */
+var GENRES = {
+  altrock:{label:"Alt rock", tempo:104,
+    instruments:"electric guitars, live drums, melodic bass guitar, subtle synth pads",
+    production:"wide stereo mix, analog warmth, punchy low end, clear vocal separation",
+    gear:"vintage tube amp guitar tone, room-miked live drums",
+    lead:"electric guitar", exclude:["trap hi-hats","over-polished pop sheen"]},
+  doom:{label:"Doom / sludge", tempo:72,
+    instruments:"downtuned electric guitars, massive slow drums, deep bass guitar, sparse organ",
+    production:"huge room reverb, analog saturation, sparse wide mix, crushing low end",
+    gear:"downtuned baritone guitar through a cranked tube amp",
+    lead:"downtuned guitar", exclude:["fast double-kick drumming","bright pop synths","cheerful major-key bounce"]},
+  noir:{label:"Noir jazz", tempo:82,
+    instruments:"smoky piano, upright bass, brushed drums, muted trumpet, soft strings",
+    production:"intimate club recording, warm tape saturation, close and dry vocal",
+    gear:"felt piano, ribbon-miked trumpet",
+    lead:"piano", exclude:["electronic dance beats","bright synth arpeggios"]},
+  death:{label:"Death metal", tempo:168,
+    instruments:"tremolo-picked guitars, blast-beat drums, guttural bass, orchestral stabs",
+    production:"dense aggressive mix, tight low end, cavernous reverb tails",
+    gear:"high-gain amp stack, triggered kick drum",
+    lead:"tremolo guitar", exclude:["clean pop vocals","acoustic folk strumming","cheerful melodies"]},
+  synthwave:{label:"Synthwave", tempo:102,
+    instruments:"analog synth arpeggios, gated-reverb drums, pulsing synth bass, electric guitar leads",
+    production:"retro eighties mix, chorus-drenched pads, wide neon stereo field",
+    gear:"vintage analog synthesizers, drum machine with gated reverb",
+    lead:"analog synth", exclude:["acoustic folk instruments","modern trap production"]},
+  folk:{label:"Acoustic folk", tempo:88,
+    instruments:"fingerpicked acoustic guitar, soft piano, brushed percussion, warm strings",
+    production:"natural room recording, gentle compression, intimate close vocal",
+    gear:"small-body acoustic guitar, upright piano",
+    lead:"acoustic guitar", exclude:["heavy distortion","electronic dance beats"]}
+};
+var MOODS = {
+  defiant:{label:"Defiant", desc:"defiant and unbowed", paren:"defiant, standing ground"},
+  melancholy:{label:"Melancholy", desc:"melancholy and reflective", paren:"quiet ache, looking back"},
+  euphoric:{label:"Euphoric", desc:"euphoric and soaring", paren:"joy breaking through"},
+  eerie:{label:"Eerie", desc:"eerie and cinematic", paren:"something watching from the dark"},
+  tender:{label:"Tender", desc:"tender and intimate", paren:"soft, close, honest"},
+  furious:{label:"Furious", desc:"furious and relentless", paren:"barely contained rage"}
+};
+var VOICES = {
+  female:{label:"female lead vocal", cue:"female vocal", delivery:"warm, clear, emotionally direct",
+          exclude:"male lead vocal"},
+  male:{label:"male lead vocal", cue:"male vocal", delivery:"gravel-edged, clear, emotionally direct",
+        exclude:"female lead vocal"},
+  duet:{label:"duet vocals, both voices trading lines", cue:"both voices", delivery:"trading lines, joining on the hook",
+        exclude:"solo vocal only"},
+  spoken:{label:"spoken word vocal", cue:"spoken vocal", delivery:"measured, close-miked, deliberate pacing",
+          exclude:"sung melodic chorus"},
+  instrumental:{label:"instrumental arrangement", cue:"lead instrument", delivery:"expressive phrasing carrying the melody",
+          exclude:"lead vocals"}
+};
+var ACCENTS = {
+  none:null,
+  scottish:{label:"Scottish", markers:"flat vowels, rolled r, clipped consonants",
+            competing:["Irish accent","English accent","American accent"]},
+  irish:{label:"Irish", markers:"soft rolled r, lilting rising intonation, flat vowels",
+         competing:["Scottish accent","English accent","American accent"]},
+  southern:{label:"Southern US", markers:"drawled vowels, softened consonants, relaxed pacing",
+            competing:["British accent","neutral newsreader accent"]},
+  cockney:{label:"Cockney London", markers:"glottal stops, dropped h, wide diphthongs",
+           competing:["posh received pronunciation","American accent"]},
+  australian:{label:"Australian", markers:"raised flat vowels, upward inflection, relaxed consonants",
+              competing:["British accent","American accent","New Zealand accent"]}
+};
+/* ---------------- the libraries: 100 genres, 100 moods, 100 exclusions ----------------
+   The original six genres and six moods above keep their hand-tuned pools.
+   Everything below registers into the same GENRES / MOODS objects, grouped
+   by category for the picker sections, and gets variation pools generated
+   from its own instruments, lead and category production flavour. */
+function slugify(label){
+  return label.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+var GENRE_GROUPS = [
+  {cat:"Rock & metal", keys:["altrock","doom","death"]},
+  {cat:"Pop & dance", keys:[]},
+  {cat:"Hip-hop & R&B", keys:[]},
+  {cat:"Jazz & blues", keys:["noir"]},
+  {cat:"Folk, country & Americana", keys:["folk"]},
+  {cat:"Electronic & ambient", keys:["synthwave"]},
+  {cat:"Classical & cinematic", keys:[]},
+  {cat:"Latin & world", keys:[]},
+  {cat:"Indie & alternative", keys:[]},
+  {cat:"Retro & roots", keys:[]}
+];
+var GENRE_META = {};
+/* items: [label, default tempo, instruments, lead instrument] */
+var EXTRA_GENRES = [
+  {cat:"Rock & metal",
+   prod:["raw live-band mix, amps and room tone kept in, drums with real weight",
+         "wide guitar mix, punchy drums, bass locked to the kick"],
+   excl:["glossy dance-pop production","soft acoustic ballad arrangement"],
+   items:[
+    ["Hard rock",118,"crunchy electric guitars, driving live drums, thick bass guitar","electric guitar"],
+    ["Punk rock",172,"fast distorted guitars, rapid-fire drums, driving bass guitar","rhythm guitar"],
+    ["Post-punk",132,"angular guitar lines, melodic bass guitar, stark drums","bass guitar"],
+    ["Grunge",96,"heavy quiet-loud guitars, raw live drums, thick bass guitar","electric guitar"],
+    ["Metalcore",150,"downtuned chugging guitars, double-kick drums, breakdown bass drops","rhythm guitar"],
+    ["Thrash metal",180,"galloping palm-muted guitars, relentless drums, aggressive bass guitar","rhythm guitar"],
+    ["Progressive rock",112,"intricate guitar and keyboard lines, shifting drum patterns, melodic bass","lead guitar"]]},
+  {cat:"Pop & dance",
+   prod:["glossy modern pop mix, punchy low end, sparkling top end",
+         "club-ready mix, deep kick, bright synths, vocal front and centre"],
+   excl:["lo-fi demo recording","sparse acoustic arrangement"],
+   items:[
+    ["Synth-pop",118,"bright synth hooks, electronic drums, pulsing synth bass","lead synth"],
+    ["Dance-pop",124,"four-on-the-floor drums, glossy synths, funky bass guitar","synth hook"],
+    ["Electropop",116,"punchy electronic beats, shimmering synths, deep synth bass","lead synth"],
+    ["Disco",118,"four-on-the-floor drums, funky rhythm guitar, strings and horns","rhythm guitar"],
+    ["House",124,"four-on-the-floor kick, deep bassline, piano stabs and synth pads","piano"],
+    ["Techno",130,"driving electronic kick, hypnotic synth sequences, industrial textures","synth sequence"],
+    ["Trance",138,"arpeggiated synths, soaring pads, driving electronic drums","arpeggiated synth"],
+    ["Drum and bass",174,"fast breakbeat drums, deep rolling bass, atmospheric pads","rolling bass"],
+    ["Dubstep",140,"half-time electronic drums, wobbling bass synths, sharp synth stabs","bass synth"],
+    ["K-pop",122,"glossy pop production, punchy drums, layered synths and hooks","synth hook"]]},
+  {cat:"Hip-hop & R&B",
+   prod:["deep low end, crisp drums, sampled textures with warmth",
+         "smooth polished mix, bass felt in the chest, clear vocal space"],
+   excl:["country twang","orchestral ballad arrangement"],
+   items:[
+    ["Boom bap",92,"dusty sampled drums, vinyl crackle, jazzy piano loops, deep bass","piano loop"],
+    ["Trap",140,"rolling hi-hats, deep 808 bass, sparse piano and synth melodies","808 bass"],
+    ["Lo-fi hip hop",78,"mellow sampled chords, soft dusty drums, warm vinyl texture","sampled piano"],
+    ["Conscious hip hop",94,"soulful sampled loops, crisp drums, warm bass guitar","sampled strings"],
+    ["R&B",88,"smooth electric piano, silky bass guitar, soft electronic drums","electric piano"],
+    ["Neo-soul",84,"warm Rhodes chords, grooving bass guitar, laid-back live drums","Rhodes piano"],
+    ["Funk",108,"syncopated bass guitar, tight drums, wah guitar and horn stabs","bass guitar"],
+    ["Soul",92,"warm organ, horn section, grooving bass and drums","organ"],
+    ["Phonk",132,"distorted 808 bass, cowbell melodies, Memphis-style sampled loops","cowbell melody"],
+    ["Grime",140,"sharp electronic drums, sub bass, tense synth stabs","synth stab"]]},
+  {cat:"Jazz & blues",
+   prod:["warm live-room recording, natural dynamics, instruments gathered close",
+         "vintage tape warmth, gentle hiss, deep shadows in the mix"],
+   excl:["electronic dance beats","autotuned pop vocals"],
+   items:[
+    ["Swing jazz",160,"big band horns, walking bass, ride cymbal and piano comping","trumpet"],
+    ["Bebop",180,"fast saxophone lines, walking bass, complex piano chords, ride cymbal","saxophone"],
+    ["Cool jazz",104,"soft trumpet, mellow piano, brushed drums, upright bass","trumpet"],
+    ["Jazz fusion",118,"electric piano, virtuoso guitar lines, funky bass, complex drums","electric guitar"],
+    ["Smooth jazz",92,"silky saxophone, soft electric piano, gentle drum groove","saxophone"],
+    ["Delta blues",84,"slide acoustic guitar, stomping foot percussion, harmonica","slide guitar"],
+    ["Chicago blues",112,"electric blues guitar, harmonica, shuffling drums, upright bass","blues guitar"],
+    ["Blues rock",108,"overdriven blues guitar, Hammond organ, driving drums and bass","blues guitar"],
+    ["Soul jazz",100,"Hammond organ, tenor saxophone, grooving drums and bass","Hammond organ"]]},
+  {cat:"Folk, country & Americana",
+   prod:["natural room recording, wood and air around every instrument",
+         "warm analog mix, gentle compression, honest unpolished edges"],
+   excl:["heavy electronic production","distorted metal guitars"],
+   items:[
+    ["Country",104,"twangy electric guitar, fiddle, steady drums, warm bass","fiddle"],
+    ["Alt-country",98,"jangly guitars, pedal steel, brushed drums, upright bass","pedal steel"],
+    ["Bluegrass",140,"banjo rolls, mandolin chops, fiddle lines, upright bass","banjo"],
+    ["Americana",96,"acoustic guitar, harmonica, soft drums, warm organ","harmonica"],
+    ["Indie folk",92,"fingerpicked guitar, soft harmonies, light percussion, piano","acoustic guitar"],
+    ["Celtic folk",116,"fiddle reels, tin whistle, bodhran drum, acoustic guitar","fiddle"],
+    ["Singer-songwriter",84,"solo acoustic guitar, gentle piano, sparse strings","acoustic guitar"],
+    ["Outlaw country",112,"twangy guitar, honky-tonk piano, steady train-beat drums","electric guitar"],
+    ["Folk rock",110,"strummed acoustic and electric guitars, organ, live drums","electric guitar"]]},
+  {cat:"Electronic & ambient",
+   prod:["spacious electronic mix, deep sub bass, detailed stereo movement",
+         "immersive sound design, wide pads, crisp electronic transients"],
+   excl:["live acoustic band recording","country instrumentation"],
+   items:[
+    ["Ambient",70,"slow evolving synth pads, gentle piano notes, spacious textures","synth pad"],
+    ["Chillwave",92,"hazy synths, soft electronic drums, washed-out guitar","hazy synth"],
+    ["Vaporwave",84,"slowed sampled chords, smooth jazz loops, soft electronic drums","sampled piano"],
+    ["Downtempo",86,"laid-back electronic beats, warm bass, atmospheric samples","bassline"],
+    ["Trip-hop",82,"slow heavy beats, vinyl samples, deep bass, cinematic strings","sampled strings"],
+    ["IDM",122,"intricate glitchy beats, melodic synths, detailed electronic textures","glitchy synth"],
+    ["Chiptune",140,"8-bit square-wave melodies, arpeggiated chips, punchy digital drums","square-wave synth"],
+    ["Dark ambient",60,"deep drones, distant metallic textures, sparse piano echoes","deep drone"],
+    ["Industrial",126,"mechanical electronic drums, distorted synths, metallic percussion","distorted synth"]]},
+  {cat:"Classical & cinematic",
+   prod:["concert-hall recording, natural reverb, wide dynamic range",
+         "cinematic mix, deep strings, airy high frequencies"],
+   excl:["electronic dance beats","trap hi-hats"],
+   items:[
+    ["Orchestral",96,"full string section, brass swells, woodwinds, timpani","string section"],
+    ["Chamber music",88,"string quartet, piano, intimate woodwind lines","violin"],
+    ["Neo-classical",82,"felt piano, solo cello, soft string textures, gentle electronics","felt piano"],
+    ["Film score",92,"cinematic strings, piano motifs, brass and soft percussion","piano motif"],
+    ["Epic orchestral",110,"massive strings, choir, brass fanfares, thunderous percussion","brass section"],
+    ["String quartet",90,"two violins, viola and cello in close conversation","violin"],
+    ["Solo piano",76,"expressive grand piano, natural hall reverb","grand piano"],
+    ["Choral",84,"layered choir voices, organ, soft strings","choir"],
+    ["Opera",92,"orchestra, dramatic soprano lines, sweeping strings","string section"],
+    ["Ballet score",100,"graceful strings, woodwind solos, harp arpeggios","harp"]]},
+  {cat:"Latin & world",
+   prod:["festive live mix, percussion up front, brass bright and wide",
+         "warm rhythmic mix, deep bass, sparkling percussion details"],
+   excl:["sparse ballad arrangement","lo-fi demo recording"],
+   items:[
+    ["Salsa",176,"piano montuno, congas, timbales, brass section, bass","piano"],
+    ["Reggaeton",96,"dembow rhythm, deep electronic bass, bright synth hooks","synth hook"],
+    ["Bossa nova",84,"nylon-string guitar, soft brushed drums, gentle piano","nylon guitar"],
+    ["Flamenco",120,"rapid flamenco guitar, handclaps, cajon percussion","flamenco guitar"],
+    ["Afrobeat",112,"interlocking guitars, horn section, layered percussion, grooving bass","horn section"],
+    ["Reggae",76,"offbeat guitar skank, deep bass guitar, one-drop drums, organ","bass guitar"],
+    ["Ska",132,"offbeat guitar chops, walking bass, horn section, upbeat drums","horn section"],
+    ["Cumbia",96,"accordion melodies, guiro percussion, steady bass and drums","accordion"],
+    ["Tango",104,"bandoneon, dramatic piano, strings, staccato bass","bandoneon"],
+    ["Bollywood pop",118,"dhol percussion, bright strings, synth hooks, festive brass","string section"]]},
+  {cat:"Indie & alternative",
+   prod:["characterful indie mix, textured guitars, roomy drums",
+         "warm tape-saturated mix, melodic bass, spacious choruses"],
+   excl:["glossy corporate pop sheen","generic stock-music feel"],
+   items:[
+    ["Indie rock",118,"jangly guitars, melodic bass, punchy live drums, synth accents","jangly guitar"],
+    ["Dream pop",96,"reverb-soaked guitars, soft synth pads, gentle drums","reverb guitar"],
+    ["Shoegaze",108,"walls of distorted guitar, buried melodies, driving drums","distorted guitar"],
+    ["Bedroom pop",92,"soft synths, lo-fi drums, gentle guitar, intimate textures","soft synth"],
+    ["Art rock",104,"experimental guitar textures, piano, unconventional drum patterns","electric guitar"],
+    ["Post-rock",100,"crescendo-building guitars, spacious drums, melodic bass","lead guitar"],
+    ["Math rock",128,"tapping guitar lines, odd-time drum patterns, melodic bass","tapping guitar"],
+    ["Emo",142,"urgent octave guitars, driving drums, melodic bass lines","electric guitar"],
+    ["Garage rock",138,"raw fuzzy guitars, stomping drums, simple bass lines","fuzzy guitar"],
+    ["Surf rock",150,"reverb-drenched lead guitar, driving drums, melodic bass","lead guitar"]]},
+  {cat:"Retro & roots",
+   prod:["vintage recording warmth, period-correct echo and saturation",
+         "retro mix with modern clarity, character over perfection"],
+   excl:["modern trap production","over-polished digital sheen"],
+   items:[
+    ["Rockabilly",152,"slapback electric guitar, upright bass slaps, train-beat drums","electric guitar"],
+    ["Doo-wop",92,"close harmony backing, soft piano, gentle brushed drums","piano"],
+    ["Motown soul",112,"tambourine-driven drums, melodic bass, horns and strings","bass guitar"],
+    ["Psychedelic rock",104,"fuzz guitar, swirling organ, tape echo, grooving drums","fuzz guitar"],
+    ["Glam rock",124,"stomping drums, crunchy guitars, piano and handclaps","electric guitar"],
+    ["New wave",128,"angular synths, punchy drums, melodic bass guitar","synth"],
+    ["Britpop",122,"jangly guitars, piano, anthemic drums and bass","electric guitar"],
+    ["J-pop",128,"bright piano, punchy drums, layered synths and guitar","piano"],
+    ["Gospel",96,"Hammond organ, choir harmonies, handclaps, warm bass and drums","Hammond organ"],
+    ["Spaghetti western",96,"twangy baritone guitar, whistling melody, dramatic strings, trumpet","baritone guitar"]]}
+];
+EXTRA_GENRES.forEach(function(group){
+  var bucket = GENRE_GROUPS.filter(function(g){ return g.cat === group.cat; })[0];
+  group.items.forEach(function(item){
+    var key = slugify(item[0]);
+    GENRES[key] = {label:item[0], tempo:item[1], exclude:group.excl.slice()};
+    GENRE_META[key] = {cat:group.cat, prod:group.prod, instruments:item[2], lead:item[3]};
+    bucket.keys.push(key);
+  });
+});
+
+var MOOD_GROUPS = [
+  {cat:"Bright & joyful", keys:["euphoric"]},
+  {cat:"Dark & heavy", keys:[]},
+  {cat:"Calm & gentle", keys:[]},
+  {cat:"Intense & driving", keys:["defiant","furious"]},
+  {cat:"Romantic & tender", keys:["tender"]},
+  {cat:"Reflective & wistful", keys:["melancholy"]},
+  {cat:"Mysterious & strange", keys:["eerie"]},
+  {cat:"Epic & soaring", keys:[]},
+  {cat:"Raw & honest", keys:[]},
+  {cat:"Playful & quirky", keys:[]}
+];
+/* items: [label, style description, lyric staging image] */
+var EXTRA_MOODS = [
+  {cat:"Bright & joyful", items:[
+    ["Joyful","joyful and light on its feet","smiling through every line"],
+    ["Radiant","radiant and glowing","lit from the inside"],
+    ["Playful","playful and grinning","grinning, up to something"],
+    ["Carefree","carefree and breezy","shoulders down, worries gone"],
+    ["Triumphant","triumphant and proud","standing on the summit"],
+    ["Hopeful","hopeful and reaching","eyes on the horizon"],
+    ["Exhilarated","exhilarated and breathless","heart hammering with joy"],
+    ["Sunny","sunny and warm","golden light everywhere"],
+    ["Grateful","grateful and full-hearted","counting every blessing"]]},
+  {cat:"Dark & heavy", items:[
+    ["Brooding","brooding and heavy","storm clouds gathering"],
+    ["Ominous","ominous and foreboding","a warning in the air"],
+    ["Haunted","haunted and echoing","ghosts in every room"],
+    ["Desolate","desolate and windswept","empty roads, empty sky"],
+    ["Sinister","sinister and sly","a smile with sharp edges"],
+    ["Grieving","grieving and raw","holding what is gone"],
+    ["Bleak","bleak and unflinching","winter that will not lift"],
+    ["Menacing","menacing and coiled","danger circling closer"],
+    ["Sorrowful","sorrowful and aching","tears held back"],
+    ["Apocalyptic","apocalyptic and vast","the sky coming apart"]]},
+  {cat:"Calm & gentle", items:[
+    ["Serene","serene and still","breathing slow and easy"],
+    ["Peaceful","peaceful and settled","everything in its place"],
+    ["Dreamy","dreamy and drifting","halfway to sleep"],
+    ["Soothing","soothing and warm","a hand on your shoulder"],
+    ["Meditative","meditative and spacious","one breath at a time"],
+    ["Weightless","weightless and floating","feet off the ground"],
+    ["Cozy","cozy and fireside-warm","blankets and low light"],
+    ["Tranquil","tranquil and clear","still water, clear sky"],
+    ["Floating","floating and unhurried","drifting with the current"],
+    ["Reassuring","reassuring and steady","you are going to be okay"]]},
+  {cat:"Intense & driving", items:[
+    ["Relentless","relentless and driving","foot down, eyes forward"],
+    ["Urgent","urgent and pressing","right now, right here"],
+    ["Fierce","fierce and unflinching","claws out, heart loud"],
+    ["Restless","restless and pacing","cannot sit still"],
+    ["Electric","electric and charged","sparks in the air"],
+    ["Reckless","reckless and all-in","leaping before looking"],
+    ["Determined","determined and focused","one goal, total focus"],
+    ["Cathartic","cathartic and releasing","letting it all out"]]},
+  {cat:"Romantic & tender", items:[
+    ["Romantic","romantic and sweeping","dancing in the kitchen"],
+    ["Yearning","yearning and reaching","wanting across the distance"],
+    ["Devoted","devoted and steadfast","choosing you daily"],
+    ["Intimate","intimate and close","whispered, just between us"],
+    ["Lovestruck","lovestruck and dizzy","heart doing cartwheels"],
+    ["Sultry","sultry and smoky","slow smile, low voice"],
+    ["Affectionate","affectionate and warm","fondness in every word"],
+    ["Breathless","breathless and fluttering","pulse racing, words tumbling"],
+    ["Adoring","adoring and reverent","looking up in wonder"]]},
+  {cat:"Reflective & wistful", items:[
+    ["Nostalgic","nostalgic and golden","remembering the good years"],
+    ["Reflective","reflective and thoughtful","turning it over slowly"],
+    ["Bittersweet","bittersweet and tender","sweet with an ache inside"],
+    ["Homesick","homesick and longing","missing the old streets"],
+    ["Contemplative","contemplative and quiet","questions with room to breathe"],
+    ["Regretful","regretful and honest","wishing it went differently"],
+    ["Wistful","wistful and faraway","gazing out the window"],
+    ["Solitary","solitary and self-contained","alone and at peace with it"],
+    ["Philosophical","philosophical and searching","asking the big questions"]]},
+  {cat:"Mysterious & strange", items:[
+    ["Mysterious","mysterious and veiled","secrets kept close"],
+    ["Hypnotic","hypnotic and circling","drawn in, deeper and deeper"],
+    ["Surreal","surreal and dreamlike","logic melting at the edges"],
+    ["Enchanted","enchanted and spellbound","magic in the ordinary"],
+    ["Unsettling","unsettling and off-kilter","something slightly wrong"],
+    ["Otherworldly","otherworldly and vast","signals from far away"],
+    ["Secretive","secretive and hushed","only we know"],
+    ["Mesmerizing","mesmerizing and fluid","unable to look away"],
+    ["Curious","curious and wondering","what is behind that door"]]},
+  {cat:"Epic & soaring", items:[
+    ["Majestic","majestic and regal","standing tall and proud"],
+    ["Heroic","heroic and brave","rising to the moment"],
+    ["Grand","grand and sweeping","everything at full scale"],
+    ["Anthemic","anthemic and stadium-sized","every voice raised together"],
+    ["Cosmic","cosmic and infinite","small under huge stars"],
+    ["Mythic","mythic and legendary","a story for the ages"],
+    ["Victorious","victorious and exultant","the win finally landed"],
+    ["Awestruck","awestruck and hushed","wonder stopping the breath"],
+    ["Monumental","monumental and enduring","built to outlast us"],
+    ["Liberated","liberated and unbound","chains off, running free"]]},
+  {cat:"Raw & honest", items:[
+    ["Vulnerable","vulnerable and open","heart exposed, voice shaking"],
+    ["Confessional","confessional and direct","telling it straight"],
+    ["Gritty","gritty and street-level","dirt under the fingernails"],
+    ["Weathered","weathered and worn-in","lines earned the hard way"],
+    ["Exposed","exposed and unguarded","nowhere left to hide"],
+    ["Unfiltered","unfiltered and blunt","saying the unsayable"],
+    ["Aching","aching and tender","a bruise that still throbs"],
+    ["Resigned","resigned and accepting","letting go at last"],
+    ["Stubborn","stubborn and immovable","planted, staying put"],
+    ["Weary","weary and worn down","tired to the bone"]]},
+  {cat:"Playful & quirky", items:[
+    ["Whimsical","whimsical and lighthearted","dancing with the moon"],
+    ["Mischievous","mischievous and grinning","up to something again"],
+    ["Cheeky","cheeky and winking","tongue firmly in cheek"],
+    ["Bouncy","bouncy and buoyant","spring in every step"],
+    ["Funky","funky and grooving","hips moving on their own"],
+    ["Groovy","groovy and laid-back","riding the pocket"],
+    ["Silly","silly and joyful","laughing at everything"],
+    ["Sparkling","sparkling and bright","glitter in the air"],
+    ["Adventurous","adventurous and bold","map folded, heading out"],
+    ["Rebellious","rebellious and unruly","rules were made to bend"]]}
+];
+EXTRA_MOODS.forEach(function(group){
+  var bucket = MOOD_GROUPS.filter(function(g){ return g.cat === group.cat; })[0];
+  group.items.forEach(function(item){
+    var key = slugify(item[0]);
+    MOODS[key] = {label:item[0], desc:item[1], paren:item[2]};
+    bucket.keys.push(key);
+  });
+});
+
+var EXCLUDE_GROUPS = [
+  {cat:"Vocals & voices", items:["choir backing","children's choir","whistling","yodelling",
+    "falsetto runs","rap verse","spoken word sections","vocoder vocals","opera vocals","gang vocals"]},
+  {cat:"Production & effects", items:["autotune","record scratches","heavy reverb wash","lo-fi crackle",
+    "pitch-shifted vocals","sidechain pumping","bit-crushed synths","telephone-filter vocal",
+    "reversed cymbals","tape-stop effects"]},
+  {cat:"Rhythm & tempo", items:["trap hi-hats","four-on-the-floor kick","blast beats",
+    "double-kick drumming","swing rhythm","halftime groove","breakbeat drums","marching snare",
+    "handclap backbeat","metronome click"]},
+  {cat:"Instruments", items:["kazoo","banjo","accordion","bagpipes","harmonica solos",
+    "saxophone solos","steel drums","ukulele","sitar","theremin"]},
+  {cat:"Structure & arrangement", items:["spoken intro","long instrumental intro","key change finale",
+    "extended guitar solo","drum solo","a cappella break","false ending","repeated final chorus",
+    "abrupt tempo change","orchestral swell"]},
+  {cat:"Genre bleed", items:["country twang","EDM drop","metal growls","jazz improvisation",
+    "reggae skank","disco strings","punk shouting","gospel choir","synthwave arpeggios","folk fingerpicking"]},
+  {cat:"Mood & tone", items:["cheerful major-key bounce","dark horror atmosphere","sentimental ballad feel",
+    "aggressive shouting","dreamy haze","comedic novelty tone","romantic crooning","epic trailer bombast",
+    "eerie dissonance","laid-back lounge feel"]},
+  {cat:"Lyrics & themes", items:["profanity","political lyrics","religious references","love-song clichés",
+    "party anthems","breakup lyrics","bragging lyrics","nature metaphors","city nightlife themes",
+    "motivational slogans"]},
+  {cat:"Intros & endings", items:["fade-out ending","abrupt ending","crowd noise intro","radio static intro",
+    "countdown intro","whispered outro","big final chord","drum fill ending","vocal ad-lib outro",
+    "silence before final chorus"]},
+  {cat:"Clichés & cheese", items:["cheesy synth brass","generic stock-music feel","nursery-rhyme melody",
+    "elevator-music smoothness","over-polished pop sheen","dramatic movie-trailer voice","air-horn stabs",
+    "cartoon sound effects","Christmas sleigh bells","wedding-band energy"]}
+];
+var EXCLUDE_OPTIONS = [];
+EXCLUDE_GROUPS.forEach(function(g){ EXCLUDE_OPTIONS = EXCLUDE_OPTIONS.concat(g.items); });
+var STRUCTURES = {
+  standard:["Intro","Verse 1","Pre-Chorus","Chorus","Verse 2","Bridge","Final Chorus","Outro"],
+  simple:["Intro","Verse 1","Chorus","Verse 2","Chorus","Outro"],
+  epic:["Intro","Verse 1","Pre-Chorus","Chorus","Verse 2","Pre-Chorus","Chorus","Breakdown","Bridge","Final Chorus","Outro"]
+};
+var PRESETS = [
+  {name:"Night-drive alt rock", title:"Signal in the Static", theme:"driving home as the city wakes up",
+   genre:"altrock", mood:"defiant", voice:"female", accent:"none", tempo:104, key:"D minor",
+   structure:"standard", min:3, sec:30, energy:6, exclude:["autotune"]},
+  {name:"Slow doom monolith", title:"Weight of Stone", theme:"standing still while the world moves on",
+   genre:"doom", mood:"defiant", voice:"male", accent:"none", tempo:72, key:"A minor",
+   structure:"simple", min:4, sec:0, energy:8, exclude:["autotune","choir backing"]},
+  {name:"Scottish accent test", title:"North of the Border", theme:"the road back to where you started",
+   genre:"death", mood:"furious", voice:"male", accent:"scottish", tempo:168, key:"E minor",
+   structure:"standard", min:3, sec:0, energy:10, exclude:["autotune"]},
+  {name:"Velvet noir ballad", title:"Last Confession", theme:"a confession nobody was meant to hear",
+   genre:"noir", mood:"tender", voice:"female", accent:"none", tempo:82, key:"F major",
+   structure:"standard", min:3, sec:45, energy:3, exclude:["trap hi-hats"]},
+  {name:"Synthwave sunrise", title:"Neon Horizon", theme:"chasing the sunrise down an empty highway",
+   genre:"synthwave", mood:"euphoric", voice:"female", accent:"none", tempo:102, key:"G major",
+   structure:"standard", min:3, sec:30, energy:7, exclude:["autotune","spoken intro"]}
+];
+var DONE_MESSAGES = [
+  "Built and checked. The wolf has spoken — paste it in and let it howl.",
+  "Done. Three fields, zero guesswork. Suno does the singing from here.",
+  "Prompt staged and checker-approved. Go make some noise.",
+  "Built the Fenrir way: duration first, exclusions separate, voice anchored."
+];
+
+var SHUFFLE_MESSAGES = [
+  "Shuffled — same track, new flavour, a combination this session has never seen.",
+  "Rerolled. Locks held, flavour fresh, fingerprint new.",
+  "New draw, zero repeats. The wolf does not chase its own tail.",
+  "Shuffled and checked. Same bones, different coat."
+];
+
+/* Variation pools: the shuffle draws one entry from each pool.
+   The surface varies; the rules (duration first, exclusions separate,
+   accent anchoring, checker) never do. */
+var POOLS = {
+  genre:{
+    altrock:{
+      name:["alt rock","alternative rock","modern alt rock","guitar-driven alt rock"],
+      instruments:["electric guitars, live drums, melodic bass guitar, subtle synth pads",
+        "chiming rhythm guitar, driving live drums, warm bass guitar, piano accents",
+        "layered electric guitars, punchy drum kit, melodic bass lines, atmospheric keys",
+        "crunchy rhythm guitar, soaring lead guitar, tight live drums, deep bass guitar"],
+      production:["wide stereo mix, analog warmth, punchy low end, clear vocal separation",
+        "bright modern rock mix, roomy drums, guitars spread wide, vocal front and centre",
+        "warm tape saturation, dynamic drum room, bass glued to the kick, spacious choruses",
+        "polished radio-ready mix, crisp transients, deep low end, airy top end"],
+      gear:["vintage tube amp guitar tone, room-miked live drums",
+        "jangly twelve-string guitar through a cranked combo amp",
+        "baritone guitar riffing under a shimmering lead line",
+        "palm-muted rhythm guitar opening into wide chorus chords"],
+      lead:["electric guitar","lead guitar","rhythm guitar"]},
+    doom:{
+      name:["doom metal","doom and sludge metal","slow doom metal","sludge metal"],
+      instruments:["downtuned electric guitars, massive slow drums, deep bass guitar, sparse organ",
+        "fuzz-drenched downtuned guitars, cavernous slow drums, sub-heavy bass, distant piano",
+        "monolithic guitar riffs, dragging drum groove, rumbling bass guitar, low synth drones",
+        "thick sludge guitars, huge tom-heavy drums, grinding bass, occasional bell tolls"],
+      production:["huge room reverb, analog saturation, sparse wide mix, crushing low end",
+        "cavernous warehouse ambience, tape-saturated guitars, drums like falling masonry",
+        "dark spacious mix, long reverb tails, bass felt in the chest, everything slow and deliberate",
+        "raw analog mix, amp hum and room tone kept in, monolithic low frequencies"],
+      gear:["downtuned baritone guitar through a cranked tube amp",
+        "fuzz pedal stacked into a vintage bass amp",
+        "single sustained guitar chord ringing into feedback",
+        "bass guitar doubling the riff an octave below the floor"],
+      lead:["downtuned guitar","fuzz guitar","baritone guitar"]},
+    noir:{
+      name:["noir jazz","smoky noir jazz","late-night jazz ballad","cinematic noir jazz"],
+      instruments:["smoky piano, upright bass, brushed drums, muted trumpet, soft strings",
+        "felt piano, walking upright bass, brushwork on snare, breathy saxophone",
+        "sparse piano chords, double bass, soft ride cymbal, vibraphone shimmer",
+        "moody piano, upright bass, brushed kit, muted trumpet answering the vocal"],
+      production:["intimate club recording, warm tape saturation, close and dry vocal",
+        "small-room jazz recording, natural reverb, instruments gathered close together",
+        "late-night lounge ambience, soft compression, everything close and unhurried",
+        "vintage ribbon-microphone warmth, gentle hiss, deep shadows in the mix"],
+      gear:["felt piano, ribbon-miked trumpet",
+        "upright bass played with a bow in the quiet sections",
+        "brushed snare keeping time like a heartbeat",
+        "piano strings muted by hand for a percussive hush"],
+      lead:["piano","muted trumpet","upright bass"]},
+    death:{
+      name:["death metal","melodic death metal","brutal death metal","old-school death metal"],
+      instruments:["tremolo-picked guitars, blast-beat drums, guttural bass, orchestral stabs",
+        "downtuned chugging guitars, relentless double-kick drums, grinding bass, dark synth pads",
+        "razor-sharp rhythm guitars, blast beats, subterranean bass, dissonant lead lines",
+        "galloping palm-muted riffs, thunderous drum kit, thick bass guitar, eerie keyboard textures"],
+      production:["dense aggressive mix, tight low end, cavernous reverb tails",
+        "modern metal production, surgical drum punch, guitars carved and massive",
+        "raw cavernous mix, reverb-soaked leads, bass like shifting earth",
+        "relentless wall of sound, crisp kick drum, wide stereo guitars"],
+      gear:["high-gain amp stack, triggered kick drum",
+        "tremolo riff circling like a warning siren",
+        "pinch harmonics squealing over the main riff",
+        "bass drops landing before each chorus impact"],
+      lead:["tremolo guitar","lead guitar","rhythm guitar"]},
+    synthwave:{
+      name:["synthwave","retro synthwave","outrun synthwave","neon synthwave"],
+      instruments:["analog synth arpeggios, gated-reverb drums, pulsing synth bass, electric guitar leads",
+        "shimmering synth pads, punchy drum machine, octave bass line, chorus guitar",
+        "driving arpeggiated synths, big gated snare, warm analog bass, saxophone accents",
+        "layered retro synths, electronic drums, pulsing bass, melodic lead synth"],
+      production:["retro eighties mix, chorus-drenched pads, wide neon stereo field",
+        "glossy eighties production, huge reverb, sidechained pads pumping gently",
+        "chrome-polished mix, deep analog low end, sparkling high frequencies",
+        "cinematic retro mix, tape echo on the leads, drums the size of a parking garage"],
+      gear:["vintage analog synthesizers, drum machine with gated reverb",
+        "arpeggiator climbing in bright sixteenth notes",
+        "vocoder harmonies tucked under the hook",
+        "tape-delay guitar answering the synth lead"],
+      lead:["analog synth","lead synth","electric guitar"]},
+    folk:{
+      name:["acoustic folk","modern folk","intimate folk","storytelling folk"],
+      instruments:["fingerpicked acoustic guitar, soft piano, brushed percussion, warm strings",
+        "strummed acoustic guitar, gentle banjo, upright bass, soft harmonica",
+        "nylon-string guitar, felt piano, light hand percussion, cello lines",
+        "open-tuned acoustic guitar, mandolin sparkle, soft drums, warm organ pads"],
+      production:["natural room recording, gentle compression, intimate close vocal",
+        "warm living-room recording, wood and air around every instrument",
+        "sparse honest mix, fingers audible on strings, breath between phrases",
+        "soft analog warmth, gentle stereo spread, everything human and unpolished"],
+      gear:["small-body acoustic guitar, upright piano",
+        "capoed acoustic guitar ringing in open tuning",
+        "harmonica swelling under the final chorus",
+        "cello bowing long notes beneath the verses"],
+      lead:["acoustic guitar","fingerpicked guitar","piano"]}
+  },
+  mood:{
+    defiant:{desc:["defiant and unbowed","defiant, chin up and unbroken","stubbornly defiant","defiant with a grin"],
+             paren:["defiant, standing ground","chin up, refusing to fold","planted feet, steady stare","daring the world to move first"]},
+    melancholy:{desc:["melancholy and reflective","wistful and quietly aching","melancholy, looking back","bittersweet and reflective"],
+             paren:["quiet ache, looking back","remembering what the road cost","soft grief, still grateful","eyes on the rear-view mirror"]},
+    euphoric:{desc:["euphoric and soaring","joyful and wide open","euphoric, arms raised","radiant and unstoppable"],
+             paren:["joy breaking through","sunlight after a long winter","laughing at the top of the hill","heart too big for the ribcage"]},
+    eerie:{desc:["eerie and cinematic","unsettling and atmospheric","eerie, beautiful and wrong","haunting and cinematic"],
+             paren:["something watching from the dark","a held breath in an empty house","beauty with teeth","the floorboards know your name"]},
+    tender:{desc:["tender and intimate","gentle and close","tender, heart on the table","soft-spoken and sincere"],
+             paren:["soft, close, honest","a hand held a second longer","saying the quiet part gently","warmth without armour"]},
+    furious:{desc:["furious and relentless","seething and explosive","furious, barely leashed","wrathful and driving"],
+             paren:["barely contained rage","teeth bared, voice shaking","every word a swung hammer","fury with a target"]}
+  },
+  voice:{
+    female:["warm, clear, emotionally direct","bright and expressive with controlled vibrato",
+      "husky and intimate, phrasing behind the beat","powerful and soaring with grit at the edges"],
+    male:["gravel-edged, clear, emotionally direct","deep and weathered, phrasing with weight",
+      "raw and urgent with a cracked edge","smooth baritone warmth with quiet intensity"],
+    duet:["trading lines, joining on the hook","harmonising in thirds on the chorus",
+      "call and response through the verses","voices weaving around each other"],
+    spoken:["measured, close-miked, deliberate pacing","conversational and confessional, pauses that land",
+      "rhythmic spoken delivery riding the groove","low and intimate, every word weighed"],
+    instrumental:["expressive phrasing carrying the melody","melodic lines that sing like a voice",
+      "themes stated, varied and answered","phrasing full of breath and bend"]
+  },
+  energy:{
+    low:["stay intimate and restrained, swelling gently at the hook",
+      "hold a close, hushed dynamic with one gentle lift",
+      "breathe slowly, letting small swells carry the emotion",
+      "keep everything near a whisper until the final line blooms"],
+    mid:["build from quiet verses to open, lifting choruses",
+      "rise and fall in waves, choruses opening wide",
+      "start spare and gather instruments section by section",
+      "pulse steadily, lifting a notch with every chorus"],
+    high:["hit hard in the choruses and pull back only to reload",
+      "slam into each chorus with full-band impact",
+      "keep the pressure high with brief, tense verses",
+      "surge forward, drums pushing every transition"],
+    max:["stay at full intensity with brief drops that make the impact land harder",
+      "run at maximum pressure from the first bar to the last",
+      "leave scarcely a breath between impacts",
+      "stack layers until the final chorus feels seismic"]
+  },
+  space:["cinematic width with a clear sense of space",
+    "a wide soundstage with air around every instrument",
+    "depth and distance you can picture with eyes closed",
+    "a three-dimensional mix with the lead up front",
+    "room ambience that places the band in a real space",
+    "stereo width that wraps around the listener"],
+  recording:["polished studio recording","warm analog studio recording",
+    "high-fidelity studio production","rich, detailed studio sound",
+    "broadcast-ready studio recording","lush studio production with real depth"],
+  extras:[
+    "The arrangement leaves breathing room around the lead so every phrase lands with weight",
+    "Each section earns its entrance, with transitions that feel deliberate rather than abrupt",
+    "The low end stays tight and musical, supporting the harmony while keeping every detail clear",
+    "Textures layer gradually toward the final chorus, rewarding a full listen from start to finish",
+    "The recording favours character and atmosphere over clinical perfection",
+    "Harmonic movement stays simple and memorable, letting melody and lyric carry the weight",
+    "Backing textures answer the lead in the gaps, call and response woven through the arrangement",
+    "The bridge reframes the hook so the final chorus lands with new meaning",
+    "Melodic motifs return in new colours each section, tying the whole track together",
+    "Percussion details reward headphones, small accents tucked at the edges of the mix",
+    "The ending resolves with intention, a final image that lingers after the last note"],
+  chorusMid:["and I am still here, still standing","and I am not done, not by a mile",
+    "with my heart still beating out loud","and the fire in me still burning"],
+  chorusEnd:["let the whole world hear it landing","sing it back until the walls shake",
+    "every scar a reason to stay","this is the sound of coming home"],
+  preChorus:[["Every road I took led back to this","every scar a map I cannot miss"],
+    ["I can feel it rising in my chest","one more step and I will do the rest"],
+    ["All the waiting narrows to a door","I have never wanted anything more"],
+    ["Hear the quiet turning into thunder","feel the ground begin to shudder"]],
+  bridge:[["If the lights go out, I will sing in the dark","every ending is a place to start"],
+    ["Strip it all away and what remains","is a heart still beating through the pain"],
+    ["Maybe breaking was the way to mend","maybe this is where the story bends"],
+    ["Hold the line when the night gets long","turn the hurting into a song"]],
+  verseSets:[["and the quiet that it leaves behind","every shadow on the wall","is another way back through time"],
+    ["and the miles still humming in my bones","every streetlight flickering gold","is a story only I have known"],
+    ["with the morning breaking soft and slow","every doubt I carried letting go","there is further still I mean to go"],
+    ["and the echoes of the life I knew","every colour bleeding into blue","still the road is pulling me through"]],
+  chorusCue:["full voice, open and soaring","big and anthemic, harmony stacked",
+    "belted with everything behind it","open-throated and triumphant"],
+  verseCue:["close and intimate","conversational, almost confided",
+    "restrained, letting the words lead","low and steady, tension underneath"],
+  introAction:["sets the scene","opens the door","strikes the first match","lays the foundation"],
+  outroAction:["fades with intention","rings out into silence","exhales and settles","lets the last chord bloom"],
+  breakdownAction:["strips back to the bone","drops to a heartbeat","pulls the floor away","holds its breath"]
+};
+
+/* Variation pools for the 94 added genres and 94 added moods, generated
+   from each entry's own instruments, lead, category production flavour
+   and mood wording — so every library pick shuffles like the originals. */
+Object.keys(GENRE_META).forEach(function(key){
+  var meta = GENRE_META[key], label = GENRES[key].label;
+  var base = label.length <= 4 ? label : label.toLowerCase();
+  POOLS.genre[key] = {
+    name:[base, "modern " + base, base + " arrangement", "expressive " + base],
+    instruments:[meta.instruments,
+      meta.lead + " up front over " + meta.instruments,
+      meta.instruments + ", layered backing textures",
+      meta.instruments + ", dynamic lifts into each chorus"],
+    production:meta.prod.concat([
+      "polished studio mix, clear separation, punchy low end",
+      "warm analog mix, wide stereo field, lead front and centre"]),
+    gear:[meta.lead + " carrying the signature motif",
+      meta.lead + " featured in the intro and bridge",
+      meta.lead + " weaving around the main theme",
+      meta.lead + " with character and presence"],
+    lead:[meta.lead, meta.lead + " lead", "featured " + meta.lead]
+  };
+});
+Object.keys(MOODS).forEach(function(key){
+  if (POOLS.mood[key]) return;
+  var mood = MOODS[key], word = mood.label.toLowerCase();
+  POOLS.mood[key] = {
+    desc:[mood.desc, word + " and deeply felt", "deeply " + word,
+          word + " from the first note to the last"],
+    paren:[mood.paren, word + " and honest",
+           "feeling " + word + " all the way through", word + ", holding nothing back"]
+  };
+});
+
+/* ---------------- state ---------------- */
+var state = { genre:"altrock", mood:"defiant", exclude:{autotune:true}, preset:0, builds:0,
+              variation:null, seen:{}, generated:0, blocked:0, shuffles:0 };
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------------- helpers ---------------- */
+function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function durationPhrase(min, sec){
+  var words = {2:"two",3:"three",4:"four",5:"five"};
+  var p = "duration " + words[min] + " minutes";
+  if (sec > 0) p += " " + sec + " seconds";
+  return p;
+}
+function tempoWord(bpm){
+  if (bpm < 70) return "Glacial. Every note has room to breathe.";
+  if (bpm < 90) return "Slow and heavy — patience is the point.";
+  if (bpm < 110) return "Mid-tempo groove, easy to move to.";
+  if (bpm < 135) return "Driving. Forward momentum all the way.";
+  if (bpm < 160) return "Fast and urgent.";
+  return "Full throttle. Hold on.";
+}
+function energyWord(e){
+  if (e <= 3) return "Intimate — close to the microphone, nowhere to hide.";
+  if (e <= 6) return "Balanced — builds and breathes.";
+  if (e <= 8) return "Big — choruses that lift the roof.";
+  return "Maximum — wall of sound, dynamics be damned.";
+}
+function energyBand(e){
+  if (e <= 3) return "low";
+  if (e <= 6) return "mid";
+  if (e <= 8) return "high";
+  return "max";
+}
+function pick(arr, idx){ return arr[((idx % arr.length) + arr.length) % arr.length]; }
+function randIdx(n){ return Math.floor(Math.random() * n); }
+
+/* One draw from every pool. Indices only — the builders resolve them
+   against the current genre, mood and voice, so changing a locked
+   setting keeps the same flavour draw until the next shuffle. */
+function drawVariation(){
+  var order = POOLS.extras.map(function(_, i){ return i; });
+  for (var i = order.length - 1; i > 0; i--){
+    var j = randIdx(i + 1), t = order[i]; order[i] = order[j]; order[j] = t;
+  }
+  return {
+    genreName:randIdx(4), instruments:randIdx(4), production:randIdx(4),
+    gear:randIdx(4), lead:randIdx(3),
+    moodDesc:randIdx(4), moodParen:randIdx(4), voiceDelivery:randIdx(4),
+    energy:randIdx(4), space:randIdx(POOLS.space.length),
+    recording:randIdx(POOLS.recording.length), extrasOrder:order,
+    chorusMid:randIdx(4), chorusEnd:randIdx(4), preChorus:randIdx(4),
+    bridge:randIdx(4), verseSet:randIdx(4),
+    chorusCue:randIdx(4), verseCue:randIdx(4),
+    introAction:randIdx(4), outroAction:randIdx(4), breakdownAction:randIdx(4)
+  };
+}
+/* Lower bound on distinct prompts for a setup: the product of the
+   pool sizes that always reach the output. Extras ordering and the
+   lyric scaffold multiply it further, so this understates on purpose. */
+function combinationCount(inp){
+  var g = POOLS.genre[inp.genreKey], m = POOLS.mood[inp.moodKey];
+  return g.name.length * g.instruments.length * g.production.length *
+         g.gear.length * g.lead.length *
+         m.desc.length * m.paren.length *
+         POOLS.voice[inp.voiceKey].length *
+         POOLS.energy[energyBand(inp.energy)].length *
+         POOLS.space.length * POOLS.recording.length;
+}
+/* FNV-1a fingerprint of the three fields exactly as generated. */
+function fingerprint(style, exclude, lyrics){
+  var s = style + "\n" + exclude + "\n" + lyrics, h = 0x811c9dc5;
+  for (var i = 0; i < s.length; i++){
+    h ^= s.charCodeAt(i);
+    h = (h * 0x01000193) >>> 0;
+  }
+  var hex = h.toString(16).toUpperCase();
+  while (hex.length < 8) hex = "0" + hex;
+  return "#" + hex;
+}
+
+/* ---------------- build the fields ---------------- */
+function readInputs(){
+  return {
+    title: $("title").value.trim() || "Untitled",
+    theme: $("theme").value.trim() || "a story still being written",
+    genre: GENRES[state.genre], genreKey: state.genre,
+    mood: MOODS[state.mood], moodKey: state.mood,
+    voiceKey: $("voice").value, voice: VOICES[$("voice").value],
+    accent: ACCENTS[$("accent").value],
+    tempo: parseInt($("tempo").value, 10),
+    key: $("key").value,
+    structure: $("structure").value,
+    min: parseInt($("durMin").value, 10),
+    sec: parseInt($("durSec").value, 10),
+    energy: parseInt($("energy").value, 10),
+    userLyrics: $("userLyrics").value
+  };
+}
+
+function buildStyle(inp){
+  var v = state.variation, g = POOLS.genre[inp.genreKey], m = POOLS.mood[inp.moodKey];
+  var accentPhrase = "";
+  if (inp.accent && inp.voiceKey !== "instrumental"){
+    accentPhrase = " with a " + inp.accent.label + " accent, " + inp.accent.markers;
+  }
+  var delivery = pick(POOLS.voice[inp.voiceKey], v.voiceDelivery);
+  var voicePhrase = inp.voiceKey === "instrumental"
+    ? "instrumental arrangement led by " + pick(g.lead, v.lead) + ", " + delivery
+    : inp.voice.label + accentPhrase + ", " + delivery;
+  var style =
+    durationPhrase(inp.min, inp.sec) + ", " +
+    pick(g.name, v.genreName) + ", " + pick(m.desc, v.moodDesc) + ", " +
+    inp.tempo + " BPM in " + inp.key + ", " +
+    voicePhrase + ", " +
+    pick(g.instruments, v.instruments) + ", " +
+    pick(g.production, v.production) + ", " +
+    "dynamics that " + pick(POOLS.energy[energyBand(inp.energy)], v.energy) + ", " +
+    pick(POOLS.space, v.space) + ", " + pick(POOLS.recording, v.recording);
+  /* Fill toward the 500–750 sweet spot with shuffled detail sentences,
+     so the closing of Style varies along with everything else. */
+  for (var i = 0; i < v.extrasOrder.length && style.length < 560; i++){
+    var extra = POOLS.extras[v.extrasOrder[i]];
+    if ((style + ". " + extra).length <= 735) style += ". " + extra;
+  }
+  return style + ".";
+}
+
+function autoExclusions(inp){
+  var list = [];
+  function add(x){ if (x && list.indexOf(x) === -1) list.push(x); }
+  inp.genre.exclude.forEach(add);
+  if (inp.accent && inp.voiceKey !== "instrumental") inp.accent.competing.forEach(add);
+  add(inp.voice.exclude);
+  return list;
+}
+function buildExclude(inp){
+  var list = autoExclusions(inp);
+  Object.keys(state.exclude).forEach(function(k){
+    if (state.exclude[k] && list.indexOf(k) === -1) list.push(k);
+  });
+  return list.join(", ");
+}
+
+function scaffoldLines(section, inp){
+  var v = state.variation;
+  var theme = inp.theme.replace(/\.$/, "");
+  var hook = cap(theme);
+  if (section.indexOf("Chorus") > -1 && section !== "Pre-Chorus"){
+    return [hook, pick(POOLS.chorusMid, v.chorusMid), hook, pick(POOLS.chorusEnd, v.chorusEnd)];
+  }
+  if (section === "Pre-Chorus") return pick(POOLS.preChorus, v.preChorus).slice();
+  if (section === "Bridge") return pick(POOLS.bridge, v.bridge).slice();
+  if (section.indexOf("Verse") > -1){
+    return ["Still thinking about " + theme].concat(pick(POOLS.verseSets, v.verseSet));
+  }
+  return [];
+}
+
+function buildLyrics(inp){
+  var v = state.variation, g = POOLS.genre[inp.genreKey], m = POOLS.mood[inp.moodKey];
+  var accentNote = (inp.accent && inp.voiceKey !== "instrumental")
+    ? ", " + inp.accent.label + " accent, " + inp.accent.markers : "";
+  var lines = [];
+  lines.push("[Title: " + inp.title + "]");
+  lines.push("[Who and Delivery: " + inp.voice.label + accentNote + ", " +
+             pick(POOLS.voice[inp.voiceKey], v.voiceDelivery) + "]");
+  lines.push("[Anchor: " + pick(g.gear, v.gear) + "]");
+  lines.push("[Mood: " + pick(m.desc, v.moodDesc) + "] [Key: " + inp.key + "] [Tempo: " + inp.tempo + " BPM]");
+  lines.push("[Theme: " + inp.theme + "]");
+  lines.push("");
+
+  var sections = STRUCTURES[inp.structure];
+  var userChunks = inp.userLyrics.trim()
+    ? inp.userLyrics.trim().split(/\n\s*\n/) : [];
+  var chunkIdx = 0;
+
+  sections.forEach(function(section, idx){
+    var isIntroOutro = (section === "Intro" || section === "Outro" || section === "Breakdown");
+    lines.push("[" + section + "]");
+    lines.push("(" + pick(m.paren, v.moodParen) + ")");
+    if (isIntroOutro || inp.voiceKey === "instrumental"){
+      var action = section === "Outro" ? pick(POOLS.outroAction, v.outroAction)
+                 : section === "Breakdown" ? pick(POOLS.breakdownAction, v.breakdownAction)
+                 : pick(POOLS.introAction, v.introAction);
+      lines.push("[" + pick(g.lead, v.lead) + " " + action + ", carrying the " +
+                 (section === "Outro" ? "final chord" : "main motif") + "]");
+    } else {
+      var cueVoice = inp.voiceKey === "duet"
+        ? (section.indexOf("Chorus") > -1 ? "both voices" : (idx % 2 ? "male vocal" : "female vocal"))
+        : inp.voice.cue;
+      lines.push("[" + cueVoice + accentNote + ", " +
+                 (section.indexOf("Chorus") > -1 ? pick(POOLS.chorusCue, v.chorusCue)
+                                                  : pick(POOLS.verseCue, v.verseCue)) + "]");
+      if (userChunks.length){
+        if (chunkIdx < userChunks.length){
+          lines.push(userChunks[chunkIdx]);
+          chunkIdx++;
+        }
+      } else {
+        scaffoldLines(section, inp).forEach(function(l){ lines.push(l); });
+      }
+    }
+    lines.push("");
+  });
+  /* any leftover user chunks keep their place at the end, word for word */
+  while (chunkIdx < userChunks.length){
+    lines.push("[Verse]");
+    lines.push("(" + pick(m.paren, v.moodParen) + ")");
+    lines.push("[" + inp.voice.cue + accentNote + ", " + pick(POOLS.verseCue, v.verseCue) + "]");
+    lines.push(userChunks[chunkIdx]);
+    lines.push("");
+    chunkIdx++;
+  }
+  return lines.join("\n").trim();
+}
+
+function updateShuffleStats(inp){
+  $("statCombos").textContent = combinationCount(inp).toLocaleString("en-CA") + "+";
+  $("statGenerated").textContent = String(state.generated);
+  $("statBlocked").textContent = String(state.blocked);
+  $("statFingerprint").textContent =
+    fingerprint($("styleOut").value, $("excludeOut").value, $("lyricsOut").value);
+}
+function buildAll(){
+  var inp = readInputs();
+  if (!state.variation) state.variation = drawVariation();
+  $("styleOut").value = buildStyle(inp);
+  $("excludeOut").value = buildExclude(inp);
+  $("autoExclude").textContent = "Auto-added for this genre, voice" +
+    (inp.accent && inp.voiceKey !== "instrumental" ? " and accent" : "") + ": " +
+    autoExclusions(inp).join(", ") + ". Your library picks join them in the field.";
+  $("lyricsOut").value = buildLyrics(inp);
+  $("settingsLine").innerHTML =
+    "<b>Settings:</b> Custom Mode · Instrumental toggle <b>OFF</b> — the Lyrics field carries the spec sheet, " +
+    "and turning it on would retract that field. Paste Style into “describe your song”, then Exclude, then Lyrics.";
+  runChecker();
+  updateShuffleStats(inp);
+}
+
+/* The never-repeat gate: draw a fresh flavour combination, fingerprint
+   the exact three fields it produces, and throw the draw back if that
+   fingerprint has been generated before this session. Locked settings
+   (genre, voice, accent, tempo, key, length, user lyrics) are inputs,
+   never part of the draw. */
+function generateFresh(kind){
+  var inp = readInputs();
+  var fp = null, attempts = 0;
+  while (attempts < 500){
+    state.variation = drawVariation();
+    fp = fingerprint(buildStyle(inp), buildExclude(inp), buildLyrics(inp));
+    if (!state.seen[fp]) break;
+    state.blocked++;
+    attempts++;
+    fp = null;
+  }
+  var msg = $("doneMsg");
+  if (fp === null){
+    buildAll();
+    msg.textContent = "Every combination for this exact setup has been generated this session — change any setting and the pool opens up again.";
+    msg.classList.add("show");
+    return;
+  }
+  state.seen[fp] = true;
+  state.generated++;
+  buildAll();
+  if (kind === "shuffle"){
+    state.shuffles++;
+    msg.textContent = SHUFFLE_MESSAGES[(state.shuffles - 1) % SHUFFLE_MESSAGES.length] +
+      " Fingerprint " + fp + " — prompt " + state.generated + " this session, still zero repeats.";
+  } else {
+    state.builds++;
+    msg.textContent = DONE_MESSAGES[(state.builds - 1) % DONE_MESSAGES.length] +
+      " Fingerprint " + fp + " — prompt " + state.generated + " this session, still zero repeats.";
+  }
+  msg.classList.add("show");
+}
+
+/* ---------------- checker ---------------- */
+function runChecker(){
+  var style = $("styleOut").value, exclude = $("excludeOut").value, lyrics = $("lyricsOut").value;
+  var inp = readInputs();
+  var notes = [];
+  function note(ok, text){ notes.push({ok:ok, text:text}); }
+
+  var styleLen = style.length, lyricsLen = lyrics.length;
+  $("styleCount").textContent = styleLen + " / 500–750 chars";
+  $("styleCount").classList.toggle("bad", styleLen < 500 || styleLen > 750);
+  $("excludeCount").textContent = exclude.length + " chars";
+  $("lyricsCount").textContent = lyricsLen + " / 4,700 chars";
+  $("lyricsCount").classList.toggle("bad", lyricsLen > 4700);
+
+  /* Fenrir check — the house rules */
+  var fenrir = 0;
+  if (/^duration (two|three|four|five) minutes/.test(style)){ fenrir += 25;
+    note(true, "Duration leads Style, spelled the way Suno listens for it."); }
+  else note(false, "Style should open with the duration phrase — that is where Suno listens for length.");
+  if (styleLen >= 500 && styleLen <= 750){ fenrir += 25;
+    note(true, "Style sits in the 500–750 sweet spot (" + styleLen + " characters)."); }
+  else note(false, "Style is " + styleLen + " characters — aim for 500–750 so nothing important gets trimmed.");
+  if (exclude.trim()){ fenrir += 20;
+    note(true, "Exclusions live in Exclude Styles, where they belong."); }
+  else note(false, "Exclude Styles is empty — tell Suno what to keep out, in its own field.");
+  if (/\[Who and Delivery:/.test(lyrics) && /\[Anchor:/.test(lyrics)){ fenrir += 15;
+    note(true, "Spec sheet header is in place: voice, delivery and gear anchor up top."); }
+  else note(false, "The spec sheet header is missing from Lyrics — voice and anchor belong at the top.");
+  if (inp.accent && inp.voiceKey !== "instrumental"){
+    var anchored = style.indexOf(inp.accent.label) > -1 &&
+                   lyrics.indexOf(inp.accent.label) > -1 &&
+                   exclude.length > 0;
+    if (anchored){ fenrir += 15;
+      note(true, inp.accent.label + " accent is anchored in Style, the header and every vocal cue, with competing accents excluded."); }
+    else note(false, "Accent needs anchoring in Style, the header and each vocal cue to survive the genre.");
+  } else fenrir += 15;
+
+  /* Density — spacing and cue weight */
+  var density = 0;
+  var sectionCount = (lyrics.match(/^\[(Intro|Verse|Pre-Chorus|Chorus|Bridge|Final Chorus|Breakdown|Outro)/gm) || []).length;
+  if (sectionCount >= 5) density += 35; else if (sectionCount >= 3) density += 20;
+  if (/\n\n\[/.test(lyrics)) density += 30;
+  else note(false, "Sections want a blank line between them so Suno reads the staging cleanly.");
+  var heavyCues = (lyrics.match(/\[[^\]]*(,[^\]]*){5,}\]/g) || [])
+    .filter(function(c){ return c.indexOf("Who and Delivery") === -1 && c.indexOf("Anchor") === -1 && c.indexOf("accent") === -1; }).length;
+  if (heavyCues === 0){ density += 35;
+    note(true, "Every cue stays light — one instrument, one action, one job."); }
+  else note(false, heavyCues + " cue(s) carry too many instructions at once. One effect per section reads better.");
+
+  /* Refinement — clean wording */
+  var refinement = 0;
+  if (!/\b(no|never|without|don'?t)\b/i.test(style)){ refinement += 40;
+    note(true, "No negatives hiding in Style — removals are handled by leaving things out."); }
+  else note(false, "Style contains a negative. Suno hears the noun, not the “no” — move it to Exclude.");
+  if (lyricsLen <= 4700){ refinement += 35;
+    note(true, "Lyrics at " + lyricsLen + " characters, safely under the 4,700 working cap."); }
+  else note(false, "Lyrics run past 4,700 characters — trim before Suno truncates the ending.");
+  if (inp.voiceKey === "duet"){
+    if (/both voices/.test(lyrics) && /female vocal/.test(lyrics) && /male vocal/.test(lyrics)) refinement += 25;
+    else note(false, "A duet wants anchoring in Style, the header and each single-voice section.");
+  } else refinement += 25;
+
+  /* Craft — the song itself */
+  var craft = 0;
+  if (inp.title && inp.title !== "Untitled") craft += 25;
+  if (inp.theme) craft += 25;
+  if (/\d+ BPM/.test(style) && style.indexOf(inp.key) > -1) craft += 25;
+  if (inp.userLyrics.trim()){ craft += 25;
+    note(true, "Your lyrics are staged word for word — punctuation, line breaks and all."); }
+  else { craft += 15;
+    note(true, "Lyric scaffold drafted from your theme — edit it in the Lyrics field, or paste your own words on the left."); }
+
+  var scores = [
+    {name:"Fenrir check", val:fenrir},
+    {name:"Density", val:density},
+    {name:"Refinement", val:refinement},
+    {name:"Craft", val:craft}
+  ];
+  $("scores").innerHTML = scores.map(function(s){
+    return '<div class="score"><div class="s-top"><span>' + s.name + '</span><span>' + s.val + ' / 100</span></div>' +
+           '<div class="bar"><i style="width:' + s.val + '%"></i></div></div>';
+  }).join("");
+  $("notes").innerHTML = notes.map(function(n){
+    return '<li class="' + (n.ok ? "ok" : "warn") + '"><span class="dot">' + (n.ok ? "✓" : "!") +
+           '</span><span>' + n.text + '</span></li>';
+  }).join("");
+  return scores;
+}
+
+/* ---------------- copy & download ---------------- */
+function copyText(text, btn){
+  function done(){
+    if (btn){
+      var old = btn.textContent;
+      btn.textContent = "Copied ✓"; btn.classList.add("copied");
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+    }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(e){}
+    document.body.removeChild(ta); done();
+  }
+}
+function allFieldsText(){
+  var inp = readInputs();
+  return "# " + inp.title + "\n\n## Style of Music (describe your song)\n\n```\n" + $("styleOut").value +
+    "\n```\n\n## Exclude Styles\n\n```\n" + $("excludeOut").value +
+    "\n```\n\n## Lyrics\n\n```\n" + $("lyricsOut").value + "\n```\n";
+}
+function downloadMd(){
+  var inp = readInputs();
+  var scores = runChecker();
+  var md = allFieldsText() +
+    "\n## Settings\n\nCustom Mode · Instrumental toggle OFF (Lyrics carries the spec sheet) · " +
+    inp.tempo + " BPM · " + inp.key + " · target " + inp.min + ":" + (inp.sec < 10 ? "0" : "") + inp.sec + "\n" +
+    "\n## Checker\n\n" + scores.map(function(s){ return "- " + s.name + ": " + s.val + " / 100"; }).join("\n") +
+    "\n\n## Variation\n\n- Fingerprint: " +
+    fingerprint($("styleOut").value, $("excludeOut").value, $("lyricsOut").value) +
+    "\n- Builds & shuffles this session: " + state.generated +
+    " · repeats blocked: " + state.blocked +
+    "\n- Combinations in the pools for this setup: " +
+    combinationCount(inp).toLocaleString("en-CA") + "+\n" +
+    "\nBuilt with the Cyberwolf Fenrir Suno Prompt Studio (concept).\n";
+  var blob = new Blob([md], {type:"text/markdown"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = inp.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-suno-prompt.md";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+}
+
+/* ---------------- controls wiring ---------------- */
+/* ---------------- library pickers ----------------
+   The main builder shows only the current picks. Each library lives in
+   its own full section: tap Browse, search or scroll the categories,
+   pick, and land straight back on the builder. Exclusions are
+   multi-select, so that section stays open until Done / Back. */
+var openPicker = null, pickerReturnFocus = null;
+
+function genreCategory(key){
+  for (var i = 0; i < GENRE_GROUPS.length; i++)
+    if (GENRE_GROUPS[i].keys.indexOf(key) > -1) return GENRE_GROUPS[i].cat;
+  return "";
+}
+function moodCategory(key){
+  for (var i = 0; i < MOOD_GROUPS.length; i++)
+    if (MOOD_GROUPS[i].keys.indexOf(key) > -1) return MOOD_GROUPS[i].cat;
+  return "";
+}
+function selectedExclusions(){
+  return EXCLUDE_OPTIONS.filter(function(k){ return state.exclude[k]; });
+}
+function updateLaunchers(){
+  $("genreValue").textContent = GENRES[state.genre].label;
+  $("genreSub").textContent = genreCategory(state.genre) + " · starts at " + GENRES[state.genre].tempo + " BPM";
+  $("genreCta").textContent = "Browse " + Object.keys(GENRES).length + " →";
+  $("moodValue").textContent = MOODS[state.mood].label;
+  $("moodSub").textContent = moodCategory(state.mood) + " · " + MOODS[state.mood].desc;
+  $("moodCta").textContent = "Browse " + Object.keys(MOODS).length + " →";
+  var picked = selectedExclusions();
+  $("excludeValue").textContent = picked.length === 0 ? "None selected"
+    : picked.length + " selected";
+  $("excludeLaunch").textContent = "Browse " + EXCLUDE_OPTIONS.length + " →";
+  var summary = $("excludeSummary"); summary.innerHTML = "";
+  picked.slice(0, 6).forEach(function(name){
+    var chip = document.createElement("span"); chip.className = "sel-chip";
+    chip.appendChild(document.createTextNode(name));
+    var x = document.createElement("button");
+    x.type = "button"; x.textContent = "×";
+    x.setAttribute("aria-label", "Remove exclusion: " + name);
+    x.addEventListener("click", function(){
+      state.exclude[name] = false; renderChips(); buildAll(false);
+    });
+    chip.appendChild(x); summary.appendChild(chip);
+  });
+  if (picked.length > 6){
+    var more = document.createElement("span"); more.className = "sel-more";
+    more.textContent = "+ " + (picked.length - 6) + " more in the library";
+    summary.appendChild(more);
+  }
+  $("excludeFootText").textContent = picked.length === 0
+    ? "Nothing selected yet — tap anything you want kept out."
+    : picked.length + (picked.length === 1 ? " exclusion" : " exclusions") +
+      " selected: " + picked.slice(0, 4).join(", ") + (picked.length > 4 ? "…" : "");
+  $("excludeDoneTop").textContent = "Done" + (picked.length ? " (" + picked.length + ")" : "");
+}
+function renderChips(){
+  updateLaunchers();
+  if (openPicker) renderPickerList(openPicker);
+}
+
+function pickerGroups(kind){
+  if (kind === "genre") return GENRE_GROUPS.map(function(g){
+    return {cat:g.cat, items:g.keys.map(function(k){ return {key:k, label:GENRES[k].label}; })};
+  });
+  if (kind === "mood") return MOOD_GROUPS.map(function(g){
+    return {cat:g.cat, items:g.keys.map(function(k){ return {key:k, label:MOODS[k].label}; })};
+  });
+  return EXCLUDE_GROUPS.map(function(g){
+    return {cat:g.cat, items:g.items.map(function(k){ return {key:k, label:k}; })};
+  });
+}
+function pickerIsOn(kind, key){
+  if (kind === "genre") return state.genre === key;
+  if (kind === "mood") return state.mood === key;
+  return !!state.exclude[key];
+}
+function pickFromLibrary(kind, key){
+  if (kind === "genre"){
+    state.genre = key; state.preset = -1; renderPresets();
+    $("tempo").value = GENRES[key].tempo; syncSliders();
+    renderChips(); buildAll(false); closePicker();
+  } else if (kind === "mood"){
+    state.mood = key;
+    renderChips(); buildAll(false); closePicker();
+  } else {
+    state.exclude[key] = !state.exclude[key];
+    renderChips(); buildAll(false);
+  }
+}
+function renderPickerList(kind){
+  var query = $("search-" + kind).value.trim().toLowerCase();
+  var list = $("list-" + kind); list.innerHTML = "";
+  var total = 0, shown = 0;
+  pickerGroups(kind).forEach(function(group){
+    total += group.items.length;
+    var matches = group.items.filter(function(item){
+      return !query || item.label.toLowerCase().indexOf(query) > -1 ||
+             group.cat.toLowerCase().indexOf(query) > -1;
+    });
+    if (!matches.length) return;
+    shown += matches.length;
+    var section = document.createElement("div"); section.className = "picker-group";
+    var h = document.createElement("h3");
+    h.appendChild(document.createTextNode(group.cat));
+    var count = document.createElement("span");
+    count.textContent = matches.length + (query ? " of " + group.items.length : "");
+    h.appendChild(count); section.appendChild(h);
+    var chips = document.createElement("div"); chips.className = "picker-chips";
+    chips.setAttribute("role", "group"); chips.setAttribute("aria-label", group.cat);
+    matches.forEach(function(item){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (kind === "exclude" ? " excl" : "");
+      b.textContent = item.label;
+      b.setAttribute("aria-pressed", pickerIsOn(kind, item.key) ? "true" : "false");
+      b.addEventListener("click", function(){ pickFromLibrary(kind, item.key); });
+      chips.appendChild(b);
+    });
+    section.appendChild(chips); list.appendChild(section);
+  });
+  if (!shown){
+    var empty = document.createElement("p"); empty.className = "picker-empty";
+    empty.textContent = "Nothing matches “" + $("search-" + kind).value.trim() +
+      "” — try a shorter search, or clear it to see all " + total + ".";
+    list.appendChild(empty);
+  }
+  var noun = kind === "genre" ? "genres" : kind === "mood" ? "moods" : "exclusions";
+  $("count-" + kind).textContent = query
+    ? shown + " of " + total + " " + noun + " match"
+    : total + " " + noun + " · " + pickerGroups(kind).length + " categories";
+}
+function openLibrary(kind, launcher){
+  openPicker = kind; pickerReturnFocus = launcher || null;
+  var view = $("picker-" + kind);
+  view.hidden = false;
+  document.body.classList.add("picker-open");
+  view.scrollTop = 0;
+  renderPickerList(kind);
+  updateLaunchers();
+  var back = view.querySelector(".back-btn");
+  if (back) back.focus();
+}
+function closePicker(){
+  if (!openPicker) return;
+  $("picker-" + openPicker).hidden = true;
+  openPicker = null;
+  document.body.classList.remove("picker-open");
+  if (pickerReturnFocus) pickerReturnFocus.focus();
+  pickerReturnFocus = null;
+}
+$("genreLaunch").addEventListener("click", function(){ openLibrary("genre", $("genreLaunch")); });
+$("moodLaunch").addEventListener("click", function(){ openLibrary("mood", $("moodLaunch")); });
+$("excludeLaunch").addEventListener("click", function(){ openLibrary("exclude", $("excludeLaunch")); });
+document.querySelectorAll("[data-close-picker]").forEach(function(btn){
+  btn.addEventListener("click", closePicker);
+});
+document.querySelectorAll("[data-random]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var kind = btn.getAttribute("data-random");
+    var keys = Object.keys(kind === "genre" ? GENRES : MOODS);
+    var current = kind === "genre" ? state.genre : state.mood;
+    var key = current;
+    while (key === current) key = keys[randIdx(keys.length)];
+    pickFromLibrary(kind, key);
+  });
+});
+["genre","mood","exclude"].forEach(function(kind){
+  $("search-" + kind).addEventListener("input", function(){ renderPickerList(kind); });
+});
+$("excludeClear").addEventListener("click", function(){
+  state.exclude = {}; renderChips(); buildAll(false);
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && openPicker) closePicker();
+});
+function renderPresets(){
+  var el = $("presets"); el.innerHTML = "";
+  PRESETS.forEach(function(p, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "preset"; b.textContent = p.name;
+    b.setAttribute("aria-pressed", state.preset === i ? "true" : "false");
+    b.addEventListener("click", function(){ applyPreset(i); });
+    el.appendChild(b);
+  });
+}
+function applyPreset(i){
+  var p = PRESETS[i]; state.preset = i;
+  state.genre = p.genre; state.mood = p.mood;
+  state.exclude = {};
+  p.exclude.forEach(function(x){ state.exclude[x] = true; });
+  $("title").value = p.title; $("theme").value = p.theme;
+  $("voice").value = p.voice; $("accent").value = p.accent;
+  $("tempo").value = p.tempo; $("key").value = p.key;
+  $("structure").value = p.structure;
+  $("durMin").value = String(p.min); $("durSec").value = String(p.sec);
+  $("energy").value = p.energy;
+  renderPresets(); renderChips(); syncSliders(); buildAll(false);
+}
+function syncSliders(){
+  var bpm = parseInt($("tempo").value, 10);
+  $("tempoVal").textContent = bpm + " BPM";
+  $("tempoWord").textContent = tempoWord(bpm);
+  var e = parseInt($("energy").value, 10);
+  $("energyVal").textContent = e + " / 10";
+  $("energyWord").textContent = energyWord(e);
+}
+
+/* waveform decoration */
+(function(){
+  var svg = $("wave"), html = "", seed = 7;
+  for (var i = 0; i < 90; i++){
+    seed = (seed * 16807) % 2147483647;
+    var h = 6 + (seed % 34);
+    html += '<rect x="' + (i * 13.4) + '" y="' + ((44 - h) / 2) + '" width="7" height="' + h + '" rx="3.5"></rect>';
+  }
+  svg.innerHTML = html;
+})();
+
+["title","theme","voice","accent","key","structure","durMin","durSec","userLyrics"].forEach(function(id){
+  $(id).addEventListener("input", function(){ buildAll(false); });
+  $(id).addEventListener("change", function(){ buildAll(false); });
+});
+["tempo","energy"].forEach(function(id){
+  $(id).addEventListener("input", function(){ syncSliders(); buildAll(false); });
+});
+["styleOut","excludeOut","lyricsOut"].forEach(function(id){
+  $(id).addEventListener("input", runChecker);
+});
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){ copyText($(btn.getAttribute("data-copy")).value, btn); });
+});
+$("copyAllBtn").addEventListener("click", function(){ copyText(allFieldsText(), $("copyAllBtn")); });
+$("mobileCopy").addEventListener("click", function(){ copyText(allFieldsText(), $("mobileCopy")); });
+$("downloadBtn").addEventListener("click", downloadMd);
+function buildAndShow(){
+  generateFresh("build");
+  if (window.innerWidth <= 920){
+    $("output").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+}
+$("buildBtn").addEventListener("click", buildAndShow);
+$("mobileBuild").addEventListener("click", buildAndShow);
+$("shuffleBtn").addEventListener("click", function(){ generateFresh("shuffle"); });
+$("mobileShuffle").addEventListener("click", function(){
+  generateFresh("shuffle");
+  $("output").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* first paint: preset one, fully built — and fingerprinted, so even
+   the opening prompt can never be generated again this session */
+renderPresets(); renderChips(); syncSliders();
+state.variation = drawVariation();
+(function(){
+  var inp = readInputs();
+  state.seen[fingerprint(buildStyle(inp), buildExclude(inp), buildLyrics(inp))] = true;
+  state.generated = 1;
+})();
+buildAll();
+</script>
+</body>
+</html>
