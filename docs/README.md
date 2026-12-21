@@ -9,3 +9,5 @@ Guides for the Suno Prompt Toolkit.
 
 The toolkit itself is one file, `suno_toolkit_complete.py`, in the repo root.
 Run `python3 suno_toolkit_complete.py selftest` any time to check it is healthy.
+
+- [Suno Prompt Studio](../app/) — the live web app: prompt builder, teaching layer, and mastering studio.

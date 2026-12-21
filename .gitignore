@@ -1,0 +1,5 @@
+suno_toolkit.pyz
+__pycache__/
+*.pyc
+*-prompt.txt
+*-prompt.md

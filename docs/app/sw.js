@@ -1,14 +1,12 @@
 /* Cyberwolf Fenrir — Suno Prompt Studio service worker.
    Caches the studio shell so it opens offline after the first visit.
    Bump CACHE when the shell changes so visitors pick up the new build. */
-var CACHE = "fenrir-studio-v4";
+var CACHE = "fenrir-studio-v5";
 var SHELL = [
   "./",
   "./index.html",
   "./assets/manifest.webmanifest",
   "./assets/icon.svg",
-  "./assets/icon-192.png",
-  "./assets/icon-512.png"
 ];
 
 self.addEventListener("install", function(event){
@@ -40,7 +38,7 @@ self.addEventListener("fetch", function(event){
     event.respondWith(
       fetch(req).then(function(res){
         var copy = res.clone();
-        caches.open(CACHE).then(function(cache){ cache.put("./index.html", copy); });
+        caches.open(CACHE).then(function(cache){ if (res.ok) cache.put("./index.html", copy); });
         return res;
       }).catch(function(){
         return caches.match("./index.html").then(function(hit){
@@ -57,7 +55,7 @@ self.addEventListener("fetch", function(event){
       var network = fetch(req).then(function(res){
         if (res && res.ok){
           var copy = res.clone();
-          caches.open(CACHE).then(function(cache){ cache.put(req, copy); });
+          caches.open(CACHE).then(function(cache){ if (res.ok) cache.put(req, copy); });
         }
         return res;
       }).catch(function(){ return hit; });

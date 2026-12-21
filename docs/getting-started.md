@@ -86,7 +86,7 @@ Rules that came out of listening, not theory:
 | `rockstar demo` / `rockstar genres` / `rockstar spec …` | Genre templates, Style builder, track specs, album/setlist tools. |
 | `full-check --style … --lyrics-file … --bpm …` | All checks on one prompt. |
 | `luma-demo` | Luma Musician demo on its own. |
-| `selftest` | The toolkit's own checks (52 checks). |
+| `selftest` | The toolkit's own checks (56 checks). |
 
 Run any command without arguments to see its usage.
 

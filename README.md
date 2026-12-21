@@ -9,7 +9,18 @@ Suno Custom Mode.
 
 **[Open the Suno Prompt Studio](https://fenrir-luma.github.io/suno-prompt-toolkit/app/)** — no install, no account.
 
-Pick from 100 genres, 100 moods, and 100 exclusions; paste your own lyrics (kept word for word) or a theme; get copy-paste Style, Exclude Styles, and staged Lyrics blocks with a plain-language checker. The never-repeat shuffle rerolls the flavour while your genre, voice, tempo, and lyrics stay locked — fingerprinted, so the same prompt never comes back twice in a session.
+Pick from 100 genres, 100 moods, and 100 exclusions; paste your own lyrics (kept word for word) or a theme; get copy-paste Style, Exclude Styles, and staged Lyrics blocks with a plain-language checker. The never-repeat shuffle rerolls the flavour while your genre, voice, tempo, and lyrics stay locked — fingerprinted and remembered on your device, so the same prompt never comes back twice there. Twelve accent & voice packs, A/B variants, shareable setup links, a saved-builds shelf, and a teaching layer that explains why every choice works.
+
+Then finish the track in the same app: the **mastering studio** scans your
+MP3/WAV entirely on your device — nothing is uploaded — diagnoses common
+AI-track problems (mud, metallic harshness, fizz, collapsed dynamics),
+masters with corrective and dynamic EQ, de-essing, glue compression,
+mid-side mono bass and a lookahead true-peak limiter that lands your
+loudness target, and explains every move. Reference-track matching,
+album mode, platform loudness prediction, level-matched A/B, and WAV/MP3
+export are included. It is automatic mastering, not a human mastering
+engineer. Add it to your home screen and it works offline after the
+first visit.
 
 Built from two tools that grew up together:
 
@@ -52,7 +63,12 @@ Specificity is the defence against generic Suno sounds.
 | `suno_toolkit_rockstar.py` | Standalone Rockstar module: 13 genre templates, song structures, album roles, setlist arcs. Also wired into the complete file as Section 7 — use either. |
 | `build_complete.py` | Rebuilds the runnable `suno_toolkit.pyz` package from the complete file. |
 | `docs/` | Guides: getting started, and how Suno turns words into music. |
-| `docs/app/index.html` | The Suno Prompt Studio web app (live on GitHub Pages). |
+| `docs/app/index.html` | The Suno Prompt Studio web app: prompt builder, teaching layer, and mastering studio (live on GitHub Pages). |
+| `docs/app/sw.js` | Service worker: offline support for the studio. |
+| `docs/app/assets/` | App manifest and icon for home-screen install. |
+| `docs/README.md` | Docs index. |
+| `LICENSE` | MIT licence for this project (see `THIRD_PARTY_NOTICES.md` for the bundled MP3 encoder). |
+| `THIRD_PARTY_NOTICES.md` | Third-party licence notices (lamejs/LAME, LGPL). |
 | `examples/earworm-spec.json` | A finished track spec (pop rock, 124 BPM) to build and learn from. |
 | `examples/monolith-spec.json` | Doom/sludge metal instrumental (72 BPM, A minor). |
 | `examples/mudslide-spec.json` | Grunge metal instrumental (100 BPM, E minor drop D). |
@@ -67,13 +83,9 @@ Requires Python 3.10+. Nothing to install.
 python3 suno_toolkit_complete.py demo
 
 # Check a track spec (scores, density, refinement, craft)
-python3 suno_toolkit_complete.py full-check --spec-file examples/earworm-spec.json
+python3 suno_toolkit_complete.py engine build --spec-file examples/earworm-spec.json --output earworm-prompt.txt --md earworm-prompt.md
+# (build output includes the full check: scores, density, refinement, craft)
 
-# Build the prompt files for Suno Custom Mode
-python3 suno_toolkit_complete.py engine build \
-  --spec-file examples/earworm-spec.json \
-  --output earworm-prompt.txt \
-  --md earworm-prompt.md
 ```
 
 `engine build` writes the prompt text plus a Markdown file with labelled
@@ -97,8 +109,10 @@ This verifies the v6 markers in the complete file and rebuilds
 
 ## Scope notes
 
-- This toolkit does not connect to Suno, sign in to Suno, generate audio,
-  or spend Suno credits. It writes prompt text. You generate in Suno.
+- The Python toolkit does not connect to Suno, sign in to Suno, generate
+  audio, or spend Suno credits. It writes prompt text; you generate in
+  Suno. The web studio additionally masters audio files you provide,
+  entirely on your device.
 - Character voices (Angus, Umbra, Deacon, Ray, Len, Vex) are built the same
   way as everything else: a consistent vocal description, signature carrier,
   tempo, modes, and structure laws, repeated every track.
@@ -107,4 +121,5 @@ This verifies the v6 markers in the complete file and rebuilds
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See `LICENSE`. The bundled lamejs MP3 encoder inside the web studio
+is LGPL — see `THIRD_PARTY_NOTICES.md`.

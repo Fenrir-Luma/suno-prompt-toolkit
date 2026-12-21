@@ -36,8 +36,7 @@ complete file again, the assembly approach can be revived -- but
 until then, edit the complete file, and rebuild the package here.
 
 Run:  python3 build_complete.py
-Output: workspace/goals/suno-prompt-toolkit-testing/files/suno_toolkit.pyz
-        (symlinked from workspace/your_files/suno_toolkit.pyz)
+Output: ./suno_toolkit.pyz next to this script (works in a fresh clone)
 """
 
 import hashlib
@@ -49,8 +48,7 @@ import sys
 import tempfile
 import zipapp
 
-ROOT = pathlib.Path.home() / "workspace" / "goals" / "suno-prompt-toolkit-testing" / "files"
-YOUR_FILES = pathlib.Path.home() / "workspace" / "your_files"
+ROOT = pathlib.Path(__file__).resolve().parent
 COMPLETE = ROOT / "suno_toolkit_complete.py"
 PYZ = ROOT / "suno_toolkit.pyz"
 
@@ -115,10 +113,6 @@ def build() -> pathlib.Path:
                 f"{result.stdout}\n{result.stderr}"
             )
         last = result.stdout.strip().splitlines()[-1]
-    link = YOUR_FILES / "suno_toolkit.pyz"
-    if link.is_symlink() or link.exists():
-        link.unlink()
-    link.symlink_to("../goals/suno-prompt-toolkit-testing/files/suno_toolkit.pyz")
     print(f"Complete file: {COMPLETE} "
           f"({COMPLETE.stat().st_size} bytes, sha256 {sha256(COMPLETE)[:16]}...)")
     print(f"Wrote {PYZ} ({PYZ.stat().st_size} bytes)")
