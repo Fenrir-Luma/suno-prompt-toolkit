@@ -25,7 +25,7 @@ first visit.
 Built from two tools that grew up together:
 
 - **Luma Musician v2.0** — phase-based prompt generation across 25 genres.
-- **Cyberwolf Fenrir v3.1** — the v6 prompt engine: build, validate, refine,
+- **Cyberwolf Fenrir** (engine v3.1, toolkit v7) — the Suno v6 prompt engine: build, validate, refine,
   and check Suno prompts, with a Prompt Integrity Score.
 
 ## What is the unified v6 format?
@@ -106,6 +106,18 @@ python3 build_complete.py
 
 This verifies the v6 markers in the complete file and rebuilds
 `suno_toolkit.pyz`, the single-file runnable package.
+
+## Make it your own
+
+Fork this repo and enable GitHub Pages (Settings → Pages → deploy from
+`main`, `/docs` folder) and you have your own copy of the studio at
+`https://<your-username>.github.io/suno-prompt-toolkit/app/` — prompt
+builder, teaching layer, and mastering studio included. Everything runs
+in the visitor's browser: no server, no account, no uploads, and no
+keys or credentials anywhere in the code, so a fork exposes nothing of
+yours or theirs. Saved builds and never-repeat memory live in each
+visitor's own browser storage. Note the bundled MP3 encoder's LGPL
+terms in `THIRD_PARTY_NOTICES.md` if you redistribute.
 
 ## Scope notes
 
