@@ -2032,7 +2032,7 @@
           <span>Hey, I’m Luma — your guide.<small>Fenrir built the studio. I’ll walk you through it.</small></span>
         </div>
         <h1>Pick a sound. I’ll help you make it <span class="hl-blue">paste-ready</span> and <span class="hl-pink">checked</span>.</h1>
-        <p class="lede">Choose a genre, a voice and a mood, and we’ll build the full Cyberwolf Fenrir format together — <strong>Style, Exclude and Lyrics</strong> — duration first, exclusions kept separate, every field checked before Suno sees it. I’ll explain <strong>why each choice works</strong> as we go, shuffle without ever repeating a prompt on this device, then help you master the finished track when it comes back.</p>
+        <p class="lede">Choose a genre, a voice and a mood, and we’ll build the full Cyberwolf Fenrir format together — <strong>Style, Exclude and Lyrics</strong> — duration first, exclusions kept separate, every field checked before Suno sees it. I’ll explain <strong>why each choice works</strong> as we go, shuffle without ever repeating a prompt in this session, then help you master the finished track when it comes back.</p>
         <div class="voice-bar" aria-label="Luma voice and studio sound controls">
           <button class="voice-toggle" type="button" data-voice-toggle aria-pressed="true">
             <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -2298,7 +2298,7 @@
       </fieldset>
 
       <button class="build-btn" id="buildBtn" type="button">Build my prompt</button>
-      <p class="build-note">Every build draws a fresh combination — on this device, never the same prompt twice — and the why-it-works notes explain what each part of the prompt is doing. Nothing leaves this page.</p>
+      <p class="build-note">Every build draws a fresh combination — never the same prompt twice in this session — and the why-it-works notes explain what each part of the prompt is doing. Nothing leaves this page.</p>
     </section>
 
     <!-- ============ OUTPUT ============ -->
@@ -2328,7 +2328,7 @@
           <div><dt>Current prompt fingerprint</dt><dd id="statFingerprint">—</dd></div>
         </dl>
         <p class="shuffle-changed" id="shuffleChanged" role="status"></p>
-        <p class="shuffle-note">Fingerprint memory lives on this device, so shuffles keep avoiding every prompt you have already drawn here. Export your saved-builds shelf below to carry that memory to another device.</p>
+        <p class="shuffle-note">Fingerprint memory lives for this session, so shuffles keep avoiding every prompt you have already drawn here. Export your saved-builds shelf below to carry that memory to your next visit or another device.</p>
         <details class="why pink"><summary>Why shuffle only the flavour?</summary><p id="why-shuffle"></p></details>
       </div>
 
@@ -2419,7 +2419,7 @@
 
       <div class="tool-panel" style="margin-top:16px" aria-label="Saved builds shelf">
         <h3>Saved builds shelf</h3>
-        <p class="sub">Builds you save live on this shelf on this device. Export the shelf to a file to move it to another device — the export carries your never-repeat fingerprint memory too. Import it back any time.</p>
+        <p class="sub">Builds you save live on this shelf for this session. Export the shelf to a file to keep it between visits or move it to another device — the export carries your never-repeat fingerprint memory too. Import it back any time.</p>
         <div id="shelfList"></div>
         <div class="btn-row" style="margin-top:14px">
           <button class="btn-ghost" type="button" id="exportShelfBtn">Export shelf (.json)</button>
@@ -2641,7 +2641,7 @@
     <p class="sub">Share a setup worth stealing, tell Fenrir what broke or what's missing, and put the studio on your home screen so it's one tap away next session.</p>
     <p class="luma-signpost">
       <span class="mini-face" aria-hidden="true"><img class="luma-avatar" src="data:image/jpeg;base64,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" alt="" width="192" height="192" loading="lazy" decoding="async"></span>
-      <span><b>Come back with the next song.</b> Your saved shelf and never-repeat memory are waiting on this device, and I’ll have a fresh spark in the hero when you return.</span>
+      <span><b>Come back with the next song.</b> Export your shelf before you go and your saved builds and never-repeat memory come back with you — and I’ll have a fresh spark in the hero when you return.</span>
     </p>
 
     <div class="tool-row">
@@ -2742,7 +2742,7 @@
     <div class="road-row">
       <span class="num">06</span>
       <h3>Checked, explained, never repeated</h3>
-      <p>Every field is scored and explained in plain language before it reaches Suno. The on-device never-repeat shuffle tells you exactly what changed on each draw and why that family matters, A/B variants let you test one flavour family at a time, and saved builds plus shareable setup links keep the good ones from getting away.</p>
+      <p>Every field is scored and explained in plain language before it reaches Suno. The never-repeat shuffle tells you exactly what changed on each draw and why that family matters, A/B variants let you test one flavour family at a time, and saved builds plus shareable setup links keep the good ones from getting away.</p>
     </div>
   </section>
 
@@ -4012,7 +4012,7 @@ function buildAll(){
 
 /* The never-repeat gate: draw a fresh flavour combination, fingerprint
    the exact three fields it produces, and throw the draw back if that
-   fingerprint has been generated before on this device. Locked settings
+   fingerprint has been generated before in this session. Locked settings
    (genre, voice, accent, tempo, key, length, user lyrics) are inputs,
    never part of the draw. */
 /* Draw one fresh, never-before-seen prompt for the locked setup and
@@ -4120,7 +4120,7 @@ function teachingLines(inp, scores){
     styleField: "Read Style left to right and it is a spec sheet in priority order: duration first (“" + dur + "”), then genre and mood, tempo and key, the voice casting, the instruments, the production, and the dynamics arc. At " + styleLen + " characters it sits " + (styleLen >= 500 && styleLen <= 750 ? "inside" : "outside") + " the 500–750 sweet spot — long enough to be specific, short enough that nothing important gets trimmed. Notice what is absent: no negatives, no “no X”, no empty adjectives. Everything Suno should avoid lives in the next field.",
     excludeField: "This field does all the removing so Style never has to. It currently holds " + (auto.length + picked.length) + " exclusions: the automatic ones that protect this genre, voice" + (accentOn ? " and accent" : "") + ", plus your own picks. When a generation comes back with one wrong element, the fix is usually one precise exclusion here — name the exact sound you heard — rather than rewriting the whole Style.",
     lyricsField: "Lyrics opens with a spec sheet — title, who is singing and how, the gear anchor, mood, key, tempo, theme — then stages the song section by section: " + sections + ". Each section gets a mood cue in parentheses and one light bracketed cue telling a voice or instrument its job. Blank lines between sections are not decoration; they are how Suno reads the staging cleanly. One cue, one job — cues carrying five instructions at once are where arrangements fall apart.",
-    shuffle: "Shuffle rerolls only the flavour — gear anchor, production, mood wording, vocal delivery, staging cues — while genre, voice, accent, tempo, key, length" + (inp.userLyrics.trim() ? " and your lyrics" : "") + " stay locked. That is deliberate: it is how you learn what each family actually does to the sound. Every draw is fingerprinted (" + state.generated + " generated on this device, " + state.blocked + " repeats blocked), so on this device you never waste a credit hearing the same prompt twice, and the “what changed” line names the families that moved.",
+    shuffle: "Shuffle rerolls only the flavour — gear anchor, production, mood wording, vocal delivery, staging cues — while genre, voice, accent, tempo, key, length" + (inp.userLyrics.trim() ? " and your lyrics" : "") + " stay locked. That is deliberate: it is how you learn what each family actually does to the sound. Every draw is fingerprinted (" + state.generated + " generated this session, " + state.blocked + " repeats blocked), so in this session you never waste a credit hearing the same prompt twice, and the “what changed” line names the families that moved.",
     lessonDuration: "Your Style opens with “" + dur + "”, in words, before anything else. That placement is the single most tested move in the toolkit: length up front is where Suno listens for it. Keep the rest honest, though — structure (" + structureLabel(inp.structure) + ") and lyric length must give the track enough song to fill the target.",
     lessonStyle: "Style is not a pile of tags; it is an ordered spec sheet — duration, " + inp.genre.label + ", " + pick(m.desc, v.moodDesc) + ", " + inp.tempo + " BPM in " + inp.key + ", " + inp.voice.label + ", then " + instruments + ", produced as " + production + ". At " + styleLen + " characters it is " + (styleLen >= 500 && styleLen <= 750 ? "in the 500–750 sweet spot" : "outside the 500–750 sweet spot — watch the checker") + ". Specific nouns Suno can act on; adjectives only where they describe a sound.",
     lessonExclude: "Everything unwanted lives here, never as a negative inside Style, because Suno hears the noun in “no choir” and may add a choir. Your field holds " + auto.length + " automatic exclusions (" + auto.join(", ") + ")" + (picked.length ? " plus your picks (" + picked.join(", ") + ")" : "") + ". The automatic ones are the quiet heroes: they stop the wrong genre sound, the wrong voice" + (accentOn ? " and competing accents" : "") + " from creeping back in.",
@@ -4132,7 +4132,7 @@ function teachingLines(inp, scores){
     lessonChecker: scores
       ? "Four separate scores, because they fail for different reasons: Fenrir check " + scores[0].val + " (house rules), Density " + scores[1].val + " (readable staging), Refinement " + scores[2].val + " (wording that does not fight itself), Craft " + scores[3].val + " (the song itself). Your lowest right now is " + lowest.name + " at " + lowest.val + " — if anything needs work, start there. The checker is a pre-flight, not a judge: it cannot hear whether the song moves you."
       : "Four separate scores — Fenrir check, Density, Refinement, Craft — because they fail for different reasons. Fix warnings first; the checker is a pre-flight, not a judge.",
-    lessonShuffle: "Build and shuffle draw fresh flavour combinations for the same locked setup, fingerprint each one, and throw back any repeat — " + state.generated + " generated on this device, " + state.blocked + " repeats blocked, from " + combinationCount(inp).toLocaleString("en-CA") + "+ combinations in the pools. The “what changed” line is the teaching: it names which families moved, so when a generation lands you know what to keep. A/B variants make it a controlled test — same locks, two flavours, keep the winner."
+    lessonShuffle: "Build and shuffle draw fresh flavour combinations for the same locked setup, fingerprint each one, and throw back any repeat — " + state.generated + " generated this session, " + state.blocked + " repeats blocked, from " + combinationCount(inp).toLocaleString("en-CA") + "+ combinations in the pools. The “what changed” line is the teaching: it names which families moved, so when a generation lands you know what to keep. A/B variants make it a controlled test — same locks, two flavours, keep the winner."
   };
 }
 function updateTeaching(inp, scores){
@@ -4626,7 +4626,7 @@ function renderShelf(){
         state.saved = state.saved.filter(function(b){ return b.id !== build.id; });
         persistState();
         renderShelf();
-        setStatus("shelfStatus", "Removed “" + build.title + "” from the shelf. Its fingerprint stays in never-repeat memory on this device.", false);
+        setStatus("shelfStatus", "Removed “" + build.title + "” from the shelf. Its fingerprint stays in this session’s never-repeat memory.", false);
       }]].forEach(function(pair){
       var b = document.createElement("button");
       b.type = "button"; b.className = "btn-ghost"; b.textContent = pair[0];
@@ -4703,7 +4703,7 @@ function makeVariants(){
                                resolvedFlavour(inp, b.variation), !!inp.userLyrics.trim());
   $("abIntro").textContent = "Two fresh takes on the same locked setup (" + a.fingerprint + " vs " +
     b.fingerprint + ")" + (changes.length ? " — B " + joinList(changes) + " compared with A" : "") +
-    ". Both are fingerprinted, so neither will repeat on this device. Why it works: the locked setup is identical, so the difference you hear is the flavour family that changed — keep the winner and you have learned something, not just picked one. Copy either, save either, or load one into the main fields.";
+    ". Both are fingerprinted, so neither will repeat in this session. Why it works: the locked setup is identical, so the difference you hear is the flavour family that changed — keep the winner and you have learned something, not just picked one. Copy either, save either, or load one into the main fields.";
   renderVariants();
   $("abPanel").hidden = false;
   buildAll(false);
@@ -4924,7 +4924,7 @@ if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches
 
 /* first paint: a shared setup link wins; otherwise preset one, fully
    built — and fingerprinted either way, so even the opening prompt
-   can never be generated again on this device */
+   can never be generated again in this session */
 restoreState();
 renderPresets(); renderChips(); syncSliders(); renderPacks(); renderShelf();
 state.variation = drawVariation();
@@ -7220,7 +7220,7 @@ var tips = {
     "Shuffle only moves the flavour. If a draw lands better, the “what changed” line tells you which family to credit.",
     "A/B variants change one flavour family at a time — that’s a controlled test, not a guess.",
     "Read one “Why this works” note per build. That’s how the method becomes yours.",
-    "Save the build before you paste it. Future you will want that exact fingerprint back."
+    "Save the build before you paste it, and export the shelf before you go — future you will want that exact fingerprint back."
   ],
   mastering:[
     "A WAV from Suno masters best. An MP3’s artifacts compound when the limiter pushes.",
@@ -7229,7 +7229,7 @@ var tips = {
     "TikTok and SoundCloud publish no loudness target. Anyone promising an exact number is guessing — I won’t."
   ],
   further:[
-    "Export your shelf now and then. It carries your saved builds and never-repeat memory to another device.",
+    "Export your shelf before you go. It carries your saved builds and never-repeat memory to your next visit or another device.",
     "A shareable setup link loads the exact picks and flavour. Send one to a collaborator and you’re hearing the same starting point.",
     "Feedback from real use shapes this studio. “It worked great” counts too — Fenrir reads it."
   ],
@@ -7456,11 +7456,11 @@ if (sparkBtn) sparkBtn.addEventListener("click", function(){
   var shelfText = ($("shelfList") || {}).textContent || "";
   var hasShelf = shelfText && shelfText.indexOf("Nothing saved yet") === -1;
   if (shared){
-    say("Someone handed you a setup — it’s loaded exactly as sent. Build or shuffle from here; on this device it still won’t repeat.", "celebrate", 9000);
+    say("Someone handed you a setup — it’s loaded exactly as sent. Build or shuffle from here; this session it still won’t repeat.", "celebrate", 9000);
   } else if (hasShelf){
     say("Welcome back. Your shelf kept your builds safe — pick up an old favourite, or let today’s spark start something new.", "celebrate", 9000);
   } else if (generated > 1){
-    say("Welcome back. This device remembers " + generated + " prompts so far, and I still won’t hand you a repeat.", "guide", 9000);
+    say("Welcome back. This session remembers " + generated + " prompts so far, and I still won’t hand you a repeat.", "guide", 9000);
   } else {
     say("Pick a preset if you want a running start, or browse the libraries and make it yours. Either way, I’m right here.", "guide", 9000);
   }
@@ -7630,7 +7630,7 @@ function freshDraw(kind){
   var changed = ($("shuffleChanged") || {}).textContent || "";
   if (kind === "shuffle"){
     say("Shuffled — same bones, fresh flavour, fingerprint " + fp + ". Prompt " + total +
-      " on this device, still zero repeats. " + checkerLine(), "celebrate", 9500);
+      " this session, still zero repeats. " + checkerLine(), "celebrate", 9500);
   } else {
     say("Built and checked, fingerprint " + fp + ". " + checkerLine() +
       " Copy the three fields into Suno when you’re ready.", "celebrate", 9500);
@@ -7671,7 +7671,7 @@ on("shareLinkBtn","click",function(){
 on("saveBuildBtn","click",function(){
   setTimeout(function(){
     markDone("further");
-    say("Saved to your shelf on this device. Export the shelf sometime to carry it — and your never-repeat memory — anywhere.", "celebrate", 8500);
+    say("Saved to your shelf for this session. Export the shelf to keep it — and your never-repeat memory — between visits.", "celebrate", 8500);
   }, 60);
 });
 on("abBtn","click",function(){
@@ -7684,7 +7684,7 @@ on("abBtn","click",function(){
 on("importSetupBtn","click",function(){
   setTimeout(function(){
     var status = ($("shareStatus") || {}).textContent || "";
-    if (/loaded/i.test(status)) say("Setup loaded exactly as shared. Build or shuffle from here — still no repeats on this device.", "celebrate", 8000);
+    if (/loaded/i.test(status)) say("Setup loaded exactly as shared. Build or shuffle from here — still no repeats this session.", "celebrate", 8000);
     else saySoft("That link or code didn’t read cleanly. Paste the whole thing and I’ll try again.");
   }, 80);
 });
@@ -7915,6 +7915,33 @@ clipEl.hidden = true;
 document.body.appendChild(clipEl);
 var pendingClip = null;      /* {key, at} waiting for current line */
 var lastClipKey = "", lastClipAt = 0;
+var lastLineKey = "";         /* last line painted/spoken, muted or not */
+var lastCheckerKey = "";      /* last checker verdict, across builds */
+/* When the honest clip would repeat back-to-back, she says the
+   nearest true thing instead — never the same recording twice in
+   a row, across any controls. null = stay vocally silent and let
+   the bubble carry the words (a repeated warning/error). */
+var CLIP_ALTERNATES = {
+  preset1:"celebrate", pack1:"celebrate", spark1:"celebrate",
+  voice_pick:"pick", tempo1:"pick", exclude1:"pick", lyrics1:"pick",
+  library1:"guide_next", guide_next:"tip", return1:"greet",
+  save1:"celebrate", share1:"copy", ab1:"shuffle",
+  master_enter:"guide_next", master_file:"celebrate",
+  master_scan:"celebrate", master_done:"celebrate",
+  master_download:"celebrate",
+  checker_good:"celebrate", checker_ok:"pick",
+  checker_warn:null, error1:null
+};
+function alternateClip(key){
+  for (var group in CLIP_GROUPS){
+    var pool = CLIP_GROUPS[group], i = pool.indexOf(key);
+    if (i > -1) return pool[(i + 1) % pool.length];
+  }
+  var alt = CLIP_ALTERNATES[key];
+  if (!alt) return null;
+  var resolved = resolveClip(alt);
+  return resolved && resolved !== key ? resolved : null;
+}
 
 function resolveClip(key){
   if (CLIP_GROUPS[key]) return pickLine("clip:" + key, CLIP_GROUPS[key]);
@@ -7949,10 +7976,16 @@ clipEl.addEventListener("ended", clipFinished);
 clipEl.addEventListener("error", function(){ if (speaking) clipFinished(); });
 function playClip(key){
   if (!key || !CLIP_TEXT[key]) return false;
+  if (key === lastClipKey){           /* final no-repeat guard */
+    var alt = alternateClip(key);
+    if (!alt){ paintBubble(CLIP_TEXT[key]); return false; }
+    key = alt;
+  }
   paintBubble(CLIP_TEXT[key]);       /* bubble carries the same line */
   if (!voiceOn || !soundOn || !armed) return false;
   if (masterPlaying()) return false; /* never talk over the track */
   lastClipKey = key;
+  lastLineKey = key;
   lastClipAt = Date.now();
   lastSpokeAt = lastClipAt;
   var src = (window.__LUMA_CLIPS__||{})[key] || ("assets/voice/" + key + ".mp3");
@@ -7987,9 +8020,56 @@ function speakClip(key, priority){
 function sayClip(keyOrGroup, priority, queueAfter){
   var key = resolveClip(keyOrGroup);
   if (!key || !armed) return;
-  if (!priority && key === lastClipKey && Date.now() - lastClipAt < 3000) return;
-  /* the bubble carries her line even when she's muted */
-  if (!queueAfter) paintBubble(CLIP_TEXT[key]);
+  /* The same line already coalescing/queued in this burst is one
+     utterance, not a repeat (journey tap + room entry, preset +
+     genre watcher): keep the first, paint nothing new. */
+  if ((candidate && candidate.key === key) ||
+      (pendingClip && pendingClip.key === key)) return;
+  /* A priority line already coalescing wins the burst; lesser
+     reactions in the same tick stay silent rather than painting
+     words she is not about to say. */
+  if (candidate && candidate.priority && !priority && !queueAfter) return;
+  /* Checker verdicts vary across builds too: the same tier twice
+     running gets the nearest true line instead of a replay. */
+  if (key.indexOf("checker_") === 0){
+    if (key === lastCheckerKey){
+      var verdictAlt = alternateClip(key);
+      lastCheckerKey = key;
+      if (!verdictAlt){
+        setTimeout(function(){ paintBubble(CLIP_TEXT[key]); }, 2600);
+        lastLineKey = key;
+        return;
+      }
+      key = verdictAlt;
+    } else {
+      lastCheckerKey = key;
+    }
+  }
+  /* No back-to-back repetition, across every control: if this
+     clip is the one she just said (or is about to say, when it
+     queues behind it), substitute the nearest true line. */
+  var replacesCandidate = candidate && !queueAfter &&
+    (priority || !candidate.priority);
+  var predecessor = queueAfter
+    ? (pendingClip ? pendingClip.key
+       : candidate ? candidate.key : lastLineKey)
+    : replacesCandidate ? lastLineKey
+    : candidate ? candidate.key : lastLineKey;
+  if (key === predecessor){
+    var alt = alternateClip(key);
+    if (!alt){
+      if (queueAfter)
+        setTimeout(function(){ paintBubble(CLIP_TEXT[key]); }, 2600);
+      else paintBubble(CLIP_TEXT[key]);
+      lastLineKey = key;
+      return;
+    }
+    key = alt;
+  }
+  lastLineKey = key;
+  /* the bubble carries her line even when she's muted; a line
+     queued behind current speech paints when it actually plays */
+  if (!queueAfter && !(speaking && !priority)) paintBubble(CLIP_TEXT[key]);
   if (!voiceOn || !soundOn){
     if (queueAfter) setTimeout(function(){ paintBubble(CLIP_TEXT[key]); }, 2600);
     return;
@@ -8140,12 +8220,14 @@ function paintToggles(){
   voiceBtns.forEach(function(btn){
     btn.setAttribute("aria-pressed", voiceOn ? "true" : "false");
     var label = btn.querySelector("[data-voice-label]");
-    if (label) label.textContent = "Luma’s voice: " + (voiceOn ? "on" : "off");
+    if (label) label.textContent = (btn.closest(".luma-guide")
+      ? "Voice: " : "Luma’s voice: ") + (voiceOn ? "on" : "off");
   });
   soundBtns.forEach(function(btn){
     btn.setAttribute("aria-pressed", soundOn ? "true" : "false");
     var label = btn.querySelector("[data-sound-label]");
-    if (label) label.textContent = "Studio sound: " + (soundOn ? "on" : "off");
+    if (label) label.textContent = (btn.closest(".luma-guide")
+      ? "Sound: " : "Studio sound: ") + (soundOn ? "on" : "off");
   });
 }
 voiceBtns.forEach(function(btn){
@@ -8169,7 +8251,7 @@ soundBtns.forEach(function(btn){
     armed = true;
     soundOn = !soundOn;
     paintToggles();
-    if (soundOn){ ensureAudio(); sfx("sparkle"); }
+    if (soundOn){ ensureAudio(); sfx("sparkle"); sayClip("celebrate", true); }
   });
 });
 paintToggles();
@@ -8567,7 +8649,7 @@ var LINES = {
   copy:["{v} copied. Into its Suno box it goes.", "Copied. One field down.",
     "{v} is on your clipboard."],
   copyAll:["All three copied. Suno time.", "Everything copied. Go make it sing."],
-  save:["Saved to your shelf.", "Kept safe on this device.", "On the shelf it goes."],
+  save:["Saved to your shelf.", "Kept safe for this session.", "On the shelf it goes."],
   share:["Setup link copied. Send it anywhere.", "Link copied — exact picks included."],
   ab:["Two variants drawn. Pick your winner.", "A and B, both fresh. Compare away."],
   download:["Downloading your keepsake file.", "Markdown saved. Fields and reasoning included."],
@@ -8661,7 +8743,10 @@ watchText("moodValue", function(label){
   });
 });
 document.querySelectorAll("[data-close-picker]").forEach(function(btn){
-  btn.addEventListener("click", function(){ sfx("close"); });
+  btn.addEventListener("click", function(){
+    sfx("close");
+    if (/^Done/.test(btn.textContent.trim())) sayClip("celebrate");
+  });
 });
 document.querySelectorAll("[data-random]").forEach(function(btn){
   btn.addEventListener("click", function(){
@@ -8670,7 +8755,7 @@ document.querySelectorAll("[data-random]").forEach(function(btn){
 });
 on("excludeClear", "click", function(){
   sfx("close");
-  say(line("excludeClear"));
+  sayClip("pick");
 });
 document.addEventListener("click", function(e){
   if (!e.target.closest) return;
@@ -8681,7 +8766,10 @@ document.addEventListener("click", function(e){
     chip.classList.add("just-picked");
     if (chip.classList.contains("excl")){
       sfx("confirm");
-      if (chip.getAttribute("aria-pressed") === "true") sayClip("exclude1");
+      /* the list re-renders on toggle, so this chip still carries
+         its pre-tap state: was-off means it was just kept out */
+      if (chip.getAttribute("aria-pressed") !== "true") sayClip("exclude1");
+      else sayClip("pick");
     }
   }
   var preset = e.target.closest(".preset");
@@ -8719,15 +8807,34 @@ on("tempo", "change", function(){
 });
 on("energy", "change", function(){
   sfx("confirm");
-  say(line("energy", this.value));
+  sayClip("pick");
 });
-on("key", "change", function(){ say(line("key", this.value)); });
-on("structure", "change", function(){ say(line("structure")); });
+["key","structure","durMin","durSec","platformPreset","stylePreset",
+ "feedbackKind"].forEach(function(id){
+  on(id, "change", function(){ sfx("confirm"); sayClip("pick"); });
+});
+/* mastering sliders + toggles: a confirmation on release/change,
+   never per tick (change only fires on commit) */
+document.addEventListener("change", function(e){
+  var el = e.target;
+  if (!el || !el.id) return;
+  if (el.type === "range" &&
+      ["tempo","energy"].indexOf(el.id) === -1){
+    sfx("confirm"); sayClip("pick");
+  } else if (el.type === "checkbox"){
+    sfx("confirm"); sayClip("pick");
+  }
+});
 on("learnToggle", "click", function(){
   setTimeout(function(){
-    say(document.body.classList.contains("why-off")
-      ? line("learnOff") : line("learnOn"));
+    sayClip(document.body.classList.contains("why-off")
+      ? "guide_next" : "tip");
   }, 40);
+});
+document.querySelectorAll("[data-smooth-toggle]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    sfx("confirm"); sayClip("pick");
+  });
 });
 
 /* build / shuffle / copy / keep */
@@ -8775,11 +8882,17 @@ on("shareLinkBtn", "click", function(){
 on("saveBuildBtn", "click", function(){
   sfx("save");
   celebrate(this, 14);
-  sayClip("save1", true);
+  var status = ($("shareStatus") || {}).textContent || "";
+  sayClip(/already on your shelf/.test(status) ? "celebrate" : "save1", true);
 });
 on("abBtn", "click", function(){
   sfx("shuffle");
-  setTimeout(function(){ sayClip("ab1", true); }, 90);
+  setTimeout(function(){
+    var panel = $("abPanel");
+    var drew = panel && !panel.hidden &&
+      $("abGrid") && $("abGrid").children.length;
+    sayClip(drew ? "ab1" : "error1", true);
+  }, 90);
 });
 on("importSetupBtn", "click", function(){
   setTimeout(function(){
@@ -8788,12 +8901,13 @@ on("importSetupBtn", "click", function(){
     else { sfx("warn"); sayClip("error1", true); }
   }, 90);
 });
-on("exportShelfBtn", "click", function(){ sfx("save"); sayClip("save1", true); });
-on("importShelfFile", "change", function(){
-  setTimeout(function(){
-    var status = ($("shelfStatus") || {}).textContent || "";
-    if (/import/i.test(status)){ sfx("confirm"); sayClip("celebrate", true); }
-  }, 350);
+on("exportShelfBtn", "click", function(){
+  sfx("save"); sayClip("celebrate", true);
+});
+watchText("shelfStatus", function(text){
+  if (!armed || !text) return;
+  if (/^Shelf imported/.test(text)){ sfx("confirm"); sayClip("celebrate", true); }
+  else if (/isn't a studio shelf/.test(text)){ sfx("warn"); sayClip("error1", true); }
 });
 on("submitPresetBtn", "click", function(){ sfx("sparkle"); sayClip("copy", true); });
 on("feedbackBtn", "click", function(){ sfx("sparkle"); sayClip("copy", true); });
@@ -8807,7 +8921,13 @@ on("userLyrics", "paste", function(){
 
 /* guide + journey */
 on("lumaTip", "click", function(){ sfx("open"); sayClip("tip"); });
-on("lumaNext", "click", function(){ sfx("open"); sayClip("guide_next"); });
+on("lumaNext", "click", function(){
+  sfx("open");
+  /* output/mastering/further open a room that speaks for itself;
+     only the scroll back to Build needs this line */
+  if (($("lumaNext").getAttribute("data-target") || "") === "build")
+    sayClip("guide_next");
+});
 on("lumaMinimize", "click", function(){ sfx("close"); });
 on("lumaReopen", "click", function(){
   sfx("open");
@@ -8817,7 +8937,7 @@ document.querySelectorAll("[data-journey]").forEach(function(a){
   a.addEventListener("click", function(){
     sfx("open");
     var stage = a.getAttribute("data-journey");
-    sayClip(stage === "mastering" ? "master_enter" : "guide_next");
+    if (stage === "build") sayClip("guide_next");
   });
 });
 /* entering mastering by scroll — once per visit to the section */
@@ -8845,15 +8965,24 @@ on("masterFile", "change", function(){
 on("refFile", "change", function(){
   if (this.files && this.files.length){ sfx("open"); sayClip("master_file", true); }
 });
-on("platformPreset", "change", function(){ sfx("confirm"); say(line("platform")); });
 document.querySelectorAll("[data-intensity]").forEach(function(btn){
   btn.addEventListener("click", function(){
     sfx("confirm");
-    say(line("intensity"));
+    sayClip("pick");
   });
 });
-on("rerenderBtn", "click", function(){ sfx("open"); say(line("rerender"), true); });
-on("assistantBtn", "click", function(){ sfx("open"); say(line("assistant"), true); });
+on("rerenderBtn", "click", function(){
+  sfx("open"); sayClip("guide_next", true);
+});
+on("assistantBtn", "click", function(){
+  sfx("open"); sayClip("guide_next", true);
+});
+on("cancelBtn", "click", function(){ sfx("close"); sayClip("pick"); });
+on("masterAgainBtn", "click", function(){
+  sfx("close"); sayClip("guide_next");
+});
+on("codecBtn", "click", function(){ sfx("open"); sayClip("guide_next"); });
+on("refClearBtn", "click", function(){ sfx("close"); sayClip("pick"); });
 on("masterPlayBtn", "click", function(){
   /* speech/sound stay out of the way while the track plays */
   stopClip(); /* her line yields to the track */
@@ -8861,8 +8990,11 @@ on("masterPlayBtn", "click", function(){
     if (!masterPlaying()) say(line("pause"));
   }, 120);
 });
-["dlWav24","dlWav16","dlMp3","dlFlac","dlReport"].forEach(function(id){
+["dlWav24","dlWav16","dlMp3","dlFlac"].forEach(function(id){
   on(id, "click", function(){ sfx("save"); sayClip("master_download", true); });
+});
+on("dlReport", "click", function(){
+  sfx("save"); sayClip("celebrate", true);
 });
 watchText("masterStatus", function(text){
   if (!text || !armed) return;
@@ -8899,6 +9031,24 @@ watchText("exportStatus", function(text){
   }
 });
 
+document.addEventListener("click", function(e){
+  if (!e.target.closest) return;
+  var itemBtn = e.target.closest("#shelfList button, #abGrid button");
+  if (itemBtn){
+    var label = (itemBtn.textContent || "").trim();
+    if (/^Copy/.test(label)) sayClip("copy", true);
+    else if (/^Save$/.test(label)){
+      var st = ($("shareStatus") || {}).textContent || "";
+      sayClip(/already on your shelf/.test(st) ? "celebrate" : "save1", true);
+    }
+    else if (/^Remove$/.test(label)) sayClip("pick");
+    else sayClip("celebrate", true);   /* Load / Use this variant */
+    return;
+  }
+  var selChip = e.target.closest(".sel-chip button");
+  if (selChip){ sfx("close"); sayClip("pick"); }
+});
+
 /* picker entrance stagger */
 document.querySelectorAll(".picker-view").forEach(function(view){
   if (!("MutationObserver" in window)) return;
@@ -8921,6 +9071,7 @@ window.__lumaImmersion = {
   get armed(){ return armed; },
   get speaking(){ return speaking; },
   get lastClip(){ return lastClipKey || null; },
+  get lastLine(){ return lastLineKey || null; },
   clip: clipEl,
   clipText: CLIP_TEXT,
   playClip: function(key){ armed = true; return playClip(resolveClip(key) || key); },
@@ -9105,7 +9256,7 @@ var suppressHijackUntil = 0;
 var META = {
   cast:    {kicker:"Room 1 · Casting", title:"Presets & packs",
             sub:"One tap sets the whole outfit — genre, mood, voice, accent, tempo. Your title, theme and lyrics stay yours.",
-            theme:"build", clip:"library1"},
+            theme:"build", clip:"guide_next"},
   write:   {kicker:"Room 1 · Writing", title:"Your words",
             sub:"Title, theme and lyrics — nothing else in the room. Your lyrics stay word for word; I only stage them.",
             theme:"write", clip:"lyrics1"},
@@ -9116,8 +9267,8 @@ var META = {
             sub:"Same locked setup, one flavour family changed. Keep the winner and you have learned something.",
             theme:"output", clip:"guide_next"},
   shelf:   {kicker:"Room 4 · The shelf", title:"Saved builds",
-            sub:"Your kept builds and never-repeat memory, on this device. Export to carry them anywhere.",
-            theme:"shelf", clip:"return1"},
+            sub:"Your kept builds and never-repeat memory for this session. Export to carry them anywhere.",
+            theme:"shelf", clip:"guide_next"},
   lessons: {kicker:"Learn the moves", title:"Why this prompt works",
             sub:"Eight lessons rewritten live for your current picks, plus the checker in plain language.",
             theme:"learn", clip:"tip"},
@@ -9131,12 +9282,12 @@ var META = {
             sub:"Six rules do most of the work. Steal them, then bend the format on purpose.",
             theme:"learn", clip:"tip"},
   choice:  {kicker:"Choose", title:"Pick one", sub:"Tap a card and we go straight back.",
-            theme:"build", clip:"library1"},
+            theme:"build", clip:"guide_next"},
   slider:  {kicker:"Dial it in", title:"Set the level",
             sub:"One control, full attention. The prompt re-checks itself as you move.",
-            theme:"write", clip:"pick"},
+            theme:"write", clip:"guide_next"},
   text:    {kicker:"Your words", title:"Write it", sub:"One field, no clutter.",
-            theme:"write", clip:"lyrics1"}
+            theme:"write", clip:"guide_next"}
 };
 
 function restoreMoved(){
@@ -9598,7 +9749,7 @@ function buildAB(){
 }
 function buildShelf(){
   var s = sheet("On the shelf",
-    "Builds you save live here on this device, with your never-repeat fingerprint memory.");
+    "Builds you save live here for this session, with your never-repeat fingerprint memory. Export the shelf to keep both between visits.");
   var list = $("shelfList");
   if (list) s.appendChild(proxyMirror(list));
   var status = h("p", "status-line");
@@ -9686,6 +9837,36 @@ function buildMethod(){
 }
 
 /* ---------- choice room (any select) ---------- */
+/* Entry line + count per select. None of these is a 100-item
+   library, so none of them may borrow the library line: accent
+   gets the accent tip, duration gets the duration tip, the rest
+   get the guide line. Counts are the real option counts. */
+var CHOICE_META = {
+  voice:{clip:"guide_next",
+    sub:"Five castings — tap one and we go straight back to the studio."},
+  accent:{clip:"tip4",
+    sub:"Eleven accents plus no spec — tap one and I anchor it properly."},
+  key:{clip:"guide_next",
+    sub:"Eight keys — tap one and we go straight back to the studio."},
+  structure:{clip:"guide_next",
+    sub:"Three maps — tap one and we go straight back to the studio."},
+  durMin:{clip:"tip1",
+    sub:"Target minutes — duration leads Style, where Suno listens."},
+  durSec:{clip:"tip1",
+    sub:"Target seconds — duration leads Style, where Suno listens."},
+  platformPreset:{clip:"guide_next",
+    sub:"Six destinations — tap one and the loudness target follows."},
+  stylePreset:{clip:"guide_next",
+    sub:"Six assistant tastes — every move stays editable afterwards."},
+  feedbackKind:{clip:"guide_next",
+    sub:"Five kinds of feedback — tap one and we go straight back."}
+};
+function choiceOpts(select, from){
+  var meta = CHOICE_META[select.id] || {};
+  return {from:from || select, selectId:select.id,
+    title:labelFor(select), clip:meta.clip || "guide_next",
+    sub:meta.sub || "Tap a card and we go straight back to the studio."};
+}
 function labelFor(el){
   if (el.id){
     var lab = document.querySelector('label[for="' + el.id + '"]');
@@ -10035,7 +10216,7 @@ if ("IntersectionObserver" in window){
    Pointer only: keyboard users keep native controls, and the
    rooms dock + journey give everyone the same doors. */
 var SLIDER_META = {
-  tempo:{title:"Tempo", unit:"BPM", clip:"tempo1",
+  tempo:{title:"Tempo", unit:"BPM", clip:"guide_next",
     display:function(el){ return el.value; },
     word:function(el){
       var w = $("tempoWord"); return w ? w.textContent : "";
@@ -10044,7 +10225,7 @@ var SLIDER_META = {
              ["104 · alt-rock stride", 104], ["120 · dance pulse", 120],
              ["140 · driving", 140], ["168 · thrash", 168]],
     next:["Paste stage →", "output"]},
-  energy:{title:"Energy", unit:"of 10", clip:"pick",
+  energy:{title:"Energy", unit:"of 10", clip:"guide_next",
     display:function(el){ return el.value; },
     word:function(el){
       var w = $("energyWord"); return w ? w.textContent : "";
@@ -10060,7 +10241,7 @@ function sliderOptsFor(el){
     sliderId: el.id,
     title: meta.title || labelFor(el),
     unit: meta.unit || "",
-    clip: meta.clip || "pick",
+    clip: meta.clip || "guide_next",
     display: meta.display || function(){
       return valEl ? valEl.textContent : el.value;
     },
@@ -10139,15 +10320,13 @@ document.addEventListener("click", function(e){
       title:"Load a shared setup",
       hint:"Paste a shared setup link or code and I’ll load those exact picks and flavour.",
       actionId:"importSetupBtn", actionLabel:"Load setup →",
-      focus:"#scene-importSetup"});
+      clip:"guide_next", focus:"#scene-importSetup"});
     return;
   }
   var select = t.closest("select");
   if (select && select.id){
     e.preventDefault();
-    openScene("choice", {from:select, selectId:select.id,
-      title:labelFor(select),
-      sub:"Tap a card and we go straight back to the studio."});
+    openScene("choice", choiceOpts(select));
     return;
   }
   var range = t.closest('input[type="range"]');
@@ -10156,22 +10335,12 @@ document.addEventListener("click", function(e){
     openScene("slider", sliderOptsFor(range));
     return;
   }
-  if (t.closest("#presets .preset")){
-    e.preventDefault();
-    openScene("cast", {from:t.closest(".preset")});
-    return;
-  }
-  if (t.closest("[data-intensity]")){
-    e.preventDefault();
-    openScene("master", {from:t.closest("[data-intensity]")});
-    return;
-  }
   if (t.closest("#creatorName")){
     e.preventDefault();
     openScene("text", {from:$("creatorName"), fieldId:"creatorName",
       title:"Your name or handle",
       hint:"It goes on the preset card, creator attached.",
-      focus:"#scene-creatorName"});
+      clip:"guide_next", focus:"#scene-creatorName"});
     return;
   }
   if (t.closest("#feedbackText")){
@@ -10179,7 +10348,7 @@ document.addEventListener("click", function(e){
     openScene("text", {from:$("feedbackText"), fieldId:"feedbackText",
       title:"Your feedback", multiline:true, rows:8,
       hint:"Plain words are perfect. What broke, what’s missing, what confused you — Fenrir reads it.",
-      focus:"#scene-feedbackText"});
+      clip:"guide_next", focus:"#scene-feedbackText"});
     return;
   }
   if (t.closest("#buildBtn, #mobileBuild")){
@@ -10217,20 +10386,19 @@ function routeEntry(el){
       title:"Load a shared setup",
       hint:"Paste a shared setup link or code and I’ll load those exact picks and flavour.",
       actionId:"importSetupBtn", actionLabel:"Load setup →",
-      focus:"#scene-importSetup"});
+      clip:"guide_next", focus:"#scene-importSetup"});
   } else if (el.id === "creatorName"){
     openScene("text", {from:el, fieldId:"creatorName",
       title:"Your name or handle",
       hint:"It goes on the preset card, creator attached.",
-      focus:"#scene-creatorName"});
+      clip:"guide_next", focus:"#scene-creatorName"});
   } else if (el.id === "feedbackText"){
     openScene("text", {from:el, fieldId:"feedbackText",
       title:"Your feedback", multiline:true, rows:8,
       hint:"Plain words are perfect. What broke, what’s missing, what confused you — Fenrir reads it.",
-      focus:"#scene-feedbackText"});
+      clip:"guide_next", focus:"#scene-feedbackText"});
   } else if (el.tagName === "SELECT"){
-    openScene("choice", {from:el, selectId:el.id, title:labelFor(el),
-      sub:"Tap a card and we go straight back to the studio."});
+    openScene("choice", choiceOpts(el));
   } else if (el.type === "range"){
     openScene("slider", sliderOptsFor(el));
   } else return false;
