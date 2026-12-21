@@ -496,9 +496,451 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto} *{transition:none !important}
   }
+
+  /* ============================================================
+     LUMA-GUIDED STUDIO — visual layer
+     Split blue / pink stage light follows Luma's heterochromia:
+     her left eye blue, her right eye soft pink. Light room,
+     dark stage, tactile controls, one clear route through.
+     ============================================================ */
+  :root{
+    --bg:#fbfcff; --ink:#10131c; --muted:#565e73; --line:#dfe4f2;
+    --panel:#f4f6fd; --panel2:#e9eefb;
+    --blue:#2456e6; --blue-deep:#173a9e; --blue-soft:#e3ebff;
+    --pink:#e5488c; --pink-deep:#a11c5c; --pink-soft:#fde7f1;
+    --violet:#6a3df0; --stage:#0d1020; --stage2:#171b31;
+    --shadow:0 18px 44px rgba(16,19,28,.10);
+    --shadow-sm:0 8px 24px rgba(16,19,28,.08);
+    --radius:20px;
+  }
+  html{scroll-padding-top:96px}
+  body{
+    background:
+      radial-gradient(circle at 1px 1px, rgba(36,86,230,.10) 1px, transparent 1.6px) 0 0/28px 28px,
+      linear-gradient(90deg, rgba(36,86,230,.045), transparent 34%, transparent 66%, rgba(229,72,140,.05)),
+      var(--bg);
+  }
+  .wrap{max-width:1280px;padding:0 22px 110px}
+  ::selection{background:#f6c3da;color:#4d102c}
+
+  /* ---------- hero: Luma takes the stage ---------- */
+  header{padding:26px 0 0}
+  .brand{justify-content:space-between}
+  .brand .mark{font-size:.8rem}
+  .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);
+    gap:clamp(24px,4vw,54px);align-items:center;padding:34px 0 26px}
+  .hero-copy{min-width:0}
+  .luma-greeting{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;
+    background:#fff;border:1.5px solid var(--ink);border-radius:999px;
+    padding:7px 16px 7px 7px;box-shadow:4px 4px 0 var(--blue-soft),8px 8px 0 var(--pink-soft);
+    font-weight:700;font-size:.94rem}
+  .luma-greeting .mini-face{flex:none;width:42px;height:42px;border-radius:50%;
+    overflow:hidden;background:var(--stage);border:2px solid #fff}
+  .luma-greeting small{display:block;color:var(--muted);font-weight:600;font-size:.78rem}
+  h1{font-size:clamp(2.55rem,5vw,4.25rem);max-width:13ch;margin:24px 0 16px}
+  .lede{font-size:1.12rem;max-width:56ch;margin-bottom:24px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .hero-actions a{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:3.35rem;border-radius:15px;padding:13px 20px;font-weight:800;
+    text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+  .hero-actions .start{background:var(--ink);color:#fff;box-shadow:0 12px 26px rgba(16,19,28,.22)}
+  .hero-actions .start:hover{transform:translateY(-2px);background:#1b2033}
+  .hero-actions .master-link{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+  .hero-actions .master-link:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+  .hero-actions .arrow{font-family:"IBM Plex Mono",monospace}
+  .spark-card{margin-top:22px;max-width:620px;background:#fff;border:1.5px solid var(--line);
+    border-radius:18px;padding:16px 18px;box-shadow:var(--shadow-sm);
+    display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+  .spark-card .spark-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--blue) 0 50%,var(--pink) 50% 100%);color:#fff;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem}
+  .spark-card h2{margin:0 0 2px;font-size:1rem;font-family:"Bricolage Grotesque",sans-serif}
+  .spark-card p{margin:0;color:var(--muted);font-size:.92rem}
+  .spark-card button{border:1.5px solid var(--pink);background:var(--pink-soft);color:var(--pink-deep);
+    border-radius:12px;padding:11px 14px;font-weight:800;min-height:2.9rem;white-space:nowrap}
+  .spark-card button:hover{background:var(--pink);color:#fff}
+  .luma-stage{position:relative;min-height:560px;border-radius:30px;overflow:hidden;
+    background:
+      linear-gradient(115deg, rgba(36,86,230,.34), transparent 42%),
+      linear-gradient(245deg, rgba(229,72,140,.34), transparent 44%),
+      radial-gradient(circle at 50% 88%, rgba(255,255,255,.20), transparent 34%),
+      var(--stage);
+    border:1.5px solid #262d4f;box-shadow:0 28px 70px rgba(13,16,32,.28);isolation:isolate}
+  .luma-stage::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 1px, transparent 1px 54px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 54px)}
+  .stage-beams{position:absolute;inset:0;pointer-events:none;opacity:.8}
+  .stage-beams i{position:absolute;top:-12%;width:34%;height:78%;filter:blur(2px);
+    clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+  .stage-beams i:first-child{left:2%;background:linear-gradient(rgba(91,140,255,.34),transparent 78%);transform:rotate(9deg)}
+  .stage-beams i:last-child{right:2%;background:linear-gradient(rgba(255,122,178,.32),transparent 78%);transform:rotate(-9deg)}
+  .stage-note{position:absolute;z-index:3;font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:800;color:rgba(255,255,255,.78);animation:noteFloat 5.5s ease-in-out infinite}
+  .stage-note.n1{left:34px;top:92px;font-size:2rem;color:#9db8ff}
+  .stage-note.n2{right:42px;top:138px;font-size:1.55rem;color:#f2a7c8;animation-delay:-2s}
+  .stage-note.n3{right:118px;top:58px;font-size:1.2rem;animation-delay:-3.4s}
+  @keyframes noteFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(5deg)}}
+  .luma-hero-figure{position:absolute;z-index:2;left:50%;bottom:-26px;width:min(82%,372px);
+    transform:translateX(-50%);filter:drop-shadow(0 24px 28px rgba(0,0,0,.38));
+    animation:lumaBob 6s ease-in-out infinite}
+  @keyframes lumaBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+  .luma-bubble{position:absolute;z-index:4;left:22px;right:22px;top:22px;background:#fff;color:var(--ink);
+    border:1.5px solid var(--ink);border-radius:18px;padding:14px 16px 13px;
+    box-shadow:6px 6px 0 rgba(36,86,230,.55),12px 12px 0 rgba(229,72,140,.42)}
+  .luma-bubble::after{content:"";position:absolute;left:58px;bottom:-11px;width:18px;height:18px;
+    background:#fff;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
+    transform:rotate(45deg)}
+  .luma-bubble .who{display:flex;justify-content:space-between;gap:12px;align-items:baseline;
+    font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .luma-bubble .who b{color:var(--blue-deep)} .luma-bubble .who span{color:var(--pink-deep)}
+  .luma-bubble p{margin:0;font-size:1rem;line-height:1.45;font-weight:600}
+  .stage-floor{position:absolute;z-index:1;left:8%;right:8%;bottom:24px;height:54px;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(255,255,255,.28),rgba(255,255,255,0) 68%)}
+  .stage-caption{position:absolute;z-index:4;right:18px;bottom:16px;background:rgba(13,16,32,.78);
+    color:#e8ecf7;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 12px;
+    font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;backdrop-filter:blur(8px)}
+  .spec-strip{margin-top:20px}
+  .spec-strip li{background:rgba(255,255,255,.86);box-shadow:0 3px 10px rgba(16,19,28,.04)}
+  .wave{height:52px;margin:16px 0 8px}
+  .wave rect{transform-box:fill-box;transform-origin:center;animation:waveDance 2.8s ease-in-out infinite}
+  .wave rect:nth-child(2n){animation-delay:-.7s}.wave rect:nth-child(3n){animation-delay:-1.3s}
+  .wave rect:nth-child(5n){animation-delay:-2s}
+  @keyframes waveDance{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1.12)}}
+
+  /* ---------- journey rail ---------- */
+  .journey{position:sticky;top:12px;z-index:30;margin:18px 0 26px;background:rgba(255,255,255,.92);
+    border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);
+    backdrop-filter:blur(14px);padding:10px}
+  .journey-track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .journey-track::before{content:"";position:absolute;left:12.5%;right:12.5%;top:25px;height:3px;
+    border-radius:99px;background:var(--line)}
+  .journey-progress{position:absolute;left:12.5%;top:25px;height:3px;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink));transition:width .45s ease}
+  .journey a{position:relative;z-index:1;display:grid;justify-items:center;gap:5px;text-align:center;
+    color:var(--muted);text-decoration:none;border-radius:14px;padding:5px 6px 7px;font-weight:700;font-size:.9rem}
+  .journey a:hover{background:var(--panel);color:var(--ink)}
+  .journey .dot{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    background:#fff;border:2px solid var(--line);color:var(--muted);
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;transition:all .25s ease}
+  .journey a small{display:block;font-weight:600;font-size:.76rem;color:var(--muted);line-height:1.25}
+  .journey a.is-active{color:var(--ink)}
+  .journey a.is-active .dot{background:var(--ink);border-color:var(--ink);color:#fff;
+    box-shadow:0 0 0 5px var(--blue-soft),0 0 0 9px var(--pink-soft)}
+  .journey a.is-done{color:var(--blue-deep)}
+  .journey a.is-done .dot{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-deep)}
+  .journey a.is-done .dot::after{content:"✓";margin-left:2px;font-size:.8rem}
+
+  /* ---------- studio panels & tactile controls ---------- */
+  .studio{gap:24px;margin-top:0}
+  .studio>section{scroll-margin-top:112px}
+  .builder-panel,.output-col{background:rgba(255,255,255,.94);border:1.5px solid var(--line);
+    border-radius:26px;padding:24px;box-shadow:var(--shadow-sm)}
+  .output-col{top:112px}
+  .col-head{align-items:center;margin-bottom:20px}
+  .col-head .step{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    padding:0;font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem;background:var(--blue);
+    box-shadow:0 0 0 5px var(--blue-soft)}
+  .output-col .col-head .step{background:var(--pink);box-shadow:0 0 0 5px var(--pink-soft)}
+  .col-head h2{font-size:1.55rem}
+  .luma-signpost{display:flex;gap:10px;align-items:flex-start;background:var(--panel);
+    border:1px solid var(--line);border-radius:15px;padding:11px 13px;margin:0 0 18px;
+    color:#343b50;font-size:.9rem}
+  .luma-signpost .mini-face{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--stage)}
+  .luma-signpost b{color:var(--ink)}
+  .learn-bar{border-color:#b9ccff;background:linear-gradient(90deg,var(--blue-soft),#fff 72%)}
+  .preset,.chip,.launch-card,.pack,.tool-panel,.field-card,.shuffle-panel,.checker,.learn-panel{
+    box-shadow:0 4px 14px rgba(16,19,28,.045)}
+  .preset:hover,.chip:hover,.pack:hover{transform:translateY(-1px)}
+  .preset,.chip,.pack{transition:transform .15s ease,border-color .15s ease,background .15s ease}
+  .launch-card{border-radius:18px;padding:16px;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease}
+  .launch-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+  input[type="text"],textarea,select{border-radius:14px;background:#fff}
+  input[type="range"]{cursor:pointer}
+  .build-btn,.shuffle-btn{position:relative;overflow:hidden}
+  .build-btn::after,.shuffle-btn::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.34) 50%,transparent 65%);
+    transform:translateX(-120%);transition:transform .55s ease}
+  .build-btn:hover::after,.shuffle-btn:hover::after{transform:translateX(120%)}
+  .field-card{border-radius:20px}
+  .field-head{background:linear-gradient(90deg,var(--panel),#fff)}
+  .shuffle-panel{background:linear-gradient(145deg,#fff,var(--pink-soft) 150%)}
+  .checker{background:linear-gradient(145deg,var(--panel),#fff)}
+  .tool-panel{border-radius:20px}
+  .btn-row button,.out-actions button,.copy-btn{transition:transform .15s ease,opacity .15s ease,background .15s ease}
+  .btn-row button:hover,.out-actions button:hover,.copy-btn:hover{transform:translateY(-1px)}
+  .done-msg{border-radius:16px}
+  .shuffle-changed{border-color:#f6c3da;background:#fff}
+  body.luma-shuffling .shuffle-panel{animation:shufflePop .55s ease}
+  body.luma-shuffling .field-card{animation:fieldShuffle .55s ease}
+  body.luma-shuffling .field-card:nth-of-type(2){animation-delay:.05s}
+  body.luma-shuffling .field-card:nth-of-type(3){animation-delay:.1s}
+  @keyframes shufflePop{35%{transform:translateY(-3px) rotate(-.25deg)}70%{transform:translateY(1px) rotate(.2deg)}}
+  @keyframes fieldShuffle{35%{transform:translateY(-4px)}70%{transform:translateY(2px)}}
+  body.luma-celebrate .wave rect{animation-duration:.8s}
+
+  /* ---------- mastering / further / method signposting ---------- */
+  .master,.tools,.road{scroll-margin-top:112px}
+  .section-kicker{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .section-kicker .step{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    background:var(--ink);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+    box-shadow:0 0 0 5px var(--blue-soft),0 0 0 9px var(--pink-soft)}
+  .section-kicker span:last-child{font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:600;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .master h2,.tools h2,.road h2{font-size:clamp(1.9rem,3.8vw,2.7rem)}
+  .desk{border-radius:28px;box-shadow:0 26px 64px rgba(13,16,32,.24);border:1.5px solid #262d4f}
+  .drop{border-radius:20px}
+  .drop.over{transform:scale(1.01)}
+  .tool-row,.road-row{border-radius:18px;padding-left:14px;padding-right:14px;transition:background .18s ease}
+  .tool-row:hover,.road-row:hover{background:rgba(255,255,255,.82)}
+
+  /* ---------- picker Luma ---------- */
+  .picker-luma{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--stage);
+    border:2px solid var(--line);box-shadow:0 0 0 4px var(--blue-soft),0 0 0 7px var(--pink-soft)}
+  .picker-chips .chip{border-radius:14px}
+  .picker-chips .chip:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+
+  /* ---------- persistent companion ---------- */
+  .luma-guide{position:fixed;z-index:45;right:20px;bottom:20px;width:min(350px,calc(100vw - 32px));
+    background:rgba(255,255,255,.96);border:1.5px solid var(--ink);border-radius:24px;
+    box-shadow:8px 8px 0 rgba(36,86,230,.20),16px 16px 0 rgba(229,72,140,.16),var(--shadow);
+    padding:14px;backdrop-filter:blur(16px);opacity:0;visibility:hidden;pointer-events:none;
+    transform:translateY(18px) scale(.98);transition:opacity .28s ease,transform .28s ease}
+  .luma-guide.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+  .luma-guide[hidden]{display:none}
+  body.picker-open .luma-guide,body.picker-open .luma-reopen{display:none !important}
+  .guide-main{display:grid;grid-template-columns:82px 1fr;gap:13px;align-items:start}
+  .guide-face{position:relative;width:82px;height:96px;border-radius:20px;overflow:hidden;
+    background:linear-gradient(145deg,#1d2a5e,var(--stage) 58%,#4d102c)}
+  .guide-face svg{position:absolute;left:50%;bottom:-4px;width:104px;transform:translateX(-50%)}
+  .guide-copy{min-width:0}
+  .guide-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .guide-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.02rem}
+  .guide-name span{color:var(--pink-deep)}
+  .guide-min{flex:none;width:34px;height:34px;min-height:34px;border-radius:50%;border:1.5px solid var(--line);
+    background:#fff;font-weight:800;line-height:1}
+  .guide-min:hover{border-color:var(--ink)}
+  .guide-text{margin:3px 0 0;color:#343b50;font-size:.93rem;line-height:1.45}
+  .guide-actions{display:flex;gap:8px;margin-top:12px}
+  .guide-next{flex:1;border:0;border-radius:12px;background:var(--ink);color:#fff;
+    padding:11px 13px;font-weight:800;min-height:2.85rem}
+  .guide-next:hover{background:#1b2033}
+  .guide-tip{flex:none;border:1.5px solid var(--blue);background:var(--blue-soft);color:var(--blue-deep);
+    border-radius:12px;padding:11px 13px;font-weight:800;min-height:2.85rem}
+  .guide-tip:hover{background:var(--blue);color:#fff}
+  .guide-progress{display:flex;gap:5px;margin-top:12px}
+  .guide-progress i{height:5px;flex:1;border-radius:99px;background:var(--line)}
+  .guide-progress i.on{background:linear-gradient(90deg,var(--blue),var(--pink))}
+  .luma-guide.is-reacting .guide-face svg{animation:guidePop .55s ease}
+  .luma-guide.is-reacting{animation:guideNudge .55s ease}
+  @keyframes guidePop{35%{transform:translateX(-50%) translateY(-5px) rotate(-2deg)}70%{transform:translateX(-50%) translateY(1px) rotate(1deg)}}
+  @keyframes guideNudge{35%{transform:translateY(-4px)}70%{transform:translateY(1px)}}
+  .guide-notes{position:absolute;right:76px;top:-18px;pointer-events:none;opacity:0}
+  .luma-guide.is-celebrating .guide-notes{opacity:1}
+  .guide-notes span{position:absolute;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+    animation:noteRise 1.15s ease-out forwards}
+  .guide-notes span:nth-child(1){color:var(--blue);left:0}
+  .guide-notes span:nth-child(2){color:var(--pink);left:24px;animation-delay:.12s}
+  .guide-notes span:nth-child(3){color:var(--violet);left:48px;animation-delay:.24s}
+  @keyframes noteRise{from{transform:translateY(12px) rotate(-8deg);opacity:0}25%{opacity:1}to{transform:translateY(-34px) rotate(10deg);opacity:0}}
+  .luma-reopen{position:fixed;z-index:45;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;
+    border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;
+    padding:7px 16px 7px 7px;font-weight:800;box-shadow:var(--shadow-sm);
+    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+  .luma-reopen.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+  .luma-reopen[hidden]{display:none}
+  .luma-reopen .mini-face{width:42px;height:42px;border-radius:50%;overflow:hidden;background:var(--stage)}
+  .luma-reopen:hover{transform:translateY(-2px)}
+
+  /* Luma figure details */
+  .luma-eye{transform-box:fill-box;transform-origin:center;animation:lumaBlink 5.8s infinite}
+  @keyframes lumaBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+  .luma-arm-wave{transform-box:fill-box;transform-origin:18% 88%;animation:lumaWave 4.8s ease-in-out infinite}
+  @keyframes lumaWave{0%,72%,100%{transform:rotate(0)}80%{transform:rotate(-7deg)}88%{transform:rotate(5deg)}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1020px){
+    .hero{grid-template-columns:minmax(0,1fr) minmax(310px,.86fr)}
+    .luma-stage{min-height:520px}
+  }
+  @media (max-width:920px){
+    .wrap{padding:0 16px 150px}
+    .hero{grid-template-columns:minmax(0,1fr);padding-top:26px}
+    h1{max-width:12ch}
+    .luma-stage{min-height:500px;max-width:620px;width:100%;margin:0 auto}
+    .builder-panel,.output-col{padding:20px}
+    .output-col{position:static}
+    .luma-guide{right:12px;left:12px;width:auto;
+      bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .luma-guide{padding:11px;border-radius:20px}
+    .guide-main{grid-template-columns:54px 1fr;gap:10px}
+    .guide-face{width:54px;height:64px;border-radius:15px}
+    .guide-face svg{width:74px}
+    .guide-text{font-size:.87rem;line-height:1.38}
+    .guide-actions{margin-top:9px}
+    .guide-next,.guide-tip{min-height:2.6rem;padding:9px 11px}
+    .guide-progress{margin-top:8px}
+    .luma-reopen{right:12px;
+      bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mobile-bar{z-index:46}
+  }
+  @media (max-width:640px){
+    header{padding-top:20px}
+    .brand{align-items:flex-start}
+    .repo-link{font-size:.66rem}
+    .hero{gap:22px;padding:24px 0 20px}
+    .hero-copy{display:flex;flex-direction:column}
+    .hero-copy .luma-greeting{order:1}
+    .hero-copy h1{order:2}
+    .hero-copy .hero-actions{order:3;margin-bottom:20px}
+    .hero-copy .lede{order:4}
+    .hero-copy .spark-card{order:5;margin-top:4px}
+    .luma-greeting{font-size:.88rem}
+    h1{font-size:clamp(2.15rem,11.5vw,3.1rem);margin-top:20px;max-width:14ch}
+    .lede{font-size:1.02rem}
+    .hero-actions{display:grid;grid-template-columns:1fr}
+    .hero-actions a{width:100%}
+    .spark-card{grid-template-columns:auto 1fr}
+    .spark-card button{grid-column:1/-1;width:100%}
+    .luma-stage{min-height:470px;border-radius:24px}
+    .luma-bubble{left:14px;right:14px;top:14px;padding:12px 14px}
+    .luma-bubble p{font-size:.94rem}
+    .luma-hero-figure{width:min(96%,390px)}
+    .stage-caption{display:none}
+    .journey{top:8px;border-radius:17px;padding:8px 6px;margin-bottom:20px}
+    .journey-track::before,.journey-progress{top:22px}
+    .journey .dot{width:36px;height:36px;font-size:.92rem}
+    .journey a{font-size:.78rem;padding-left:2px;padding-right:2px}
+    .journey a small{font-size:.68rem}
+    .builder-panel,.output-col{padding:17px;border-radius:22px}
+    .col-head h2{font-size:1.35rem}
+    .guide-actions{display:grid;grid-template-columns:1fr auto}
+    .picker-luma{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .luma-guide,.luma-reopen{transform:none}
+  }
 </style>
 </head>
 <body>
+<!-- Original Luma illustration, drawn for this studio. Her left eye is blue;
+     her right eye is soft pink — so, facing you, pink sits on your left. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lumaHair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".58" stop-color="#eef2ff"/>
+      <stop offset="1" stop-color="#d9e2ff"/>
+    </linearGradient>
+    <linearGradient id="lumaJacket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#252b45"/><stop offset=".55" stop-color="#121627"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <linearGradient id="lumaCorset" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8f9bb8"/><stop offset=".28" stop-color="#eef1f8"/>
+      <stop offset=".55" stop-color="#aeb9d2"/><stop offset=".78" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#7e8aa8"/>
+    </linearGradient>
+    <linearGradient id="lumaGuitar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2456e6"/><stop offset=".52" stop-color="#6a3df0"/>
+      <stop offset="1" stop-color="#e5488c"/>
+    </linearGradient>
+    <symbol id="lumaFigure" viewBox="0 0 380 440">
+      <!-- guitar slung behind her -->
+      <g stroke="#10131c" stroke-width="5" stroke-linejoin="round">
+        <path d="M238 278 L337 151 L360 169 L275 304 Z" fill="#3a2a22"/>
+        <path d="M337 151 L365 112 L386 128 L360 169 Z" fill="#171b31"/>
+        <circle cx="355" cy="132" r="5" fill="#dfe6f7" stroke="none"/>
+        <circle cx="368" cy="143" r="5" fill="#dfe6f7" stroke="none"/>
+        <path d="M55 330 C22 356 28 410 72 428 C112 444 158 420 164 382 C169 350 143 326 112 322 C88 319 72 318 55 330 Z" fill="url(#lumaGuitar)"/>
+        <circle cx="105" cy="376" r="25" fill="#10131c"/>
+        <circle cx="105" cy="376" r="15" fill="#f4f6fd" stroke="none"/>
+      </g>
+      <!-- wild white hair, back layer -->
+      <path d="M190 18 L214 58 L252 24 L258 70 L306 38 L298 92 L344 78 L316 126 L356 132 L320 168 L348 205 L306 211 L326 262 L278 244 L282 306 L238 268 L226 330 L190 282 L154 330 L142 268 L98 306 L102 244 L54 262 L74 211 L32 205 L60 168 L24 132 L64 126 L36 78 L82 92 L74 38 L122 70 L128 24 L166 58 Z"
+        fill="url(#lumaHair)" stroke="#10131c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M92 92 C70 150 76 220 104 282 L126 246 C108 196 108 142 124 96 Z" fill="#c7d4f7" opacity=".75"/>
+      <path d="M288 92 C310 150 304 220 276 282 L254 246 C272 196 272 142 256 96 Z" fill="#f6c3da" opacity=".8"/>
+      <!-- raised waving arm (viewer right) -->
+      <g class="luma-arm-wave">
+        <path d="M282 282 C316 258 334 226 338 190 L306 176 C298 210 282 236 254 254 Z"
+          fill="url(#lumaJacket)" stroke="#10131c" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M318 184 C310 158 318 132 334 126 C342 112 358 118 356 134 C370 132 376 148 364 158 C374 168 364 184 350 182 C344 198 322 200 318 184 Z"
+          fill="#f4c29b" stroke="#10131c" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="322" cy="205" r="4" fill="#e8ecf7"/><circle cx="310" cy="226" r="4" fill="#e8ecf7"/>
+        <circle cx="296" cy="246" r="4" fill="#e8ecf7"/>
+      </g>
+      <!-- torso: studded leather jacket over a silver corset -->
+      <path d="M112 262 C142 238 238 238 268 262 L302 440 L78 440 Z"
+        fill="url(#lumaJacket)" stroke="#10131c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M154 258 L190 318 L226 258 L244 440 L136 440 Z" fill="url(#lumaCorset)"
+        stroke="#10131c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M154 258 L190 318 L148 440 L104 440 L96 292 Z" fill="#1b2033" stroke="#10131c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M226 258 L190 318 L232 440 L276 440 L284 292 Z" fill="#1b2033" stroke="#10131c" stroke-width="5" stroke-linejoin="round"/>
+      <g stroke="#10131c" stroke-width="3" stroke-linecap="round">
+        <path d="M176 336 L204 352 M204 336 L176 352"/>
+        <path d="M174 368 L206 384 M206 368 L174 384"/>
+        <path d="M172 400 L208 416 M208 400 L172 416"/>
+      </g>
+      <path d="M190 318 L190 440" stroke="#e5488c" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#eef1f8">
+        <circle cx="122" cy="318" r="4.5"/><circle cx="132" cy="350" r="4.5"/><circle cx="140" cy="384" r="4.5"/><circle cx="148" cy="416" r="4.5"/>
+        <circle cx="258" cy="318" r="4.5"/><circle cx="248" cy="350" r="4.5"/><circle cx="240" cy="384" r="4.5"/><circle cx="232" cy="416" r="4.5"/>
+        <circle cx="112" cy="284" r="4"/><circle cx="268" cy="284" r="4"/>
+      </g>
+      <!-- left arm resting toward the guitar -->
+      <path d="M104 282 C76 316 66 356 76 398 L112 404 C106 364 116 330 136 306 Z"
+        fill="url(#lumaJacket)" stroke="#10131c" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="92" cy="404" r="17" fill="#f4c29b" stroke="#10131c" stroke-width="5"/>
+      <!-- neck, necklace, face -->
+      <path d="M168 214 L168 262 C178 276 202 276 212 262 L212 214 Z" fill="#eaa87e" stroke="#10131c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M158 252 C174 272 206 272 222 252" fill="none" stroke="#10131c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M190 268 L202 286 L190 304 L178 286 Z" fill="#2456e6" stroke="#10131c" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M190 268 L202 286 L190 304 Z" fill="#e5488c"/>
+      <ellipse cx="190" cy="150" rx="73" ry="84" fill="#f4c29b" stroke="#10131c" stroke-width="5"/>
+      <circle cx="117" cy="164" r="13" fill="#f4c29b" stroke="#10131c" stroke-width="5"/>
+      <circle cx="263" cy="164" r="13" fill="#f4c29b" stroke="#10131c" stroke-width="5"/>
+      <circle cx="114" cy="190" r="6" fill="#e5488c" stroke="#10131c" stroke-width="3"/>
+      <circle cx="266" cy="190" r="6" fill="#2456e6" stroke="#10131c" stroke-width="3"/>
+      <!-- fringe -->
+      <path d="M116 142 C104 72 142 38 190 38 C238 38 276 72 264 142 L238 104 L224 150 L198 102 L176 148 L154 102 L138 146 Z"
+        fill="url(#lumaHair)" stroke="#10131c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M132 82 C154 58 226 58 248 82" fill="none" stroke="#c7d4f7" stroke-width="7" stroke-linecap="round"/>
+      <!-- brows and heterochromia: her right pink (viewer left), her left blue (viewer right) -->
+      <path d="M132 140 C146 131 166 131 178 139" fill="none" stroke="#10131c" stroke-width="6" stroke-linecap="round"/>
+      <path d="M202 139 C214 131 234 131 248 140" fill="none" stroke="#10131c" stroke-width="6" stroke-linecap="round"/>
+      <g class="luma-eye">
+        <ellipse cx="155" cy="160" rx="20" ry="15" fill="#ffffff" stroke="#10131c" stroke-width="4"/>
+        <circle cx="155" cy="160" r="10" fill="#f28bb8"/><circle cx="155" cy="160" r="5" fill="#10131c"/>
+        <circle cx="159" cy="155" r="3" fill="#ffffff"/>
+        <path d="M136 153 L126 145 M142 148 L136 138" stroke="#10131c" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g class="luma-eye">
+        <ellipse cx="225" cy="160" rx="20" ry="15" fill="#ffffff" stroke="#10131c" stroke-width="4"/>
+        <circle cx="225" cy="160" r="10" fill="#3f74ff"/><circle cx="225" cy="160" r="5" fill="#10131c"/>
+        <circle cx="229" cy="155" r="3" fill="#ffffff"/>
+        <path d="M244 153 L254 145 M238 148 L244 138" stroke="#10131c" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="132" cy="190" rx="15" ry="8" fill="#f2a7c8" opacity=".65"/>
+      <ellipse cx="248" cy="190" rx="15" ry="8" fill="#9db8ff" opacity=".55"/>
+      <path d="M190 168 C196 180 196 188 188 194" fill="none" stroke="#c97b52" stroke-width="4" stroke-linecap="round"/>
+      <path d="M164 208 C178 224 202 224 216 208 C204 214 176 214 164 208 Z" fill="#ffffff" stroke="#10131c" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M164 208 C178 224 202 224 216 208" fill="none" stroke="#a11c5c" stroke-width="5" stroke-linecap="round"/>
+      <!-- front hair strands -->
+      <path d="M118 128 C102 184 108 244 132 292 L148 250 C134 208 134 166 142 132 Z"
+        fill="url(#lumaHair)" stroke="#10131c" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M262 128 C278 184 272 244 248 292 L232 250 C246 208 246 166 238 132 Z"
+        fill="url(#lumaHair)" stroke="#10131c" stroke-width="5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="lumaFace" viewBox="82 28 216 216">
+      <use href="#lumaFigure" width="380" height="440"></use>
+    </symbol>
+    <symbol id="lumaBust" viewBox="52 14 276 340">
+      <use href="#lumaFigure" width="380" height="440"></use>
+    </symbol>
+  </defs>
+</svg>
 <div class="wrap">
 
   <header>
@@ -506,8 +948,44 @@
       <span class="mark"><b>Cyberwolf</b> <i>Fenrir</i> · Suno Prompt Studio</span>
       <a class="repo-link" href="https://github.com/fenrir-luma/suno-prompt-toolkit#readme" target="_blank" rel="noopener">Toolkit &amp; README on GitHub ↗</a>
     </div>
-    <h1>Pick a sound. Get a <span class="hl-blue">paste-ready</span> Suno prompt, <span class="hl-pink">checked</span> the Fenrir way.</h1>
-    <p class="lede">Choose a genre, a voice and a mood, and the studio builds the full Cyberwolf Fenrir format — <strong>Style, Exclude and Lyrics</strong> — with the duration leading, exclusions kept separate, and every field checked before you paste it into Suno. <strong>Open any “Why this works” note</strong> and the studio explains the choice in plain language, using your current picks — so you learn the method while you build, not just copy the result. Browse libraries of <strong>100 genres, 100 moods and 100 exclusions</strong>, each in its own section. Shuffle the flavour as often as you like — <strong>on this device, it never hands you the same prompt twice</strong>. Then save the build, share the exact setup as a link, or draw A/B variants and keep the winner.</p>
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="luma-greeting">
+          <span class="mini-face" aria-hidden="true"><svg viewBox="0 0 216 216" width="42" height="42"><use href="#lumaFace"></use></svg></span>
+          <span>Hey, I’m Luma — your guide.<small>Fenrir built the studio. I’ll walk you through it.</small></span>
+        </div>
+        <h1>Pick a sound. I’ll help you make it <span class="hl-blue">paste-ready</span> and <span class="hl-pink">checked</span>.</h1>
+        <p class="lede">Choose a genre, a voice and a mood, and we’ll build the full Cyberwolf Fenrir format together — <strong>Style, Exclude and Lyrics</strong> — duration first, exclusions kept separate, every field checked before Suno sees it. I’ll explain <strong>why each choice works</strong> as we go, shuffle without ever repeating a prompt on this device, then help you master the finished track when it comes back.</p>
+        <div class="hero-actions">
+          <a class="start" href="#build">Start building <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="master-link" href="#mastering">I already have a track to master <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="spark-card" aria-label="Luma's daily spark">
+          <span class="spark-mark" aria-hidden="true">♪</span>
+          <div>
+            <h2>Luma’s spark for today</h2>
+            <p id="sparkText">Give me a second — I’m digging through the libraries for a combination worth trying.</p>
+          </div>
+          <button type="button" id="sparkBtn">Try this spark</button>
+        </div>
+      </div>
+      <div class="luma-stage" aria-label="Luma, your studio guide">
+        <div class="stage-beams" aria-hidden="true"><i></i><i></i></div>
+        <span class="stage-note n1" aria-hidden="true">♪</span>
+        <span class="stage-note n2" aria-hidden="true">♫</span>
+        <span class="stage-note n3" aria-hidden="true">♩</span>
+        <div class="luma-bubble">
+          <div class="who"><b>Luma</b><span>your guide</span></div>
+          <p id="lumaHeroLine">Pick a preset if you want a running start, or browse the libraries and make it yours. Either way, I’m right here.</p>
+        </div>
+        <div class="stage-floor" aria-hidden="true"></div>
+        <svg class="luma-hero-figure" viewBox="0 0 380 440" role="img"
+          aria-label="Luma: wild white hair, studded leather jacket over a silver corset, a guitar slung behind her, her left eye blue and her right eye soft pink">
+          <use href="#lumaFigure"></use>
+        </svg>
+        <span class="stage-caption">blue eye · pink eye · zero repeats</span>
+      </div>
+    </div>
     <ul class="spec-strip">
       <li>100 genres · 100 moods · 100 exclusions</li>
       <li>Style 500–750 chars</li>
@@ -523,12 +1001,34 @@
     <svg class="wave" id="wave" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"></svg>
   </header>
 
+  <nav class="journey" aria-label="Studio journey">
+    <div class="journey-track">
+      <span class="journey-progress" id="journeyProgress" aria-hidden="true"></span>
+      <a href="#build" data-journey="build" class="is-active" aria-current="step">
+        <span class="dot">1</span><span>Build<small>choose the sound</small></span>
+      </a>
+      <a href="#output" data-journey="output">
+        <span class="dot">2</span><span>Paste<small>into Suno</small></span>
+      </a>
+      <a href="#mastering" data-journey="mastering">
+        <span class="dot">3</span><span>Master<small>the finished track</small></span>
+      </a>
+      <a href="#further" data-journey="further">
+        <span class="dot">4</span><span>Further<small>share &amp; learn</small></span>
+      </a>
+    </div>
+  </nav>
+
   <main class="studio">
     <!-- ============ CONTROLS ============ -->
-    <section aria-label="Track builder">
+    <section class="builder-panel" id="build" aria-label="Track builder">
       <div class="col-head"><span class="step">1</span><div>
         <h2>Build the track</h2><p>Start from a preset, or set it up your own way.</p>
       </div></div>
+      <p class="luma-signpost">
+        <span class="mini-face" aria-hidden="true"><svg viewBox="0 0 216 216" width="34" height="34"><use href="#lumaFace"></use></svg></span>
+        <span><b>Luma’s route:</b> lock the song’s bones here — genre, mood, voice, tempo. The flavour can shuffle later without losing the track you meant to make.</span>
+      </p>
 
       <div class="learn-bar">
         <p><strong>Learn as you build.</strong> Every choice below has a “Why this works” note written for your current picks. Open the ones you are curious about — or switch them off once you know the moves.</p>
@@ -711,6 +1211,10 @@
       <div class="col-head"><span class="step">2</span><div>
         <h2>Paste it into Suno</h2><p>Every field is editable — tweak, then copy.</p>
       </div></div>
+      <p class="luma-signpost">
+        <span class="mini-face" aria-hidden="true"><svg viewBox="0 0 216 216" width="34" height="34"><use href="#lumaFace"></use></svg></span>
+        <span><b>Before you paste:</b> glance at the checker, then copy Style, Exclude and Lyrics into their matching Suno fields. Shuffle first if you want a fresh flavour on the same bones.</span>
+      </p>
 
       <div class="done-msg" id="doneMsg" role="status"></div>
 
@@ -834,8 +1338,13 @@
 
   <!-- ============ MASTERING STUDIO ============ -->
   <section class="master" id="mastering" aria-label="Master your finished track">
+    <div class="section-kicker"><span class="step">3</span><span>Luma’s mastering desk</span></div>
     <h2>Master the finished track — the full studio</h2>
     <p class="sub">Generated the song in Suno? Bring the file back here. The studio runs the professional chain in your browser: QC scan, Suno-artifact repair diagnosis, corrective and tonal EQ, dynamic EQ and de-essing, multiband and glue compression, subtle saturation, mid-side width with mono bass, and a lookahead true-peak limiter that iterates until the loudness target is actually hit — measured the broadcast way, BS.1770 LUFS and true peak. Match a reference track, master a whole album to one consistent loudness, and read every move and why it was made. <strong>Your files never leave your device</strong> — no upload, no account, no watermark, unlimited.</p>
+    <p class="luma-signpost">
+      <span class="mini-face" aria-hidden="true"><svg viewBox="0 0 216 216" width="34" height="34"><use href="#lumaFace"></use></svg></span>
+      <span><b>My promise at this desk:</b> I’ll show you the scan, name every move, and keep the claims honest. This is a measured automatic chain — not a human mastering engineer, and I won’t pretend otherwise.</span>
+    </p>
 
     <div class="desk">
       <ol class="chain-strip" aria-label="The mastering chain, in order">
@@ -1030,9 +1539,14 @@
   </section>
 
   <!-- ============ COMMUNITY / FEEDBACK / INSTALL ============ -->
-  <section class="tools">
+  <section class="tools" id="further">
+    <div class="section-kicker"><span class="step">4</span><span>Keep the good ones</span></div>
     <h2>Take it further</h2>
     <p class="sub">Share a setup worth stealing, tell Fenrir what broke or what's missing, and put the studio on your home screen so it's one tap away next session.</p>
+    <p class="luma-signpost">
+      <span class="mini-face" aria-hidden="true"><svg viewBox="0 0 216 216" width="34" height="34"><use href="#lumaFace"></use></svg></span>
+      <span><b>Come back with the next song.</b> Your saved shelf and never-repeat memory are waiting on this device, and I’ll have a fresh spark in the hero when you return.</span>
+    </p>
 
     <div class="tool-row">
       <span class="num">01</span>
@@ -1096,9 +1610,14 @@
   </section>
 
   <!-- ============ THE METHOD ============ -->
-  <section class="road">
+  <section class="road" id="method">
+    <div class="section-kicker"><span class="step">♪</span><span>Learn the moves</span></div>
     <h2>The method behind it</h2>
     <p class="sub">This studio runs the Cyberwolf Fenrir Suno toolkit — a format built and tested track by track. The generator is only half of it; the other half is teaching you why each move works, so you can make the next one yourself. Six rules do most of the work.</p>
+    <p class="luma-signpost">
+      <span class="mini-face" aria-hidden="true"><svg viewBox="0 0 216 216" width="34" height="34"><use href="#lumaFace"></use></svg></span>
+      <span><b>Steal these moves.</b> Once the reasoning clicks, you can bend the format on purpose instead of guessing — that’s the whole point of me narrating as we build.</span>
+    </p>
     <div class="road-row">
       <span class="num">01</span>
       <h3>Duration first</h3>
@@ -1143,9 +1662,10 @@
     <div class="picker-head">
       <div class="picker-head-row">
         <button class="back-btn" type="button" data-close-picker>← Back to builder</button>
+        <span class="picker-luma" aria-hidden="true"><svg viewBox="0 0 216 216" width="52" height="52"><use href="#lumaFace"></use></svg></span>
         <div class="picker-title">
           <h2 id="picker-genre-title">Choose a genre</h2>
-          <p>Tap one and you are straight back to the builder — tempo sets itself.</p>
+          <p>I’ll set the tempo to match and take you straight back to the builder.</p>
         </div>
         <button class="picker-action" type="button" data-random="genre">Surprise me</button>
       </div>
@@ -1163,9 +1683,10 @@
     <div class="picker-head">
       <div class="picker-head-row">
         <button class="back-btn" type="button" data-close-picker>← Back to builder</button>
+        <span class="picker-luma" aria-hidden="true"><svg viewBox="0 0 216 216" width="52" height="52"><use href="#lumaFace"></use></svg></span>
         <div class="picker-title">
           <h2 id="picker-mood-title">Choose a mood</h2>
-          <p>Tap one and you are straight back to the builder.</p>
+          <p>Tap one and I’ll take you straight back to the builder.</p>
         </div>
         <button class="picker-action" type="button" data-random="mood">Surprise me</button>
       </div>
@@ -1183,9 +1704,10 @@
     <div class="picker-head">
       <div class="picker-head-row">
         <button class="back-btn" type="button" data-close-picker>← Back to builder</button>
+        <span class="picker-luma" aria-hidden="true"><svg viewBox="0 0 216 216" width="52" height="52"><use href="#lumaFace"></use></svg></span>
         <div class="picker-title">
           <h2 id="picker-exclude-title">Keep out of the track</h2>
-          <p>Tap as many as you like — they land in Exclude Styles.</p>
+          <p>Tap as many as you like — I’ll keep them out via Exclude Styles.</p>
         </div>
         <button class="picker-action" type="button" id="excludeClear">Clear all</button>
         <button class="picker-action done" type="button" data-close-picker id="excludeDoneTop">Done</button>
@@ -1202,6 +1724,31 @@
     </div>
   </div>
 </section>
+
+<aside class="luma-guide" id="lumaGuide" aria-label="Luma, your studio guide" hidden>
+  <div class="guide-notes" aria-hidden="true"><span>♪</span><span>♫</span><span>♩</span></div>
+  <div class="guide-main">
+    <div class="guide-face" aria-hidden="true">
+      <svg viewBox="0 0 276 340"><use href="#lumaBust"></use></svg>
+    </div>
+    <div class="guide-copy">
+      <div class="guide-top">
+        <span class="guide-name">Luma <span>· guide</span></span>
+        <button class="guide-min" type="button" id="lumaMinimize" aria-label="Minimize Luma guide">−</button>
+      </div>
+      <p class="guide-text" id="lumaGuideText" role="status" aria-live="polite" aria-atomic="true">Pick a preset if you want a running start, or browse the libraries and make it yours. Either way, I’m right here.</p>
+    </div>
+  </div>
+  <div class="guide-actions">
+    <button class="guide-next" type="button" id="lumaNext">See the prompt →</button>
+    <button class="guide-tip" type="button" id="lumaTip">Tip</button>
+  </div>
+  <div class="guide-progress" id="lumaProgress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+</aside>
+<button class="luma-reopen" type="button" id="lumaReopen" hidden aria-label="Bring back Luma guide">
+  <span class="mini-face" aria-hidden="true"><svg viewBox="0 0 216 216" width="42" height="42"><use href="#lumaFace"></use></svg></span>
+  <span>Luma</span>
+</button>
 
 <div class="mobile-bar">
   <button class="m-build" type="button" id="mobileBuild">Build</button>
@@ -5488,6 +6035,632 @@ window.__fenrirMasterState=function(){
       masterTruePeak:t.masterAnalysis?t.masterAnalysis.truePeakDb:null};
   }),busy:busy,hasReference:!!reference};
 };
+})();
+</script>
+<script>
+/* ============================================================
+   LUMA GUIDE — the companion layer.
+   She watches the journey (build → paste → master → further),
+   reacts to picks and actions, and always knows the next step.
+   Pure UI: no engine behaviour changes, nothing leaves the page.
+   ============================================================ */
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+var guide = $("lumaGuide"), guideText = $("lumaGuideText"), heroLine = $("lumaHeroLine");
+var nextBtn = $("lumaNext"), reopen = $("lumaReopen");
+if (!guide || !guideText) return;
+var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var stages = ["build","output","mastering","further"];
+var stageCopy = {
+  build:"We’re building the bones. Genre, mood, voice and tempo first — flavour can shuffle later without losing the song.",
+  output:"Here’s your prompt, checked and ready. Copy each field into its matching Suno box, or shuffle the flavour if you want another draw.",
+  mastering:"Welcome to my mastering desk. Drop the finished track in and I’ll scan it, explain every move, and keep the loudness claims honest.",
+  further:"Keep the good ones close: share a setup, save it to your shelf, or tell Fenrir what would make the next session better.",
+  method:"This is the reasoning under the hood. Steal these moves — once they click, you can bend the format on purpose."
+};
+var nextCopy = {
+  build:["See the prompt →","output"],
+  output:["Master the finished track →","mastering"],
+  mastering:["Take it further →","further"],
+  further:["Build another track →","build"],
+  method:["Back to the builder →","build"]
+};
+var tips = {
+  build:[
+    "A short, concrete theme beats a paragraph. One image Suno can sing around is plenty.",
+    "Browse a library and use “Surprise me” when you’re stuck — a random genre at its natural tempo is a fine spark.",
+    "Accent packs set the whole casting in one tap. Your title, theme and lyrics stay yours.",
+    "Keep-outs belong in Exclude, never as “no …” inside Style. That separation is doing real work."
+  ],
+  output:[
+    "Shuffle only moves the flavour. If a draw lands better, the “what changed” line tells you which family to credit.",
+    "A/B variants change one flavour family at a time — that’s a controlled test, not a guess.",
+    "Read one “Why this works” note per build. That’s how the method becomes yours.",
+    "Save the build before you paste it. Future you will want that exact fingerprint back."
+  ],
+  mastering:[
+    "A WAV from Suno masters best. An MP3’s artifacts compound when the limiter pushes.",
+    "Judge the A/B level-matched first. Louder flatters almost everything; matched tells the truth.",
+    "Repair comes before loudness here, or the limiter just makes mud and fizz louder.",
+    "TikTok and SoundCloud publish no loudness target. Anyone promising an exact number is guessing — I won’t."
+  ],
+  further:[
+    "Export your shelf now and then. It carries your saved builds and never-repeat memory to another device.",
+    "A shareable setup link loads the exact picks and flavour. Send one to a collaborator and you’re hearing the same starting point.",
+    "Feedback from real use shapes this studio. “It worked great” counts too — Fenrir reads it."
+  ],
+  method:[
+    "Duration first, exclusions separate, specificity over adjectives. Those three carry most of the format.",
+    "One light staging cue per section reads like a score. A pile of instructions reads like noise."
+  ]
+};
+var currentStage = "build", furthest = 0, done = {}, tipIndex = {};
+var lastSayAt = 0, holdUntil = 0, lastFocusKey = "", minimized = false;
+var copiedFields = {};
+
+function scrollToId(id){
+  var el = $(id); if (!el) return;
+  el.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+}
+function react(mood){
+  guide.classList.remove("is-reacting","is-celebrating");
+  document.body.classList.remove("luma-celebrate");
+  void guide.offsetWidth;
+  guide.classList.add("is-reacting");
+  if (mood === "celebrate"){
+    guide.classList.add("is-celebrating");
+    document.body.classList.add("luma-celebrate");
+  }
+  setTimeout(function(){
+    guide.classList.remove("is-reacting","is-celebrating");
+    document.body.classList.remove("luma-celebrate");
+  }, 1300);
+}
+function say(text, mood, holdMs){
+  if (!text) return;
+  guideText.textContent = text;
+  if (heroLine) heroLine.textContent = text;
+  lastSayAt = Date.now();
+  holdUntil = Date.now() + (holdMs || 6500);
+  react(mood || "guide");
+}
+function saySoft(text, mood){
+  if (Date.now() < holdUntil) return;
+  say(text, mood, 4500);
+}
+function paintJourney(){
+  var idx = stages.indexOf(currentStage);
+  document.querySelectorAll("[data-journey]").forEach(function(a){
+    var key = a.getAttribute("data-journey");
+    a.classList.toggle("is-active", key === currentStage);
+    a.classList.toggle("is-done", !!done[key] && key !== currentStage);
+    if (key === currentStage) a.setAttribute("aria-current","step");
+    else a.removeAttribute("aria-current");
+  });
+  var bar = $("journeyProgress");
+  if (bar) bar.style.width = (Math.max(idx, furthest) * 25) + "%";
+  var dots = $("lumaProgress");
+  if (dots) Array.prototype.forEach.call(dots.children, function(dot, i){
+    dot.className = (i <= Math.max(idx, furthest) || done[stages[i]]) ? "on" : "";
+  });
+  var next = nextCopy[currentStage] || nextCopy.build;
+  nextBtn.textContent = next[0];
+  nextBtn.setAttribute("data-target", next[1]);
+}
+function setStage(stage, announce){
+  if (!stageCopy[stage]) return;
+  var changed = stage !== currentStage;
+  currentStage = stage;
+  var idx = stages.indexOf(stage);
+  if (idx > furthest) furthest = idx;
+  paintJourney();
+  if (changed && announce) saySoft(stageCopy[stage]);
+}
+function markDone(stage){
+  done[stage] = true;
+  paintJourney();
+}
+
+/* companion visibility: hero Luma first, companion once you travel */
+var header = document.querySelector("header");
+function paintGuideVisibility(){
+  var pastHero = true;
+  if (header){
+    var r = header.getBoundingClientRect();
+    pastHero = r.bottom < 180;
+  }
+  var showGuide = pastHero && !minimized;
+  var showReopen = pastHero && minimized;
+  if (showGuide){
+    guide.hidden = false;
+    requestAnimationFrame(function(){ guide.classList.add("is-visible"); });
+  } else {
+    guide.classList.remove("is-visible");
+    guide.hidden = true;
+  }
+  if (showReopen){
+    reopen.hidden = false;
+    requestAnimationFrame(function(){ reopen.classList.add("is-visible"); });
+  } else {
+    reopen.classList.remove("is-visible");
+    reopen.hidden = true;
+  }
+}
+window.addEventListener("scroll", paintGuideVisibility, {passive:true});
+window.addEventListener("resize", paintGuideVisibility);
+$("lumaMinimize").addEventListener("click", function(){
+  minimized = true;
+  guide.hidden = true;
+  reopen.hidden = false;
+  paintGuideVisibility();
+  reopen.focus();
+});
+reopen.addEventListener("click", function(){
+  minimized = false;
+  guide.hidden = false;
+  reopen.hidden = true;
+  paintGuideVisibility();
+  say("Back with you. " + stageCopy[currentStage], "guide", 5000);
+  $("lumaMinimize").focus();
+});
+nextBtn.addEventListener("click", function(){
+  var target = nextBtn.getAttribute("data-target") || "output";
+  setStage(target, false);
+  scrollToId(target);
+  say(stageCopy[target], "guide", 6500);
+});
+$("lumaTip").addEventListener("click", function(){
+  var list = tips[currentStage] || tips.build;
+  var i = tipIndex[currentStage] || 0;
+  tipIndex[currentStage] = i + 1;
+  say(list[i % list.length], "guide", 8000);
+});
+document.querySelectorAll("[data-journey]").forEach(function(a){
+  a.addEventListener("click", function(){
+    var stage = a.getAttribute("data-journey");
+    setStage(stage, false);
+    say(stageCopy[stage], "guide", 6500);
+  });
+});
+
+/* section signposting as you scroll */
+if ("IntersectionObserver" in window){
+  var seen = {};
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      var id = entry.target.id;
+      if (id === "method"){ setStage("method", true); return; }
+      setStage(id, true);
+      seen[id] = true;
+    });
+  }, {rootMargin:"-28% 0px -58% 0px", threshold:0});
+  ["build","output","mastering","further","method"].forEach(function(id){
+    var el = $(id); if (el) observer.observe(el);
+  });
+}
+
+/* ---------- today's spark: a reason to come back tomorrow ---------- */
+var sparkThemes = [
+  ["Neon Orchard","dancing in a flooded orchard under string lights"],
+  ["Last Train Confetti","saying goodbye at a station as confetti falls"],
+  ["Kitchen Disco","two old friends cooking at midnight and remembering everything"],
+  ["Signal Fire","lighting a fire on a hill so someone lost can find home"],
+  ["Velvet Static","a late-night radio host falling for a caller’s voice"],
+  ["Paper Crown","winning nothing, grinning anyway, crown made of receipts"],
+  ["Low Tide Letters","reading old letters where the sea used to be"],
+  ["Garage Cathedral","building something holy out of spare parts and hope"],
+  ["Midnight Checkout","the last customer in a glowing store at 3 a.m."],
+  ["Foxglove Summer","a dangerous garden and the summer nobody forgot"],
+  ["Copper Skyline","driving toward a city that only appears at dusk"],
+  ["Static Bloom","a broken television flowering in an empty room"]
+];
+var spark = null;
+(function buildSpark(){
+  if (typeof GENRES === "undefined" || typeof MOODS === "undefined") return;
+  var now = new Date();
+  var seedText = now.getFullYear() + "-" + (now.getMonth()+1) + "-" + now.getDate();
+  var seed = 0;
+  for (var i = 0; i < seedText.length; i++) seed = ((seed * 31) + seedText.charCodeAt(i)) >>> 0;
+  function pickFrom(obj, offset){
+    var keys = Object.keys(obj);
+    return keys[(seed + offset * 37) % keys.length];
+  }
+  var genreKey = pickFrom(GENRES, 1), moodKey = pickFrom(MOODS, 7);
+  var theme = sparkThemes[seed % sparkThemes.length];
+  spark = {genre:genreKey, mood:moodKey, title:theme[0], theme:theme[1]};
+  var el = $("sparkText");
+  if (el) el.textContent = GENRES[genreKey].label + " × " + MOODS[moodKey].label +
+    " — “" + theme[0] + "”: " + theme[1] + ". One tap loads it; your lyrics stay yours.";
+})();
+var sparkBtn = $("sparkBtn");
+if (sparkBtn) sparkBtn.addEventListener("click", function(){
+  if (!spark || typeof pickFromLibrary !== "function") return;
+  $("title").value = spark.title;
+  $("theme").value = spark.theme;
+  ["title","theme"].forEach(function(id){
+    $(id).dispatchEvent(new Event("input", {bubbles:true}));
+  });
+  pickFromLibrary("genre", spark.genre);
+  pickFromLibrary("mood", spark.mood);
+  setStage("build", false);
+  scrollToId("build");
+  say("Today’s spark is loaded: " + GENRES[spark.genre].label + ", " +
+    MOODS[spark.mood].label.toLowerCase() + ", “" + spark.title +
+    "”. Tweak anything — or hit Build and see what it becomes.", "celebrate", 9000);
+});
+
+/* ---------- greeting ---------- */
+(function greet(){
+  var shared = window.location.hash && window.location.hash.indexOf("#s=") === 0;
+  var generated = parseInt(($("statGenerated") || {}).textContent, 10) || 0;
+  var shelfText = ($("shelfList") || {}).textContent || "";
+  var hasShelf = shelfText && shelfText.indexOf("Nothing saved yet") === -1;
+  if (shared){
+    say("Someone handed you a setup — it’s loaded exactly as sent. Build or shuffle from here; on this device it still won’t repeat.", "celebrate", 9000);
+  } else if (hasShelf){
+    say("Welcome back. Your shelf kept your builds safe — pick up an old favourite, or let today’s spark start something new.", "celebrate", 9000);
+  } else if (generated > 1){
+    say("Welcome back. This device remembers " + generated + " prompts so far, and I still won’t hand you a repeat.", "guide", 9000);
+  } else {
+    say("Pick a preset if you want a running start, or browse the libraries and make it yours. Either way, I’m right here.", "guide", 9000);
+  }
+  paintJourney();
+  paintGuideVisibility();
+})();
+
+/* ---------- guidance while choosing ---------- */
+var focusCopy = {
+  title:"Title first — a name gives the whole prompt a spine. Short and singable usually wins.",
+  theme:"One clear image here. If you leave the lyrics blank, I’ll turn this into the hook.",
+  genreLaunch:"One hundred genres in there, grouped so you can wander. Tempo sets itself when you choose.",
+  moodLaunch:"Mood is the emotional weather. Pick the feeling, and the wording follows it through every section.",
+  voice:"Casting matters. Duet and spoken word change the staging, not just the singer.",
+  accent:"Name an accent and I’ll anchor it properly — repeated cues, concrete sounds, competing accents excluded.",
+  tempo:"Tempo is a promise about energy. Drag it and watch the prompt re-check itself live.",
+  key:"Key sets the light in the room. Minor keys lean shadowed; major keys open the windows.",
+  structure:"Structure is the map. Epic builds longer; simple gets to the chorus sooner.",
+  durMin:"Duration leads Style, spelled out where Suno listens for it. That’s rule one around here.",
+  durSec:"Even the seconds count — I spell the full target length into the front of Style.",
+  energy:"Energy shapes the dynamics. Low stays close to the microphone; high lifts the roof.",
+  excludeLaunch:"Keep-outs live in Exclude Styles, never as negatives inside Style. Browse all one hundred if you like.",
+  userLyrics:"Your words stay word for word. I only stage them section by section around the edges.",
+  styleOut:"Style is the spec sheet: duration, genre, voice, gear, production — in that order on purpose.",
+  excludeOut:"This field does the removing. Everything Suno should avoid lives here, cleanly separated.",
+  lyricsOut:"Lyrics carry the spec-sheet header and one light staging cue per section. Edit freely; the checker re-reads live.",
+  importSetup:"Paste a shared setup link or code and I’ll load those exact picks and flavour.",
+  creatorName:"Put your name on it — featured presets keep their creator attached.",
+  feedbackText:"Plain words are perfect. What broke, what’s missing, what confused you — Fenrir reads it.",
+  platformPreset:"Where the track is going decides the loudness target. I’ll label what’s official and what nobody publishes.",
+  stylePreset:"The auto-assistant’s taste, in one choice. Every move it sets stays editable below.",
+  masterDrop:"Drop the finished track here. It never leaves your device — scanning and mastering happen in this tab."
+};
+document.addEventListener("focusin", function(e){
+  var id = e.target && e.target.id;
+  if (!id || !focusCopy[id] || id === lastFocusKey) return;
+  lastFocusKey = id;
+  saySoft(focusCopy[id]);
+});
+function checkerWarnings(){
+  var notes = $("notes");
+  return notes ? notes.querySelectorAll(".warn").length : 0;
+}
+function checkerLine(){
+  var warnings = checkerWarnings();
+  if (!warnings) return "Checker’s happy — no warnings. That prompt is ready to paste.";
+  return "Checker flagged " + warnings + (warnings === 1 ? " thing" : " things") +
+    " worth a look before you paste. The notes under the scores say exactly what.";
+}
+function on(id, event, fn){
+  var el = $(id); if (el) el.addEventListener(event, fn);
+}
+on("voice","change",function(){
+  var label = this.options[this.selectedIndex].textContent;
+  say(label + " it is. I’ve re-staged the vocal cues to match the casting.", "guide", 6000);
+});
+on("accent","change",function(){
+  if (this.value === "none"){
+    say("No accent spec — the voice stays unmarked, and nothing competing needs excluding.", "guide", 6000);
+  } else {
+    var label = this.options[this.selectedIndex].textContent;
+    say(label + " accent, anchored properly: repeated in the cues, spelled as concrete sounds, rivals excluded.", "celebrate", 7000);
+  }
+});
+on("tempo","change",function(){
+  say(this.value + " BPM locked in. " + (($("tempoWord") || {}).textContent || ""), "guide", 6000);
+});
+on("energy","change",function(){
+  say("Energy " + this.value + " of 10. " + (($("energyWord") || {}).textContent || ""), "guide", 6000);
+});
+on("key","change",function(){ say(this.value + " — noted in the spec sheet so the harmony has a home.", "guide", 5500); });
+on("structure","change",function(){
+  say("Structure set: " + this.options[this.selectedIndex].textContent + ". The staging follows the map.", "guide", 6000);
+});
+on("userLyrics","change",function(){
+  if (this.value.trim()) say("Your lyrics are in, word for word. I staged them; I didn’t rewrite them.", "celebrate", 7000);
+});
+on("learnToggle","click",function(){
+  setTimeout(function(){
+    var onNow = document.body.classList.contains("why-off") === false;
+    say(onNow ? "Why-it-works notes back on. Curiosity is the whole curriculum."
+              : "Notes tucked away. You know the moves — I’ll keep the route clear.", "guide", 6000);
+  }, 30);
+});
+document.querySelectorAll("details.why, details.learn-panel, details.packs").forEach(function(d){
+  d.addEventListener("toggle", function(){
+    if (!d.open) return;
+    if (d.id === "learnPanel") say("Eight lessons, rewritten for your current picks. Read one, then shuffle and watch it change.", "guide", 7000);
+    else if (d.id === "packsBox") say("Twelve tested castings in there. One tap sets voice, accent, genre, mood and tempo together.", "guide", 7000);
+    else saySoft("That note is written for your current picks — change a choice and it rewrites itself.");
+  });
+});
+
+/* library picks announce themselves */
+function watchText(id, fn){
+  var el = $(id); if (!el || !("MutationObserver" in window)) return;
+  var last = el.textContent;
+  new MutationObserver(function(){
+    if (el.textContent === last) return;
+    last = el.textContent;
+    fn(last);
+  }).observe(el, {childList:true, characterData:true, subtree:true});
+}
+watchText("genreValue", function(label){
+  say(label + " — good bones. Tempo followed it home; now give it a mood to wear.", "celebrate", 7000);
+});
+watchText("moodValue", function(label){
+  say(label + " mood locked. That feeling now runs through the staging, not just the tag line.", "celebrate", 7000);
+});
+["genreLaunch","moodLaunch","excludeLaunch"].forEach(function(id){
+  on(id,"click",function(){
+    var kind = id.replace("Launch","");
+    say(kind === "exclude"
+      ? "One hundred keep-outs, grouped. Tap everything you want nowhere near this track."
+      : "Wander the library — search if you know the word, surprise yourself if you don’t.", "guide", 6000);
+  });
+});
+document.querySelectorAll("[data-close-picker]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    setTimeout(function(){
+      saySoft("Back at the builder. Your picks are already in the prompt on the right — check the checker, then build.");
+    }, 60);
+  });
+});
+document.querySelectorAll("[data-random]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    setTimeout(function(){
+      say("Surprise delivered. Random is a fine co-writer when it lands at a natural tempo.", "celebrate", 7000);
+    }, 60);
+  });
+});
+on("excludeClear","click",function(){
+  say("Exclusions cleared. The auto-added guards for this genre and voice still stand watch.", "guide", 6500);
+});
+document.addEventListener("click", function(e){
+  var chip = e.target.closest ? e.target.closest(".picker-chips .chip.excl") : null;
+  if (chip){
+    setTimeout(function(){
+      var count = ($("excludeValue") || {}).textContent || "";
+      say(count + " in Exclude now. Kept separate, exactly where removals belong.", "guide", 5500);
+    }, 40);
+  }
+  var preset = e.target.closest ? e.target.closest(".preset") : null;
+  if (preset){
+    setTimeout(function(){
+      say("Preset loaded: " + preset.textContent.trim() + ". Make it yours from here — title, theme and lyrics are still your call.", "celebrate", 7500);
+    }, 40);
+  }
+  var pack = e.target.closest ? e.target.closest(".pack") : null;
+  if (pack){
+    setTimeout(function(){
+      var name = pack.querySelector("b");
+      say("Pack applied" + (name ? ": " + name.textContent : "") +
+        ". Casting set in one tap; your song stayed yours.", "celebrate", 7500);
+    }, 40);
+  }
+});
+
+/* ---------- build / shuffle / copy / keep ---------- */
+function freshDraw(kind){
+  document.body.classList.add("luma-shuffling");
+  setTimeout(function(){ document.body.classList.remove("luma-shuffling"); }, 650);
+  markDone("build");
+  setStage("output", false);
+  var fp = ($("statFingerprint") || {}).textContent || "";
+  var total = ($("statGenerated") || {}).textContent || "";
+  var changed = ($("shuffleChanged") || {}).textContent || "";
+  if (kind === "shuffle"){
+    say("Shuffled — same bones, fresh flavour, fingerprint " + fp + ". Prompt " + total +
+      " on this device, still zero repeats. " + checkerLine(), "celebrate", 9500);
+  } else {
+    say("Built and checked, fingerprint " + fp + ". " + checkerLine() +
+      " Copy the three fields into Suno when you’re ready.", "celebrate", 9500);
+  }
+  if (changed && kind === "shuffle") react("celebrate");
+}
+on("buildBtn","click",function(){ setTimeout(function(){ freshDraw("build"); }, 30); });
+on("mobileBuild","click",function(){ setTimeout(function(){ freshDraw("build"); }, 30); });
+on("shuffleBtn","click",function(){ setTimeout(function(){ freshDraw("shuffle"); }, 30); });
+on("mobileShuffle","click",function(){ setTimeout(function(){ freshDraw("shuffle"); }, 30); });
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var field = btn.getAttribute("data-copy");
+    copiedFields[field] = true;
+    var names = {styleOut:"Style", excludeOut:"Exclude", lyricsOut:"Lyrics"};
+    if (copiedFields.styleOut && copiedFields.excludeOut && copiedFields.lyricsOut){
+      markDone("output");
+      say("All three fields copied. Paste them into Suno, generate, then bring the finished track back to my mastering desk.", "celebrate", 9500);
+    } else {
+      say((names[field] || "Field") + " copied. Paste it into its matching Suno box — the other fields are right beside it.", "celebrate", 7000);
+    }
+  });
+});
+function copiedAll(){
+  copiedFields = {styleOut:true, excludeOut:true, lyricsOut:true};
+  markDone("output");
+  say("All three fields copied in one go. Suno time — then bring the finished track back here and we’ll master it.", "celebrate", 9500);
+}
+on("copyAllBtn","click",copiedAll);
+on("mobileCopy","click",copiedAll);
+on("downloadBtn","click",function(){
+  say("Markdown file downloading — fields, settings, checker scores and the why-it-works reasoning, all in one keepsake.", "celebrate", 8000);
+});
+on("shareLinkBtn","click",function(){
+  markDone("further");
+  say("Shareable setup link copied. Whoever opens it lands on these exact picks and flavour.", "celebrate", 8000);
+});
+on("saveBuildBtn","click",function(){
+  setTimeout(function(){
+    markDone("further");
+    say("Saved to your shelf on this device. Export the shelf sometime to carry it — and your never-repeat memory — anywhere.", "celebrate", 8500);
+  }, 60);
+});
+on("abBtn","click",function(){
+  setTimeout(function(){
+    say("Two variants drawn, both fingerprinted. Copy either, save either — or load the winner into the main fields.", "celebrate", 8500);
+    var panel = $("abPanel");
+    if (panel && !panel.hidden) panel.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"nearest"});
+  }, 60);
+});
+on("importSetupBtn","click",function(){
+  setTimeout(function(){
+    var status = ($("shareStatus") || {}).textContent || "";
+    if (/loaded/i.test(status)) say("Setup loaded exactly as shared. Build or shuffle from here — still no repeats on this device.", "celebrate", 8000);
+    else saySoft("That link or code didn’t read cleanly. Paste the whole thing and I’ll try again.");
+  }, 80);
+});
+on("exportShelfBtn","click",function(){
+  say("Shelf exported — saved builds plus fingerprint memory, ready for another device.", "celebrate", 8000);
+});
+on("importShelfFile","change",function(){
+  setTimeout(function(){
+    var status = ($("shelfStatus") || {}).textContent || "";
+    if (/import/i.test(status)) say("Shelf imported. Your builds and never-repeat memory just moved in.", "celebrate", 8000);
+  }, 300);
+});
+on("submitPresetBtn","click",function(){
+  markDone("further");
+  say("Preset submission copied, name attached. Paste it where Fenrir will see it — nothing was sent automatically.", "celebrate", 8500);
+});
+on("feedbackBtn","click",function(){
+  markDone("further");
+  say("Feedback copied and ready to post. Real-use notes are how this studio gets better — thank you.", "celebrate", 8500);
+});
+["styleOut","excludeOut","lyricsOut"].forEach(function(id){
+  var timer = null;
+  on(id,"input",function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){ saySoft(checkerLine()); }, 1200);
+  });
+});
+
+/* ---------- mastering desk reactions ---------- */
+on("masterFile","change",function(){
+  if (this.files && this.files.length){
+    setStage("mastering", false);
+    say(this.files.length > 1
+      ? this.files.length + " tracks coming in — album mode. I’ll scan each one and aim them at one consistent loudness."
+      : "Track coming in. I’ll scan it on this device, diagnose what needs repair, then master and explain every move.", "guide", 9000);
+  }
+});
+on("refFile","change",function(){
+  if (this.files && this.files.length)
+    say("Reference loading. I’ll lean your track toward its balance and loudness — gently, and only as far as your strength slider asks.", "guide", 9000);
+});
+on("platformPreset","change",function(){
+  var label = this.options[this.selectedIndex].textContent;
+  say("Destination set: " + label + ". The platform table below will show what each service does to the result.", "guide", 8000);
+});
+on("stylePreset","change",function(){
+  say("Assistant style: " + this.options[this.selectedIndex].textContent +
+    ". Re-run the assistant and every slider stays yours to override.", "guide", 7500);
+});
+document.querySelectorAll("[data-intensity]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var name = btn.getAttribute("data-intensity");
+    var lines = {
+      gentle:"Gentle it is — small moves, dynamics kept. Repair still comes before loudness.",
+      standard:"Standard — the professional default. Measured moves, nothing theatrical.",
+      loud:"Loud, with eyes open: more glue and limiting, and platforms may turn it back down. The ceiling still protects your peaks."
+    };
+    say(lines[name] || stageCopy.mastering, "guide", 7500);
+  });
+});
+on("rerenderBtn","click",function(){
+  say("Re-rendering with your moves. I’ll measure, adjust, and land the loudness target properly — give it a moment.", "guide", 9000);
+});
+on("assistantBtn","click",function(){
+  say("Assistant re-running from the scan. Watch the sliders — then overrule any of them you like.", "guide", 8000);
+});
+on("cancelBtn","click",function(){
+  say("Cancelling the render. Your tracks and settings stay untouched.", "guide", 6500);
+});
+on("masterPlayBtn","click",function(){
+  setTimeout(function(){
+    var playing = /Pause/.test(this.textContent || "");
+    saySoft(playing ? "Playing. Flip Original / Mastered while it runs — level-matched, so your ears judge tone, not volume."
+                    : "Paused. Judge the moves matched first; then uncheck level-match to hear the shipping loudness.");
+  }.bind(this), 80);
+});
+on("abOriginal","click",function(){ saySoft("That’s your original. Notice the balance before any of my moves touched it."); });
+on("abMastered","click",function(){ saySoft("That’s the master. Same moment, repaired and levelled — compare tone and punch, not just loudness."); });
+on("abReference","click",function(){ saySoft("That’s your reference. We leaned toward it; we didn’t clone its mix, reverb or performance."); });
+on("masterMatch","change",function(){
+  say(this.checked
+    ? "Level-match on — the fair fight. Louder flatters; matched tells the truth."
+    : "Level-match off. Mind your volume before switching — a loud master at full tilt is a hearing-safety issue, not a feature.", "guide", 8000);
+});
+on("monoCheck","change",function(){
+  if (this.checked) say("Mono check: what survives a club system or a single speaker. The vocal and bass should still stand up.", "guide", 7500);
+});
+on("phoneCheck","change",function(){
+  if (this.checked) say("Phone-speaker check: narrow band, no sub. If the hook still reads here, it reads almost anywhere.", "guide", 7500);
+});
+["dlWav24","dlWav16","dlMp3","dlFlac","dlReport","codecBtn"].forEach(function(id){
+  on(id,"click",function(){
+    var lines = {
+      dlWav24:"WAV 24-bit — the distributor file. That’s the one you send out into the world.",
+      dlWav16:"WAV 16-bit, TPDF dither applied once, last, only because the bit depth drops.",
+      dlMp3:"MP3 320 encoding on-device. WAV 24-bit remains the distributor file.",
+      dlFlac:"FLAC via your browser’s encoder where it offers one. If it doesn’t, I’ll say so instead of faking it.",
+      dlReport:"Mastering report downloading — measurements, diagnosis, every move and why, platform predictions.",
+      codecBtn:"Codec check running: encode, decode back, re-measure. We’ll see if conversion pushed any peaks over."
+    };
+    say(lines[id], "guide", 8000);
+  });
+});
+on("masterAgainBtn","click",function(){
+  say("Desk cleared. Drop the next track in whenever you’re ready — one song or a whole album.", "guide", 7500);
+});
+watchText("masterStatus", function(text){
+  if (!text) return;
+  if (/^Mastered /.test(text)){
+    markDone("mastering");
+    setStage("mastering", false);
+    say("Mastered and measured. A/B it level-matched, read the moves, then export WAV 24-bit for distribution. " + text, "celebrate", 11000);
+  } else if (/Decoding|Scanning|Encoding/.test(text)){
+    saySoft("Working on your device — scanning and measuring. Nothing is being uploaded anywhere.");
+  } else if (/Could not|hit a problem|cancelled|too large|silent/i.test(text)){
+    say("That one hit a snag, and I’d rather tell you plainly than fake it: " + text, "guide", 11000);
+  } else if (/Reference loaded/.test(text)){
+    say("Reference loaded. Drop your track in and I’ll lean the master toward it.", "celebrate", 8000);
+  }
+});
+watchText("exportStatus", function(text){
+  if (!text) return;
+  if (/^Downloaded/.test(text)){
+    markDone("mastering");
+    say("Downloaded. " + text + " Bring me the next track whenever it’s ready.", "celebrate", 10000);
+  } else if (/isn't available|hit a problem|pushed peaks over/i.test(text)){
+    say("Honest answer from the desk: " + text, "guide", 11000);
+  } else if (/No new clipping/.test(text)){
+    say("Codec check passed — no new clipping after conversion. The ceiling did its job.", "celebrate", 9000);
+  }
+});
+watchText("masterEmpty", function(){});
+paintJourney();
+paintGuideVisibility();
 })();
 </script>
 <script>
