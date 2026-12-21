@@ -2308,6 +2308,40 @@
   @media (max-width:640px){.deck{padding:15px}.deck-wave{height:82px}
     .cross-row{grid-template-columns:auto minmax(0,1fr) auto;gap:9px}}
   html.smooth-mode .weight-bar i{transition:none}
+
+  /* ---------- suite wave 4: labs / storyboard / track-to-prompt ---------- */
+  .axis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:6px 22px;margin-top:14px;color:var(--ink)}
+  .lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:15px}
+  .lab-card,.shot-card{border:1.5px solid var(--line);border-radius:19px;padding:17px;background:#fff;min-width:0;color:var(--ink);box-shadow:0 18px 44px rgba(8,20,32,.14)}
+  .lab-card h4{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:1.12rem}
+  .lab-gloss{margin:4px 0 12px;color:var(--muted);font-size:.88rem;line-height:1.45}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+  .desc-chip{border:1.5px solid var(--line);background:linear-gradient(150deg,var(--blue-soft),#fff);color:var(--ink);border-radius:999px;padding:9px 13px;font-weight:700;font-size:.9rem;min-height:2.6rem;transition:transform .16s var(--spring),background .2s ease,border-color .2s ease}
+  .desc-chip:hover{transform:translateY(-2px);border-color:#b9ccff}
+  .desc-chip:active{transform:scale(.96)}
+  .desc-chip.on{background:linear-gradient(92deg,var(--blue),var(--pink));color:#fff;border-color:transparent;box-shadow:var(--glow-pink)}
+  .shot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:15px}
+  .shot-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .shot-head b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}
+  .shot-head span{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:700;color:var(--pink-deep);text-transform:uppercase;letter-spacing:.06em}
+  .shot-lyric{margin:8px 0 0;font-style:italic;color:#39415c;line-height:1.5;overflow-wrap:anywhere}
+  .shot-beat{margin:8px 0 4px;color:var(--muted);font-size:.92rem;line-height:1.55}
+  .shot-prompt{margin-top:13px}
+  .shot-prompt h5{margin:0 0 6px;font-family:"Bricolage Grotesque",sans-serif;font-size:.95rem}
+  .shot-prompt textarea{width:100%;border:0;border-radius:11px;background:var(--code-bg);color:var(--code-ink);padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;line-height:1.55;resize:vertical}
+  .rev-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:11px;margin:6px 0 16px}
+  .rev-stat{border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;background:linear-gradient(150deg,var(--blue-soft),#fff);min-width:0}
+  .rev-stat small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .rev-stat b{display:block;margin-top:4px;font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem;line-height:1.25;overflow-wrap:anywhere}
+  .band-bars{display:grid;gap:7px}
+  .band-row{display:grid;grid-template-columns:minmax(92px,auto) minmax(0,1fr) 44px;gap:11px;align-items:center;font-size:.86rem;font-weight:700}
+  .band-row output{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);text-align:right}
+  .band-track{height:13px;border-radius:999px;background:#e8ecf7;border:1px solid var(--line);overflow:hidden}
+  .band-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(92deg,var(--blue),var(--violet),var(--pink));transition:width .5s var(--spring-soft)}
+  @media (max-width:640px){.lab-card,.shot-card{padding:15px}.band-row{grid-template-columns:minmax(78px,auto) minmax(0,1fr) 40px;gap:8px}}
+  html.smooth-mode .band-track i{transition:none}
+  @media (prefers-reduced-motion:reduce){.desc-chip,.band-track i{transition:none}}
+
   @media (prefers-reduced-motion:reduce){.weight-bar i,.rec-meter i{transition:none}}
 
 </style>
@@ -2393,6 +2427,7 @@
       <li>Professional mastering studio — on-device, explained</li>
       <li>Lyric Lab · Chord &amp; Key · Structure Map · Cover Studio · Release Kit · Practice Room</li>
       <li>DJ Deck · Multitrack Recorder · Influence Mixer — your files, your voice, your blend</li>
+      <li>Descriptor Labs · Storyboard Studio · Track-to-Prompt — your words, your shots, your signature</li>
     </ul>
     <svg class="wave" id="wave" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"></svg>
   </header>
@@ -8181,7 +8216,7 @@ function pickLine(key, pool){
 }
 
 /* ---------------- Luma's recorded voice ----------------
-   63 short clips recorded for this studio, one per event.
+   69 short clips recorded for this studio, one per event.
    A single Audio element is reused; lines never overlap —
    priority lines interrupt, others queue briefly or drop.
    Unmapped dynamic text stays text-only in the bubble;
@@ -8247,7 +8282,13 @@ var CLIP_TEXT = {
   rec_start:"Recording. Sing it like you mean it.",
   rec_done:"Take saved. Stack another layer?",
   mix_enter:"Influence mixer. Blend your own sound, nobody else's.",
-  mix_done:"Blend set. That's your flavour, your rules."
+  mix_done:"Blend set. That's your flavour, your rules.",
+  lab_enter:"Descriptor labs. Describe a feeling, I'll find the words.",
+  lab_done:"Words ready. Drop them into your build.",
+  story_enter:"Storyboard studio. Let's see your song.",
+  story_done:"Eight shots, ready to paste. Lights, camera.",
+  reverse_enter:"Track to prompt. Play me something, I'll read its DNA.",
+  reverse_done:"Prompt drafted from your track. Estimates, honestly labelled."
 };
 var CLIP_GROUPS = {
   greet:["greet1","greet2"], pick:["pick1","pick2","pick3","pick4"],
@@ -8287,7 +8328,10 @@ var CLIP_ALTERNATES = {
   structure_enter:"guide_next", warmup_enter:"guide_next",
   dj_enter:"guide_next", dj_load:"celebrate", dj_sync:"celebrate",
   rec_enter:"guide_next", rec_start:null, rec_done:"celebrate",
-  mix_enter:"guide_next", mix_done:"celebrate"
+  mix_enter:"guide_next", mix_done:"celebrate",
+  lab_enter:"guide_next", lab_done:"celebrate",
+  story_enter:"guide_next", story_done:"celebrate",
+  reverse_enter:"guide_next", reverse_done:"celebrate"
 };
 function alternateClip(key){
   for (var group in CLIP_GROUPS){
@@ -9674,7 +9718,16 @@ var META = {
             theme:"output", clip:"rec_enter"},
   mixer:   {kicker:"Suite · Influence Mixer", title:"Blend your own sound",
             sub:"Three influences from your libraries, weighted your way. Ingredients, not a costume.",
-            theme:"build", clip:"mix_enter"}
+            theme:"build", clip:"mix_enter"},
+  labs:    {kicker:"Suite · Descriptor Labs", title:"Find the words",
+            sub:"Describe a feeling or push six axes — mood, energy, vibe, beat and voice words, ready to drop into your build.",
+            theme:"write", clip:"lab_enter"},
+  story:   {kicker:"Suite · Storyboard Studio", title:"See your song",
+            sub:"Eight shots from your sections, one character anchor, image and video prompts ready to paste.",
+            theme:"output", clip:"story_enter"},
+  reverse: {kicker:"Suite · Track-to-Prompt", title:"Read a track's DNA",
+            sub:"Measured bands, dynamics, width and pulse — estimates labelled, drafted into a prompt in your format.",
+            theme:"master", clip:"reverse_enter"}
 };
 
 function restoreMoved(){
@@ -10493,7 +10546,8 @@ function buildSuiteMap(){
       ["✎", "Writing room", "Title, theme and your lyrics, word for word.", "Room 1 · Build", "write"],
       ["♫", "Paste stage", "Style, Exclude and Lyrics — checked and copy-ready for Suno.", "Room 2 · Paste", "output"],
       ["♩", "A/B theatre", "Two takes, one variable changed. Learn what actually moved the sound.", "Room 2 · Paste", "ab"],
-      ["✦", "Influence Mixer", "Blend three influences from your libraries with weights — your flavour, your rules.", "Suite · Blend", "mixer"]
+      ["✦", "Influence Mixer", "Blend three influences from your libraries with weights — your flavour, your rules.", "Suite · Blend", "mixer"],
+      ["♬", "Descriptor Labs", "Describe a feeling or push six axes — sensory words for mood, energy, vibe, beat and voice.", "Suite · Words", "labs"]
     ]],
     ["Craft", "Make the song itself stronger before you spend a credit.", [
       ["♪", "Lyric Lab", "Syllables, rhyme schemes, chorus drift and hook checks before Suno sings a word.", "Suite · Words", "lyric"],
@@ -10504,7 +10558,9 @@ function buildSuiteMap(){
     ]],
     ["Finish", "The track came back — make it sound finished.", [
       ["✦", "Mastering desk", "Scan, repair, master and measure the finished track on-device.", "Room 3 · Master", "master"],
-      ["♬", "Cover Studio", "Art prompts for image tools, plus a finisher that exports distributor-size cover art.", "Suite · Art", "cover"]
+      ["♬", "Cover Studio", "Art prompts for image tools, plus a finisher that exports distributor-size cover art.", "Suite · Art", "cover"],
+      ["✎", "Storyboard Studio", "Eight shots from your sections with one character anchor — image and video prompts, paste-ready.", "Suite · Film", "story"],
+      ["♪", "Track-to-Prompt", "Upload a track, read its measured DNA, draft a style prompt — estimates honestly labelled.", "Suite · Analyse", "reverse"]
     ]],
     ["Release", "Launch pack, kept builds and sharing.", [
       ["✦", "Release Kit", "Captions, titles, tags, metadata and the AI-disclosure checklist for launch day.", "Suite · Release", "release"],
@@ -14826,6 +14882,1154 @@ window.__lumaPerform = {
   busy:performBusy
 };
 
+
+/* ============================================================
+   SUITE WAVE 4 — Descriptor Labs, Storyboard Studio,
+   Track-to-Prompt. Inspiration and estimates, honestly
+   labelled. Original word banks, original characters, and
+   signal measurements only — no artist names, no cloning,
+   no song identification, nothing uploaded.
+   ============================================================ */
+suiteState.lab = {text:"", axes:{valence:20, loud:0, pace:0, bright:10,
+  dense:0, scale:10}, sets:null, selected:{}, seenSets:{}, seenWords:{},
+  status:""};
+suiteState.story = {anchor:"", style:"", aspect:"9:16", seed:0,
+  shots:null, status:""};
+suiteState.reverse = {name:"", buffer:null, result:null, status:"",
+  playing:false, source:null, startedAt:0, offset:0};
+
+function refreshBuilderFromSuite(){
+  if (typeof renderPresets === "function") renderPresets();
+  if (typeof renderChips === "function") renderChips();
+  if (typeof syncSliders === "function") syncSliders();
+  if (typeof buildAll === "function") buildAll(false);
+}
+function findGenreKey(label){
+  if (typeof GENRES === "undefined") return null;
+  var want = label.toLowerCase();
+  var keys = Object.keys(GENRES);
+  for (var i = 0; i < keys.length; i++)
+    if (GENRES[keys[i]].label.toLowerCase() === want) return keys[i];
+  return null;
+}
+function findMoodKey(label){
+  if (typeof MOODS === "undefined") return null;
+  var want = label.toLowerCase();
+  var keys = Object.keys(MOODS);
+  for (var i = 0; i < keys.length; i++)
+    if (MOODS[keys[i]].label.toLowerCase() === want) return keys[i];
+  return null;
+}
+
+/* ---------- Descriptor Labs ---------- */
+/* Axes order: valence(happy+), loud, pace(frantic+), bright,
+   dense, scale(anthemic+). Every entry is an original phrase
+   tagged by where it sits on those six axes. */
+var LAB_AXES = [
+  ["valence", "Sad", "Happy"], ["loud", "Soft", "Loud"],
+  ["pace", "Calm", "Frantic"], ["bright", "Dark", "Bright"],
+  ["dense", "Sparse", "Dense"], ["scale", "Intimate", "Anthemic"]
+];
+var LAB_BANKS = {
+  mood:{label:"Mood words", gloss:"The feeling itself, named plainly.", words:[
+    ["sunlit and unburdened",.9,.1,.1,.9,-.2,.2],["quietly triumphant",.8,.3,-.1,.6,0,.6],
+    ["grinning through the static",.7,.4,.4,.5,.3,.1],["homesick for a place that never existed",-.6,-.4,-.5,-.2,-.4,-.2],
+    ["tender and a little bruised",-.2,-.6,-.6,.1,-.5,-.7],["feral and joyful",.8,.8,.8,.4,.5,.4],
+    ["watchful in the dark",-.4,-.3,-.2,-.9,-.3,-.1],["weightless and drifting",.5,-.5,-.7,.6,-.8,0],
+    ["stubbornly hopeful",.6,.2,0,.5,0,.4],["raw-nerved and honest",-.3,.3,.2,-.1,.1,-.5],
+    ["serene as still water",.6,-.7,-.9,.5,-.7,-.3],["coiled and dangerous",-.5,.5,.3,-.8,.4,.2],
+    ["nostalgic with teeth",-.1,0,-.3,.2,.1,-.2],["euphoric and breathless",.95,.7,.7,.9,.5,.7],
+    ["lonely in a crowded room",-.7,-.2,-.2,-.4,.3,-.4],["defiant and standing ground",.2,.7,.3,.2,.4,.7],
+    ["dreamy and half-awake",.4,-.6,-.8,.3,-.6,-.4],["furious but focused",-.4,.9,.6,-.5,.6,.5],
+    ["warm as a kitchen light",.8,-.4,-.5,.7,-.3,-.6],["haunted and echoing",-.7,-.3,-.5,-.9,-.4,0],
+    ["reckless and alive",.6,.8,.9,.5,.5,.5],["grieving but grateful",-.4,-.4,-.6,.1,-.4,-.3],
+    ["mischievous and sly",.6,.1,.5,.4,.2,-.2],["vast and humbling",.1,.4,-.4,.2,.2,1],
+    ["cozy and fireside-safe",.8,-.6,-.7,.6,-.4,-.8],["restless and pacing",-.2,.3,.8,-.1,.4,0],
+    ["sacred and hushed",.3,-.5,-.7,.4,-.5,.5],["electric with anticipation",.5,.5,.7,.7,.4,.5],
+    ["bitter and clear-eyed",-.6,.2,0,-.5,.1,-.2],["liberated and running",.9,.6,.8,.8,.2,.8]]},
+  energy:{label:"Energy words", gloss:"How the intensity moves, not just how loud it gets.", words:[
+    ["a slow burn that never quite explodes",0,-.2,-.4,-.2,.2,0],
+    ["whispered verses, roof-off choruses",.3,.5,.2,.3,.4,.8],
+    ["relentless forward pressure",-.1,.8,.8,-.2,.7,.5],
+    ["breathing room between every hit",.2,-.5,-.6,.2,-.8,-.3],
+    ["a heartbeat that keeps speeding up",0,.4,.9,-.1,.5,.3],
+    ["glacial build, sudden release",.2,.6,-.3,.1,.3,.9],
+    ["full tilt from the first bar",.4,1,1,.3,.9,.7],
+    ["gentle sway, never pushing",.6,-.7,-.7,.5,-.6,-.5],
+    ["stop-start tension and snap",0,.5,.6,-.2,.4,.2],
+    ["a wave that keeps cresting higher",.5,.6,.2,.5,.5,.9],
+    ["smouldering under the surface",-.2,-.1,-.3,-.6,.3,-.1],
+    ["sparking, jittery, alive",.5,.4,1,.7,.6,.1],
+    ["heavy footsteps, unhurried",-.3,.6,-.7,-.7,.5,.4],
+    ["floating above the beat",.6,-.4,-.5,.6,-.7,0],
+    ["a fist-pump anthem arc",.8,.9,.5,.7,.7,1],
+    ["quiet ache, held back",-.6,-.7,-.6,-.2,-.6,-.6],
+    ["dancefloor bounce with grin",.9,.6,.7,.9,.6,.6],
+    ["creeping dread, tightening screws",-.7,.2,-.2,-1,.5,.2],
+    ["sunrise lift, everything opening",.9,.3,-.1,1,.3,.7],
+    ["raw sprint, no brakes",.2,.9,1,-.1,.8,.5],
+    ["meditative pulse, one breath at a time",.5,-.6,-.9,.4,-.7,-.2],
+    ["call-and-response crowd energy",.7,.8,.4,.6,.6,1],
+    ["fragile, on the edge of breaking",-.5,-.6,-.4,-.1,-.7,-.7],
+    ["swaggering strut, shoulders back",.6,.5,.3,.4,.5,.5],
+    ["storm-front arrival",-.3,.9,.4,-.7,.9,.9],
+    ["lullaby drift, eyelids heavy",.4,-.9,-.9,.2,-.8,-.6],
+    ["pogo-stick bounce, silly and proud",.9,.6,.9,.8,.5,.4],
+    ["cathedral swell, voices stacking",.4,.7,-.3,.6,.8,1],
+    ["nervous tick, clock-watching",-.4,0,.8,-.3,.4,-.3],
+    ["last-song-of-the-night glow",.5,-.2,-.5,.5,.2,.3]]},
+  vibe:{label:"Vibe · sensory words", gloss:"Pictures and textures Suno can stage.", words:[
+    ["rain on hot pavement, steam rising",.1,-.2,-.3,-.2,0,-.2],
+    ["neon reflected in puddles",.2,.1,.1,.3,.3,.1],
+    ["dust motes in a shaft of light",.4,-.7,-.8,.6,-.7,-.4],
+    ["salt air and gull cries",.6,-.2,-.3,.8,-.3,.2],
+    ["woodsmoke and cold mornings",.2,-.4,-.6,.1,-.3,-.3],
+    ["fluorescent hum at 3 a.m.",-.4,-.3,-.2,-.4,.2,-.4],
+    ["velvet curtains, low amber light",.3,-.4,-.5,-.3,.2,-.5],
+    ["gravel roads and open sky",.6,.1,-.1,.9,-.4,.5],
+    ["static between radio stations",-.2,0,.2,-.4,.5,-.2],
+    ["fresh sheets, window cracked open",.8,-.7,-.7,.7,-.6,-.7],
+    ["rust, oil and machine heat",-.2,.4,.1,-.6,.5,.1],
+    ["pine forest after snowfall",.3,-.6,-.8,.5,-.6,.2],
+    ["sticky dancefloor, bass in the ribs",.7,.9,.7,.4,.8,.6],
+    ["candlelight on old photographs",-.1,-.7,-.7,.1,-.5,-.6],
+    ["thunder rolling over rooftops",-.2,.8,-.1,-.8,.7,.8],
+    ["lemonade on a porch swing",.9,-.5,-.6,1,-.5,-.5],
+    ["subway brakes and tunnel wind",-.3,.6,.5,-.6,.7,.2],
+    ["starfield over a frozen lake",.2,-.6,-.8,.3,-.7,.6],
+    ["chalk dust and classroom sun",.4,-.4,-.5,.7,-.2,-.4],
+    ["leather jacket, petrol and freedom",.6,.5,.5,.3,.4,.4],
+    ["foghorn across black water",-.5,.2,-.7,-1,-.4,.4],
+    ["confetti stuck to sweaty skin",.9,.7,.8,.9,.6,.7],
+    ["library hush, page corners turning",.3,-.8,-.8,.4,-.6,-.6],
+    ["desert heat shimmer, mirage water",0,0,-.4,.8,-.5,.5],
+    ["grandmother's kitchen, radio low",.8,-.6,-.6,.7,-.3,-.7],
+    ["server-room chill, blinking lights",-.2,-.2,0,-.5,.4,-.1],
+    ["wildflowers through cracked concrete",.7,-.3,-.4,.8,-.3,0],
+    ["abyssal deep, pressure and glow",-.4,.3,-.6,-1,.4,.7],
+    ["first snow on a quiet street",.5,-.7,-.8,.6,-.6,-.2],
+    ["bonfire sparks climbing into dark",.6,.2,-.2,.2,.2,.3]]},
+  beat:{label:"Beat & drum palette", gloss:"Rhythm feel plus the kit that carries it.", words:[
+    ["half-time stomp, room-shaking kick",0,.8,-.5,-.4,.6,.7],
+    ["dusty breakbeat kit, vinyl crackle",.2,.2,.3,-.1,.5,0],
+    ["four-on-the-floor pulse, glossy claps",.7,.7,.6,.8,.6,.7],
+    ["brushed snare, upright bass walk",.3,-.5,-.2,.2,-.4,-.4],
+    ["trap hats skittering over deep 808s",0,.6,.8,-.2,.5,.3],
+    ["train-beat shuffle, steady as rails",.4,.3,.4,.5,.3,.2],
+    ["blast-beat fury, triggered kick",-.4,1,1,-.5,.9,.5],
+    ["handclaps and stomps, no kit at all",.8,.4,.4,.7,-.5,.6],
+    ["sparse rim clicks in a big room",-.1,-.6,-.5,-.2,-.9,-.3],
+    ["gated-reverb snare, chrome and neon",.4,.6,.3,.6,.6,.5],
+    ["boom-bap swing, head-nod pocket",.4,.3,.1,.1,.5,0],
+    ["doom crawl, cymbals like weather",-.5,.8,-.9,-.8,.6,.6],
+    ["breakneck double-kick gallop",0,.9,1,-.2,.9,.5],
+    ["lo-fi kit through a cheap mic",.2,-.3,-.2,-.3,.2,-.5],
+    ["taiko thunder, ceremonial hits",.1,.9,-.3,-.3,.5,1],
+    ["finger snaps and a muted guitar chop",.6,-.4,.3,.6,-.6,-.4],
+    ["industrial clang, machine percussion",-.4,.7,.5,-.7,.8,.3],
+    ["bossa sway, nylon-string lilt",.7,-.5,-.3,.8,-.4,-.5],
+    ["stadium tom fills, crowd clapping",.7,.9,.4,.6,.7,1],
+    ["glitchy IDM stutters and reverses",0,.3,.9,.2,.9,-.1],
+    ["reggae one-drop, bass breathing",.6,.2,-.5,.6,.2,.2],
+    ["waltz-time sway, three-step turn",.5,-.3,-.4,.6,-.2,-.2],
+    ["anxious tick-tock hi-hat",-.4,0,.9,.1,.4,-.3],
+    ["cavernous dub echoes off the snare",-.1,.3,-.5,-.6,.4,.4],
+    ["punk sprint, snare on every breath",.3,.9,1,.1,.7,.4],
+    ["heartbeat kick, almost no top end",-.2,-.2,-.6,-.7,-.7,-.4],
+    ["funk pocket, ghost notes everywhere",.7,.4,.5,.6,.8,.2],
+    ["orchestral timpani rolls",.2,.7,-.2,.2,.6,1],
+    ["bedroom-pop drum machine, soft and round",.5,-.4,-.1,.5,.2,-.5],
+    ["marching snare, banner-raising",.5,.7,.5,.5,.6,.9]]},
+  voice:{label:"Voice quality & delivery", gloss:"How the singer stands in the song.", words:[
+    ["close-miked confessional, breath audible",-.1,-.7,-.5,.1,-.6,-.9],
+    ["raspy belt, pushed to the edge",.2,.9,.4,-.1,.5,.7],
+    ["silky croon, velvet and smoke",.4,-.4,-.5,-.1,.1,-.5],
+    ["chanted gang vocals, fists up",.6,.8,.5,.4,.7,1],
+    ["fragile falsetto, glass-thin",-.2,-.6,-.3,.6,-.7,-.6],
+    ["gravel growl, weathered and true",-.2,.5,-.2,-.6,.4,.2],
+    ["bright pop belt, grin in the tone",.9,.7,.5,1,.5,.6],
+    ["spoken-word cadence, deliberate pauses",0,-.3,-.4,0,-.4,-.4],
+    ["harmonies stacked like cathedral glass",.5,.5,-.2,.7,.9,.9],
+    ["whispered verses, secrets traded",-.1,-.8,-.4,-.2,-.7,-.9],
+    ["soulful melisma, runs that ache",.2,.5,.2,.5,.6,.4],
+    ["deadpan drawl, eyebrow raised",.2,-.1,0,-.2,.1,-.3],
+    ["operatic swell, vibrato wide",.3,.8,-.3,.6,.7,1],
+    ["punk shout, gang-chorus answers",.4,1,.9,.2,.7,.6],
+    ["lullaby soft, almost humming",.6,-.9,-.8,.5,-.8,-.8],
+    ["blues moan, bent blue notes",-.3,.4,-.4,-.3,.3,0],
+    ["robotic vocoder sheen, human underneath",0,.3,.3,.4,.6,0],
+    ["choir of one, layered selves",.4,.4,-.2,.5,.9,.6],
+    ["country twang, story in every vowel",.5,.2,0,.6,.2,-.1],
+    ["death-metal guttural, cavernous",-.6,1,.7,-1,.8,.5],
+    ["breathy indie murmur, diary-close",.1,-.6,-.5,.3,-.6,-.8],
+    ["gospel fire, testifying full-voice",.8,.9,.4,.8,.8,1],
+    ["noir lounge purr, half-smile",.2,-.4,-.5,-.4,.2,-.5],
+    ["anthemic shout-along hook",.8,.9,.5,.7,.7,1],
+    ["trembling vibrato, tears held back",-.6,-.4,-.5,-.1,-.5,-.6],
+    ["rapid-fire flow, consonants as drums",.3,.6,1,.3,.7,.3],
+    ["ancient chant, drones beneath",-.1,.2,-.8,-.5,.5,.7],
+    ["playful scat, bouncing syllables",.9,.3,.8,.9,.4,-.1],
+    ["weathered baritone, oak and smoke",0,.2,-.5,-.4,.3,0],
+    ["ethereal soprano, floating above it all",.5,-.2,-.5,.9,-.4,.6]]}
+};
+/* Free-text keyword nudges: [pattern, axis vector, scene label] */
+var LAB_KEYWORDS = [
+  [/rain|storm|thunder|grey|gray/i,[-.4,.2,-.1,-.7,.2,.2],"storm light"],
+  [/night|midnight|dark|moon|shadow/i,[-.3,-.2,-.3,-1,0,0],"night"],
+  [/sun|morning|dawn|golden|summer/i,[.8,.1,0,1,-.1,.3],"sunlight"],
+  [/city|neon|street|traffic|subway/i,[.1,.4,.6,.2,.8,.3],"the city"],
+  [/ocean|sea|wave|tide|shore|salt/i,[.3,0,-.4,.5,-.2,.6],"the sea"],
+  [/fire|burn|ember|flame|bonfire/i,[.3,.6,.3,.1,.4,.4],"fire"],
+  [/home|kitchen|mother|grandmother|porch/i,[.7,-.5,-.5,.6,-.3,-.7],"home"],
+  [/road|drive|driving|highway|journey|train/i,[.5,.3,.4,.7,-.1,.5],"the road"],
+  [/love|kiss|dance in|wedding|heart/i,[.8,0,0,.7,0,-.2],"love"],
+  [/loss|gone|goodbye|funeral|grief|empty/i,[-.9,-.5,-.6,-.5,-.5,-.3],"loss"],
+  [/party|club|dancefloor|celebrat|confetti/i,[.9,.8,.8,.8,.7,.8],"the party"],
+  [/winter|snow|frozen|cold|ice/i,[-.1,-.4,-.6,.3,-.6,.1],"winter"],
+  [/forest|pine|woods|river|mountain/i,[.4,-.4,-.6,.5,-.5,.4],"wild places"],
+  [/space|star|cosmic|orbit|signal/i,[.1,0,-.4,.2,0,1],"deep space"],
+  [/child|school|young|first time|summer.*kid/i,[.7,-.2,.2,.9,-.3,-.4],"youth"],
+  [/fight|war|battle|rage|fist|stand/i,[-.2,.9,.7,-.4,.7,.8],"the fight"],
+  [/free|freedom|escape|run|fly|wings/i,[.9,.5,.8,.8,0,.8],"freedom"],
+  [/ghost|haunt|memory|remember|old photo/i,[-.5,-.4,-.6,-.6,-.3,-.3],"memory"],
+  [/work|shift|factory|machine|tired/i,[-.3,.4,.2,-.5,.6,0],"the grind"],
+  [/quiet|alone|solitude|still|silence/i,[.1,-.8,-.9,.1,-.9,-.6],"stillness"]
+];
+function labVector(st){
+  var v = LAB_AXES.map(function(a){ return st.axes[a[0]] / 100; });
+  var scenes = [];
+  if (st.text.trim()){
+    LAB_KEYWORDS.forEach(function(kw){
+      if (kw[0].test(st.text)){
+        scenes.push(kw[2]);
+        for (var i = 0; i < 6; i++) v[i] += kw[1][i] * 0.55;
+      }
+    });
+  }
+  return {v:v.map(function(x){ return Math.max(-1.3, Math.min(1.3, x)); }),
+    scenes:scenes};
+}
+function labGenerate(st, shuffle){
+  var vec = labVector(st);
+  for (var attempt = 0; attempt < 40; attempt++){
+    var sets = {}, combo = [];
+    Object.keys(LAB_BANKS).forEach(function(labKey){
+      var scored = LAB_BANKS[labKey].words.map(function(entry){
+        var dot = 0;
+        for (var i = 0; i < 6; i++) dot += entry[i + 1] * vec.v[i];
+        var jitter = (Math.random() - 0.5) * (shuffle ? 1.5 : 0.7);
+        var seenPenalty = st.seenWords[entry[0]] ? 0.55 : 0;
+        return {word:entry[0], score:dot + jitter - seenPenalty};
+      }).sort(function(a, b){ return b.score - a.score; });
+      sets[labKey] = scored.slice(0, 6).map(function(s){ return s.word; });
+      combo.push(sets[labKey].join("|"));
+    });
+    var key = combo.join("||");
+    if (!st.seenSets[key] || attempt === 39){
+      st.seenSets[key] = true;
+      Object.keys(sets).forEach(function(k){
+        sets[k].forEach(function(w){ st.seenWords[w] = true; });
+      });
+      st.sets = sets;
+      st.scenes = vec.scenes;
+      return sets;
+    }
+  }
+  return st.sets;
+}
+function labSelectedWords(st){
+  return Object.keys(st.selected).filter(function(w){ return st.selected[w]; });
+}
+function buildLabs(){
+  var st = suiteState.lab;
+  var intro = sheet("Describe a feeling, find the words",
+    "Type a scene or moment, or push the six axes — then pull sensory " +
+    "descriptor sets for mood, energy, vibe, beat and voice. Inspiration " +
+    "from original word banks, not an analysis of anything. Tap words to " +
+    "select them, then drop them into your build.");
+  intro.appendChild(h("p", "suite-teach",
+    "Why this works: Suno acts on concrete sensory language far better " +
+    "than bare genre tags. “Rain on hot pavement” stages a scene; " +
+    "“sad song” just shrugs. These labs turn a feeling into staging."));
+  sceneBody.appendChild(intro);
+
+  var inputSheet = sheet("The feeling", null);
+  inputSheet.style.marginTop = "16px";
+  var textInput = suiteText("lab-text", st.text,
+    "e.g. driving home through rain as the city wakes up", 140);
+  inputSheet.appendChild(suiteField("Describe it in your own words",
+    textInput, "Keywords nudge the axes — rain, night, home, freedom…", true));
+  var axisGrid = h("div", "axis-grid");
+  LAB_AXES.forEach(function(axis){
+    var row = ctlSlider(axis[1] + " ↔ " + axis[2], -100, 100, 5,
+      st.axes[axis[0]],
+      function(v){ return v === 0 ? "centred" :
+        (v < 0 ? axis[1] + " " + Math.abs(v) : axis[2] + " " + v); },
+      function(v){ st.axes[axis[0]] = v; });
+    axisGrid.appendChild(row);
+  });
+  inputSheet.appendChild(axisGrid);
+  var status = h("p", "suite-note", st.status || "");
+  status.setAttribute("role", "status");
+  var actions = h("div", "suite-actions");
+  var genBtn = btn("btn-blue", "Find the words →", function(){
+    st.text = textInput.value;
+    labGenerate(st, false);
+    st.status = "Sets drawn" + (st.scenes && st.scenes.length ?
+      " — your words leaned toward " + st.scenes.join(", ") + "." : ".") +
+      " Tap any word to select it.";
+    status.textContent = st.status;
+    renderSets();
+    celebrate(genBtn, 10);
+    sayClip("lab_done", true);
+  });
+  var shuffleBtn = btn("btn-pink", "Shuffle a fresh set", function(){
+    st.text = textInput.value;
+    labGenerate(st, true);
+    st.status = "Fresh set — combinations never repeat this session " +
+      "while the banks allow it.";
+    status.textContent = st.status;
+    renderSets();
+    celebrate(shuffleBtn, 10);
+    sayClip("lab_done", true);
+  });
+  actions.appendChild(genBtn); actions.appendChild(shuffleBtn);
+  inputSheet.appendChild(actions);
+  inputSheet.appendChild(status);
+  sceneBody.appendChild(inputSheet);
+
+  var setsWrap = h("div", "lab-grid");
+  setsWrap.style.marginTop = "16px";
+  sceneBody.appendChild(setsWrap);
+
+  var dropSheet = sheet("Drop words into the builder",
+    "Selected words only. Nothing changes until you tap — and your " +
+    "lyrics are never touched.");
+  dropSheet.style.marginTop = "16px";
+  var dropStatus = h("p", "suite-note", "");
+  dropStatus.setAttribute("role", "status");
+  var dropActions = h("div", "suite-actions");
+  function needSelected(){
+    var words = labSelectedWords(st);
+    if (!words.length){
+      dropStatus.textContent = "Select some words first — tap the chips " +
+        "above and they light up.";
+      return null;
+    }
+    return words;
+  }
+  var themeBtn = btn("btn-blue", "Add to theme", function(){
+    var words = needSelected(); if (!words) return;
+    var theme = $("theme");
+    var addition = words.slice(0, 3).join(", ");
+    theme.value = (theme.value.trim() ?
+      theme.value.trim().replace(/\.?$/, "") + " — " + addition : addition)
+      .slice(0, 90);
+    refreshBuilderFromSuite();
+    dropStatus.textContent = "Theme now reads: “" + theme.value +
+      "”. Build when ready — the hook will carry it.";
+    celebrate(themeBtn, 10); sayClip("lab_done", true);
+  });
+  var flavourBtn = btn("btn-pink", "Add as style flavour", function(){
+    var words = needSelected(); if (!words) return;
+    if (typeof state === "undefined"){
+      dropStatus.textContent = "The builder isn't reachable from here.";
+      return;
+    }
+    window.__fenrirBlend = {
+      phrase:"descriptor flavour: " + words.slice(0, 5).join(", "),
+      genreKey:state.genre, moodKey:state.mood
+    };
+    refreshBuilderFromSuite();
+    dropStatus.textContent = "Style flavour set: “" +
+      window.__fenrirBlend.phrase + "”. It rides in the Style field " +
+      "until you change genre or mood. See it on the Paste stage.";
+    celebrate(flavourBtn, 10); sayClip("lab_done", true);
+  });
+  var moodBtn = btn("btn-ghost", "Set builder mood from mood words",
+    function(){
+      if (!st.sets){
+        dropStatus.textContent = "Find the words first, then I can match " +
+          "a builder mood to them.";
+        return;
+      }
+      var hay = st.sets.mood.join(" ").toLowerCase();
+      var best = null, bestScore = -1;
+      Object.keys(MOODS).forEach(function(key){
+        var score = 0;
+        (MOODS[key].label + " " + MOODS[key].desc).toLowerCase()
+          .split(/[^a-z]+/).forEach(function(token){
+            if (token.length > 3 && hay.indexOf(token) > -1) score++;
+          });
+        if (score > bestScore){ bestScore = score; best = key; }
+      });
+      if (!best){ dropStatus.textContent = "No mood match found."; return; }
+      state.mood = best; state.preset = -1;
+      refreshBuilderFromSuite();
+      dropStatus.textContent = "Builder mood set to " + MOODS[best].label +
+        " (" + MOODS[best].desc + ") — the closest library mood to " +
+        "your mood words. Change it any time in the libraries.";
+      celebrate(moodBtn, 10); sayClip("lab_done", true);
+    });
+  var copySelBtn = btn("btn-ghost", "Copy selected words", function(){
+    var words = needSelected(); if (!words) return;
+    suiteCopy(words.join(", "), copySelBtn, "copy");
+  });
+  dropActions.appendChild(themeBtn); dropActions.appendChild(flavourBtn);
+  dropActions.appendChild(moodBtn); dropActions.appendChild(copySelBtn);
+  dropSheet.appendChild(dropActions);
+  dropSheet.appendChild(dropStatus);
+  sceneBody.appendChild(dropSheet);
+
+  function renderSets(){
+    setsWrap.innerHTML = "";
+    if (!st.sets){
+      var empty = sheet("No sets yet",
+        "Describe the feeling or push the axes, then tap Find the words. " +
+        "Five labs answer at once: mood, energy, vibe, beat and voice.");
+      setsWrap.appendChild(empty);
+      return;
+    }
+    Object.keys(LAB_BANKS).forEach(function(labKey){
+      var bank = LAB_BANKS[labKey];
+      var card = h("section", "lab-card");
+      card.appendChild(h("h4", null, bank.label));
+      card.appendChild(h("p", "lab-gloss", bank.gloss));
+      var chips = h("div", "chip-row");
+      st.sets[labKey].forEach(function(word){
+        var chip = btn("desc-chip", word, function(){
+          st.selected[word] = !st.selected[word];
+          chip.setAttribute("aria-pressed",
+            st.selected[word] ? "true" : "false");
+          chip.classList.toggle("on", !!st.selected[word]);
+        });
+        chip.setAttribute("aria-pressed",
+          st.selected[word] ? "true" : "false");
+        if (st.selected[word]) chip.classList.add("on");
+        chips.appendChild(chip);
+      });
+      card.appendChild(chips);
+      var row = h("div", "suite-actions");
+      var copyBtn = btn("btn-ghost", "Copy this set", function(){
+        suiteCopy(st.sets[labKey].join(", "), copyBtn, "copy");
+      });
+      row.appendChild(copyBtn);
+      card.appendChild(row);
+      setsWrap.appendChild(card);
+    });
+  }
+  renderSets();
+
+  footPrimary("Influence Mixer →", function(){ openScene("mixer"); });
+  footGhost("Paste stage", function(){ openScene("output"); });
+  footGhost("Suite map", function(){ openScene("suite"); });
+}
+
+/* ---------- Storyboard / Video Prompt Studio ---------- */
+var SHOT_CAMERAS = [
+  ["extreme wide establishing shot", "24mm lens", "slow aerial push-in"],
+  ["medium shot at eye level", "35mm lens", "gentle handheld drift"],
+  ["intimate close-up", "85mm lens, shallow depth of field", "slow dolly-in"],
+  ["low-angle hero shot", "28mm lens", "crane rising with the subject"],
+  ["over-the-shoulder shot", "50mm lens", "tracking alongside the movement"],
+  ["top-down overhead shot", "35mm lens", "slow rotating descent"],
+  ["Dutch-angle tracking shot", "32mm lens", "lateral dolly keeping pace"],
+  ["silhouette wide shot", "40mm lens", "locked-off frame, subject crosses it"]
+];
+var SHOT_LIGHTS = [
+  "blue-hour ambient light with warm practicals",
+  "hard side light through blinds, deep shadows",
+  "soft window light, dust in the air",
+  "neon spill in blue and hot pink on wet surfaces",
+  "golden-hour backlight with lens flare",
+  "single practical lamp in a dark room",
+  "overcast silver daylight, muted palette",
+  "stage haze with beams cutting through"
+];
+function storySections(){
+  var parsed = (typeof parseLyricsSections === "function") ?
+    parseLyricsSections() : null;
+  if (parsed && parsed.length)
+    return {names:parsed.map(function(s){ return s.name; }),
+      source:"the section tags in your current Lyrics field"};
+  var key = $("structure") ? $("structure").value : "standard";
+  var map = (typeof STRUCTURE_MAPS !== "undefined" &&
+    STRUCTURE_MAPS[key]) || null;
+  if (map) return {names:map.sections.slice(),
+    source:"your structure choice (" + map.label + ")"};
+  return {names:["Intro","Verse 1","Pre-Chorus","Chorus","Verse 2",
+    "Bridge","Final Chorus","Outro"], source:"the standard map"};
+}
+function storyLyricLines(){
+  var src = ($("lyricsOut") && $("lyricsOut").value) ||
+    ($("userLyrics") && $("userLyrics").value) || "";
+  return src.split("\n").map(function(l){ return l.trim(); })
+    .filter(function(l){
+      return l && l[0] !== "[" && l[0] !== "(" && l.length > 2;
+    });
+}
+function shotBeat(section, ctx){
+  var n = section.toLowerCase();
+  if (n.indexOf("intro") > -1)
+    return "the world of the song establishes itself; our character " +
+      "enters the frame carrying the theme: " + ctx.theme;
+  if (n.indexOf("final chorus") > -1 || n.indexOf("final drop") > -1)
+    return "the biggest moment — everything the song promised lands " +
+      "at once, character transformed by the journey";
+  if (n.indexOf("chorus") > -1 || n.indexOf("drop") > -1)
+    return "the hook made visible — the character acts on the theme " +
+      "at full energy, the image the audience will remember";
+  if (n.indexOf("pre-chorus") > -1 || n.indexOf("build") > -1)
+    return "tension tightens; the character makes the decision the " +
+      "chorus will pay off";
+  if (n.indexOf("bridge") > -1)
+    return "the detour — a new angle on the theme, quieter and more " +
+      "honest, a detail we have not seen before";
+  if (n.indexOf("breakdown") > -1)
+    return "stripped back to almost nothing; one gesture, one light " +
+      "source, breath held";
+  if (n.indexOf("outro") > -1)
+    return "the landing — the character leaves the frame changed, " +
+      "the world settling behind them";
+  if (n.indexOf("verse") > -1)
+    return "story space — the character moves through the world of " +
+      "“" + ctx.theme + "”, gathering detail";
+  return "a transitional beat carrying the theme forward: " + ctx.theme;
+}
+function storyGenerate(st){
+  var title = ($("title") && $("title").value.trim()) || "Untitled";
+  var theme = ($("theme") && $("theme").value.trim()) ||
+    "a story still being written";
+  var genre = (typeof GENRES !== "undefined" && typeof state !== "undefined")
+    ? GENRES[state.genre].label : "the track";
+  var mood = (typeof MOODS !== "undefined" && typeof state !== "undefined")
+    ? MOODS[state.mood].desc : "";
+  var anchor = st.anchor.trim() ||
+    "an original character — a lone traveller in a long dark coat " +
+    "with a silver wolf pendant and a white streak in dark hair";
+  var style = st.style.trim() ||
+    "cinematic painterly realism, deep blue and hot pink palette, " +
+    "soft film grain, consistent character design across every shot";
+  var aspectText = st.aspect === "9:16" ?
+      "vertical 9:16 composition, subject centred for phone screens" :
+    st.aspect === "16:9" ?
+      "widescreen 16:9 composition, subject on a rule-of-thirds line" :
+      "square 1:1 composition, bold centred subject";
+  var sections = storySections();
+  var names = sections.names.slice();
+  var picked;
+  if (names.length > 8){
+    picked = [];
+    for (var i = 0; i < 8; i++)
+      picked.push(names[Math.round(i * (names.length - 1) / 7)]);
+  } else {
+    picked = names.slice();
+    var fillers = ["Detail beat", "Interlude", "Turning point",
+      "Echo of the hook"];
+    var f = 0;
+    while (picked.length < 8){
+      picked.splice(Math.max(1, picked.length - 1), 0,
+        fillers[f++ % fillers.length]);
+    }
+  }
+  var lines = storyLyricLines();
+  var ctx = {theme:theme};
+  st.shots = picked.map(function(section, i){
+    var cam = SHOT_CAMERAS[(i + st.seed) % SHOT_CAMERAS.length];
+    var light = SHOT_LIGHTS[(i * 3 + st.seed) % SHOT_LIGHTS.length];
+    var beat = shotBeat(section, ctx);
+    var lyric = lines.length ?
+      lines[Math.floor(i * lines.length / 8) % lines.length] : "";
+    var image = anchor + ", " + beat + ". " + cam[0] + ", " + cam[1] +
+      ", " + light + ". " + style + ", " + aspectText +
+      ". Mood: " + mood + ". No text, no watermark, original " +
+      "character only — no real-person likeness.";
+    var video = "Video shot " + (i + 1) + " (" + section + "): " +
+      anchor + " — " + beat + ". Camera: " + cam[0] + ", " + cam[1] +
+      ", " + cam[2] + ". Lighting: " + light + ". " + style + ", " +
+      aspectText + ". Smooth continuous motion, character and " +
+      "wardrobe consistent with the anchor, no text overlays, " +
+      "original character only.";
+    return {n:i + 1, section:section, beat:beat, lyric:lyric,
+      image:image, video:video};
+  });
+  st.meta = {title:title, theme:theme, genre:genre, mood:mood,
+    anchor:anchor, style:style, aspect:st.aspect,
+    source:sections.source};
+  return st.shots;
+}
+function storyPackText(st){
+  var m = st.meta;
+  var out = ["# Storyboard — " + m.title, "",
+    "- **Theme:** " + m.theme,
+    "- **Sound:** " + m.genre + " · " + m.mood,
+    "- **Character anchor (keep identical in every shot):** " + m.anchor,
+    "- **Style anchor:** " + m.style,
+    "- **Aspect:** " + m.aspect,
+    "- **Sections from:** " + m.source, "",
+    "Original character only — no real-person likeness prompts.", ""];
+  st.shots.forEach(function(shot){
+    out.push("## Shot " + shot.n + " — " + shot.section, "");
+    if (shot.lyric) out.push("> " + shot.lyric, "");
+    out.push("**Image prompt**", "", "```", shot.image, "```", "",
+      "**Video prompt**", "", "```", shot.video, "```", "");
+  });
+  return out.join("\n");
+}
+function buildStoryboard(){
+  var st = suiteState.story;
+  var intro = sheet("See your song — eight shots",
+    "A storyboard built from your title, theme and song sections. " +
+    "Every shot carries the same character and style anchor, so the " +
+    "sequence holds together in your image or video tool.");
+  intro.appendChild(h("p", "suite-teach",
+    "Why the anchor matters: generators forget. Repeating one exact " +
+    "character description in every prompt is how eight separate " +
+    "generations read as one film. Edit the anchor once, it updates " +
+    "every shot. Original characters only — nobody's likeness."));
+  sceneBody.appendChild(intro);
+
+  var setup = sheet("Anchors & format", null);
+  setup.style.marginTop = "16px";
+  var grid = h("div", "suite-form");
+  var anchorInput = suiteText("story-anchor", st.anchor,
+    "Leave blank for the traveller, or describe your original character", 220);
+  var styleInput = suiteText("story-style", st.style,
+    "Leave blank for cinematic blue-and-pink, or name your look", 220);
+  var aspectSel = suiteSelect("story-aspect", ["9:16", "16:9", "1:1"],
+    st.aspect);
+  grid.appendChild(suiteField("Character anchor", anchorInput,
+    "One original character, worded identically in all 8 shots.", true));
+  grid.appendChild(suiteField("Style anchor", styleInput,
+    "Palette, medium and grain — the glue between shots.", true));
+  grid.appendChild(suiteField("Aspect", aspectSel,
+    "9:16 for TikTok/Reels, 16:9 for YouTube, 1:1 for square posts."));
+  setup.appendChild(grid);
+  var status = h("p", "suite-note", st.status || "");
+  status.setAttribute("role", "status");
+  var actions = h("div", "suite-actions");
+  var genBtn = btn("btn-blue", "Build the 8 shots →", function(){
+    st.anchor = anchorInput.value; st.style = styleInput.value;
+    st.aspect = aspectSel.value;
+    storyGenerate(st);
+    st.status = "Eight shots built from " + st.meta.source +
+      " for “" + st.meta.title + "”. Copy any shot, or take the " +
+      "whole pack.";
+    status.textContent = st.status;
+    renderShots();
+    celebrate(genBtn, 12);
+    sayClip("story_done", true);
+  });
+  var varyBtn = btn("btn-pink", "Vary cameras & light", function(){
+    st.anchor = anchorInput.value; st.style = styleInput.value;
+    st.aspect = aspectSel.value; st.seed++;
+    storyGenerate(st);
+    st.status = "Same story, new camera and lighting pass.";
+    status.textContent = st.status;
+    renderShots();
+    celebrate(varyBtn, 10);
+    sayClip("story_done", true);
+  });
+  actions.appendChild(genBtn); actions.appendChild(varyBtn);
+  setup.appendChild(actions);
+  setup.appendChild(status);
+  sceneBody.appendChild(setup);
+
+  var shotsWrap = h("div", "shot-grid");
+  shotsWrap.style.marginTop = "16px";
+  sceneBody.appendChild(shotsWrap);
+
+  var packSheet = sheet("The full pack", null);
+  packSheet.style.marginTop = "16px";
+  var packActions = h("div", "suite-actions");
+  var copyAllBtn = btn("btn-blue", "Copy full storyboard", function(){
+    if (!st.shots){ status.textContent = "Build the shots first."; return; }
+    suiteCopy(storyPackText(st), copyAllBtn, "copy");
+  });
+  var dlBtn = btn("btn-pink", "Download pack (.md)", function(){
+    if (!st.shots){ status.textContent = "Build the shots first."; return; }
+    suiteDownload(new Blob([storyPackText(st)],
+      {type:"text/markdown"}),
+      suiteSlug(st.meta.title, "storyboard") + "-storyboard.md");
+    celebrate(dlBtn, 10); sayClip("story_done", true);
+  });
+  packActions.appendChild(copyAllBtn); packActions.appendChild(dlBtn);
+  packSheet.appendChild(packActions);
+  sceneBody.appendChild(packSheet);
+
+  function renderShots(){
+    shotsWrap.innerHTML = "";
+    if (!st.shots){
+      shotsWrap.appendChild(sheet("No shots yet",
+        "Set your anchors (or leave the defaults) and build. Sections " +
+        "come from your built Lyrics field when one exists, otherwise " +
+        "from your structure choice."));
+      return;
+    }
+    st.shots.forEach(function(shot){
+      var card = h("section", "shot-card");
+      var head = h("div", "shot-head");
+      head.appendChild(h("b", null, "Shot " + shot.n));
+      head.appendChild(h("span", null, shot.section));
+      card.appendChild(head);
+      if (shot.lyric)
+        card.appendChild(h("p", "shot-lyric", "“" + shot.lyric + "”"));
+      card.appendChild(h("p", "shot-beat", shot.beat));
+      [["Image prompt", shot.image], ["Video prompt", shot.video]]
+        .forEach(function(spec){
+          var block = h("div", "shot-prompt");
+          block.appendChild(h("h5", null, spec[0]));
+          var ta = h("textarea");
+          ta.value = spec[1]; ta.rows = 5; ta.readOnly = true;
+          ta.setAttribute("aria-label",
+            "Shot " + shot.n + " " + spec[0]);
+          block.appendChild(ta);
+          var row = h("div", "suite-actions");
+          var copyBtn = btn("btn-ghost", "Copy " + spec[0].toLowerCase(),
+            function(){ suiteCopy(ta.value, copyBtn, "copy"); });
+          row.appendChild(copyBtn);
+          block.appendChild(row);
+          card.appendChild(block);
+        });
+      shotsWrap.appendChild(card);
+    });
+  }
+  renderShots();
+
+  footPrimary("Cover Studio →", function(){ openScene("cover"); });
+  footGhost("Structure Map", function(){ openScene("structure"); });
+  footGhost("Suite map", function(){ openScene("suite"); });
+}
+
+/* ---------- Track-to-Prompt ---------- */
+function reverseStopPreview(){
+  var st = suiteState.reverse;
+  if (st.source){
+    try { st.source.stop(); } catch (e) {}
+    try { st.source.disconnect(); } catch (e) {}
+    st.source = null;
+  }
+  if (st.playing){
+    st.playing = false;
+    window.__lumaAudioBusy = false;
+    if (st.ui) st.ui.refresh();
+  }
+}
+function reverseKeyEstimate(buffer){
+  /* Chroma from windowed FFTs, correlated against major/minor
+     key profiles. An estimate from signal energy — labelled. */
+  try {
+    var sr = buffer.sampleRate;
+    var ch0 = buffer.getChannelData(0);
+    var ch1 = buffer.numberOfChannels > 1 ?
+      buffer.getChannelData(1) : ch0;
+    var N = 4096;
+    var chroma = new Float64Array(12);
+    var maxStart = Math.min(ch0.length - N, sr * 90);
+    if (maxStart <= 0) return null;
+    var windows = 24;
+    var re = new Float64Array(N), im = new Float64Array(N);
+    for (var w = 0; w < windows; w++){
+      var start = Math.floor(w * maxStart / windows);
+      for (var n = 0; n < N; n++){
+        var hann = 0.5 - 0.5 * Math.cos(2 * Math.PI * n / (N - 1));
+        re[n] = ((ch0[start + n] + ch1[start + n]) / 2) * hann;
+        im[n] = 0;
+      }
+      FenrirDSP.fft(re, im);
+      for (var bin = 2; bin < N / 2; bin++){
+        var freq = bin * sr / N;
+        if (freq < 55 || freq > 2100) continue;
+        var mag = re[bin] * re[bin] + im[bin] * im[bin];
+        var midi = 69 + 12 * Math.log2(freq / 440);
+        var pc = ((Math.round(midi) % 12) + 12) % 12;
+        chroma[pc] += mag;
+      }
+    }
+    var total = 0;
+    for (var i = 0; i < 12; i++) total += chroma[i];
+    if (total <= 0) return null;
+    for (i = 0; i < 12; i++) chroma[i] /= total;
+    var major = [6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88];
+    var minor = [6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
+    var names = ["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+    var best = null, second = -Infinity;
+    for (var root = 0; root < 12; root++){
+      [["major", major], ["minor", minor]].forEach(function(spec){
+        var score = 0;
+        for (var k = 0; k < 12; k++)
+          score += chroma[(root + k) % 12] * spec[1][k];
+        if (!best || score > best.score){
+          second = best ? best.score : second;
+          best = {label:names[root] + " " + spec[0], score:score};
+        } else if (score > second) second = score;
+      });
+    }
+    var margin = best.score - second;
+    return {label:best.label,
+      confidence:margin > 0.35 ? "moderate" : "low"};
+  } catch (e) { return null; }
+}
+function reverseAnalyse(buffer, name){
+  var sr = buffer.sampleRate;
+  var ch0 = buffer.getChannelData(0);
+  var ch1 = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : ch0;
+  var maxLen = Math.min(ch0.length, sr * 180);
+  var start = Math.max(0, Math.floor((ch0.length - maxLen) * 0.1));
+  var L = ch0.slice(start, start + maxLen);
+  var R = ch1.slice(start, start + maxLen);
+  var an = FenrirDSP.analyze({L:L, R:R, sr:sr});
+  var bpm = (typeof estimateBpm === "function") ? estimateBpm(buffer) : 0;
+  var key = reverseKeyEstimate(buffer);
+  var region = {};
+  an.regions.forEach(function(r){ region[r.name] = r.share; });
+  var sub = region["Sub / weight"] || 0;
+  var low = region["Low"] || 0;
+  var body = region["Body"] || 0;
+  var presence = region["Presence"] || 0;
+  var air = region["Air"] || 0;
+  var brightScore = presence + air * 1.6;
+  var width = an.sideRatio;
+  var energy = Math.max(1, Math.min(10, Math.round(
+    5 + (an.lufs + 14) * 0.28 + (bpm ? (bpm - 105) * 0.02 : 0) +
+    (10 - an.crestDb) * 0.12)));
+  /* Genre family: a labelled guess from tempo + band balance. */
+  var families = [
+    {label:"Electronic / dance", genre:"House", mood:"Euphoric",
+     score:(bpm >= 118 && bpm <= 140 ? 3 : 0) + (sub > 16 ? 2 : 0) +
+       (an.crestDb < 9 ? 1.5 : 0)},
+    {label:"Rock / metal", genre:"Alt rock", mood:"Defiant",
+     score:(presence > 9 ? 2 : 0) + (an.lufs > -11 ? 1.5 : 0) +
+       (bpm > 130 ? 1.5 : 0) + (body > 18 ? 1 : 0)},
+    {label:"Ambient / cinematic", genre:"Ambient", mood:"Dreamy",
+     score:(an.crestDb > 14 ? 2.5 : 0) + (bpm && bpm < 90 ? 1.5 : 0) +
+       (an.lufs < -16 ? 2 : 0)},
+    {label:"Folk / acoustic", genre:"Acoustic folk", mood:"Tender",
+     score:(sub < 8 ? 2 : 0) + (body > 20 ? 1.5 : 0) +
+       (an.crestDb > 11 ? 1.5 : 0)},
+    {label:"Hip-hop / bass-led", genre:"Boom bap", mood:"Brooding",
+     score:(sub > 20 ? 3 : 0) + (bpm >= 72 && bpm <= 105 ? 2 : 0)},
+    {label:"Jazz / blues", genre:"Noir jazz", mood:"Melancholy",
+     score:(low > 18 ? 1.5 : 0) + (an.crestDb > 13 ? 2 : 0) +
+       (air < 2 ? 1.5 : 0)},
+    {label:"Pop", genre:"Synth-pop", mood:"Sunny",
+     score:(brightScore > 12 ? 2 : 0) + (bpm >= 98 && bpm <= 128 ? 2 : 0) +
+       (an.lufs > -12 ? 1 : 0)}
+  ].sort(function(a, b){ return b.score - a.score; });
+  var family = families[0];
+  var tempo = bpm ? Math.max(50, Math.min(180, Math.round(bpm))) : null;
+  var brightness = brightScore > 13 ? "bright, sparkling top end" :
+    brightScore > 8 ? "clear presence with gentle air" :
+    "warm, rolled-off top end";
+  var widthWords = width > 0.32 ? "very wide stereo field" :
+    width > 0.2 ? "wide stereo mix" :
+    width > 0.1 ? "moderate stereo spread" :
+    "narrow, centre-focused mix";
+  var dynamics = an.crestDb > 15 ? "wide-open dynamics, verses breathe" :
+    an.crestDb > 11 ? "healthy dynamics with room to lift" :
+    an.crestDb > 8 ? "punchy, controlled dynamics" :
+    "dense and loud, dynamics squeezed flat";
+  var lowWords = sub > 20 ? "deep sub weight you feel in the chest" :
+    sub + low > 34 ? "full, warm low end" :
+    sub < 7 ? "lean low end, midrange-led" : "balanced low end";
+  var durSecTotal = Math.round(buffer.duration / 15) * 15;
+  durSecTotal = Math.max(120, Math.min(300, durSecTotal));
+  var durPhrase = (typeof durationPhrase === "function") ?
+    durationPhrase(Math.floor(durSecTotal / 60), durSecTotal % 60) :
+    "duration about " + Math.floor(durSecTotal / 60) + " minutes";
+  var genreKey = findGenreKey(family.genre);
+  var moodKey = findMoodKey(family.mood);
+  var moodDesc = moodKey ? MOODS[moodKey].desc : family.mood.toLowerCase();
+  var prompt = durPhrase + ", " + family.genre.toLowerCase() + ", " +
+    moodDesc + (tempo ? ", " + tempo + " BPM" : "") +
+    (key ? " in " + key.label.replace("♯", "#").replace("♭", "b") : "") +
+    ", " + lowWords + ", " + brightness + ", " + widthWords +
+    ", dynamics that feel like " + dynamics +
+    ", energy " + energy + " of 10. Your own take on this territory — " +
+    "same weather, your signature.";
+  return {name:name, duration:buffer.duration, analysis:an, bpm:bpm,
+    tempo:tempo, key:key, family:family, genreKey:genreKey,
+    moodKey:moodKey, energy:energy, prompt:prompt,
+    flavour:lowWords + ", " + brightness + ", " + widthWords,
+    brightness:brightness, widthWords:widthWords, dynamics:dynamics,
+    lowWords:lowWords};
+}
+function reverseSyntheticBuffer(){
+  var ctx = suiteAudio();
+  if (!ctx) return null;
+  var sr = ctx.sampleRate, seconds = 10;
+  var buffer = ctx.createBuffer(2, sr * seconds, sr);
+  var bpm = 120, beat = 60 / bpm;
+  for (var ch = 0; ch < 2; ch++){
+    var data = buffer.getChannelData(ch);
+    for (var i = 0; i < data.length; i++){
+      var t = i / sr;
+      var beatPhase = (t % beat) / beat;
+      var kick = Math.sin(2 * Math.PI * (55 + 60 *
+        Math.exp(-beatPhase * 18)) * t) *
+        Math.exp(-beatPhase * 9) * 0.85;
+      var bass = Math.sin(2 * Math.PI * 110 * t) * 0.22 *
+        (0.6 + 0.4 * Math.sin(2 * Math.PI * t / (beat * 4)));
+      var chord = (Math.sin(2 * Math.PI * 220 * t) +
+        Math.sin(2 * Math.PI * 261.63 * t) +
+        Math.sin(2 * Math.PI * 329.63 * t)) * 0.07;
+      var hatPhase = ((t + beat / 2) % beat) / beat;
+      var hat = (Math.random() * 2 - 1) *
+        Math.exp(-hatPhase * 40) * 0.12;
+      data[i] = Math.max(-0.95, Math.min(0.95,
+        kick + bass + chord + hat)) * (ch ? 0.96 : 1);
+    }
+  }
+  return buffer;
+}
+function buildReverse(){
+  var st = suiteState.reverse;
+  var intro = sheet("Read a track's DNA — estimates, honestly labelled",
+    "Drop in any audio file. On this device only, the studio measures " +
+    "band energy, dynamics, loudness, stereo width and brightness, " +
+    "estimates tempo and key, then drafts a style prompt in Fenrir's " +
+    "format. It does not identify songs or artists — it reads signal, " +
+    "not identity. Your take on the territory, your signature.");
+  intro.appendChild(h("p", "suite-teach",
+    "Why estimates: a spectrum can tell you a track is bright, wide " +
+    "and dense at about 120 BPM. It cannot tell you who made it, and " +
+    "this room never pretends otherwise. Genre family is a labelled " +
+    "guess — argue with it, then set the builder your way."));
+  sceneBody.appendChild(intro);
+
+  var loadSheet = sheet("The track", null);
+  loadSheet.style.marginTop = "16px";
+  var status = h("p", "suite-note", st.status ||
+    "No track loaded yet. MP3, WAV, M4A, OGG or FLAC — decoded here, " +
+    "never uploaded.");
+  status.setAttribute("role", "status");
+  var fileLabel = h("label", "suite-file");
+  fileLabel.appendChild(h("span", null, "Choose an audio file"));
+  var fileInput = h("input");
+  fileInput.type = "file";
+  fileInput.accept = "audio/*,.mp3,.wav,.m4a,.ogg,.flac";
+  fileInput.setAttribute("aria-label", "Choose an audio file to analyse");
+  fileLabel.appendChild(fileInput);
+  loadSheet.appendChild(fileLabel);
+  var loadActions = h("div", "suite-actions");
+  var synthBtn = btn("btn-ghost", "No file handy? Synthetic test track",
+    function(){
+      var buffer = reverseSyntheticBuffer();
+      if (!buffer){
+        status.textContent = "WebAudio isn't available in this browser.";
+        return;
+      }
+      runAnalysis(buffer, "Synthetic test track (120 BPM, A minor-ish)");
+    });
+  var playBtn = btn("btn-ghost", "▶ Preview", function(){
+    if (!st.buffer) return;
+    if (st.playing){ reverseStopPreview(); return; }
+    var ctx = suiteAudio();
+    if (!ctx) return;
+    var source = ctx.createBufferSource();
+    source.buffer = st.buffer;
+    source.connect(suiteMaster);
+    source.onended = function(){
+      if (st.source === source) reverseStopPreview();
+    };
+    st.source = source;
+    st.playing = true;
+    window.__lumaAudioBusy = true;   /* Luma never talks over it */
+    source.start(0, st.offset % st.buffer.duration);
+    st.startedAt = ctx.currentTime;
+    refreshPlay();
+  });
+  playBtn.disabled = !st.buffer;
+  loadActions.appendChild(synthBtn);
+  loadActions.appendChild(playBtn);
+  loadSheet.appendChild(loadActions);
+  loadSheet.appendChild(status);
+  sceneBody.appendChild(loadSheet);
+
+  var resultWrap = h("div");
+  resultWrap.style.marginTop = "16px";
+  sceneBody.appendChild(resultWrap);
+
+  function refreshPlay(){
+    playBtn.textContent = st.playing ? "⏸ Stop preview" : "▶ Preview";
+    playBtn.disabled = !st.buffer;
+    playBtn.classList.toggle("playing", st.playing);
+  }
+  st.ui = {refresh:refreshPlay};
+  refreshPlay();
+
+  function runAnalysis(buffer, name){
+    reverseStopPreview();
+    st.buffer = buffer; st.name = name; st.offset = 0;
+    st.status = "Listening to " + name + "… measuring bands, dynamics, " +
+      "width and pulse.";
+    status.textContent = st.status;
+    refreshPlay();
+    setTimeout(function(){
+      try {
+        st.result = reverseAnalyse(buffer, name);
+        st.status = "Read complete. Estimates labelled — argue with " +
+          "the genre guess, keep what rings true.";
+      } catch (e) {
+        st.result = null;
+        st.status = "That file couldn't be analysed. Try another " +
+          "format — WAV and MP3 are the safest.";
+      }
+      status.textContent = st.status;
+      renderResult();
+      if (st.result){
+        celebrate(loadSheet, 10);
+        sayClip("reverse_done", true);
+      }
+    }, 60);
+  }
+  fileInput.addEventListener("change", function(){
+    var file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    var ctx = suiteAudio();
+    if (!ctx){
+      status.textContent = "WebAudio isn't available in this browser.";
+      return;
+    }
+    status.textContent = "Decoding " + file.name + " on this device…";
+    file.arrayBuffer().then(function(ab){
+      return ctx.decodeAudioData(ab.slice(0));
+    }).then(function(buffer){
+      runAnalysis(buffer, file.name);
+    }).catch(function(){
+      st.status = "Couldn't decode that file. Try MP3, WAV, M4A, OGG " +
+        "or FLAC.";
+      status.textContent = st.status;
+      sayClip("error1", true);
+    });
+  });
+
+  function renderResult(){
+    resultWrap.innerHTML = "";
+    var r = st.result;
+    if (!r){
+      resultWrap.appendChild(sheet("Nothing read yet",
+        "Load a track (or the synthetic test track) and the measured " +
+        "readout, drafted prompt and suggested builder settings " +
+        "appear here."));
+      return;
+    }
+    var an = r.analysis;
+    var readSheet = sheet("What the signal says",
+      r.name + " · " + Math.floor(r.duration / 60) + ":" +
+      String(Math.floor(r.duration % 60)).padStart(2, "0") +
+      " · measured on-device, nothing uploaded");
+    var stats = h("div", "rev-stats");
+    [["Loudness", an.lufs.toFixed(1) + " LUFS"],
+     ["Crest / dynamics", an.crestDb.toFixed(1) + " dB"],
+     ["Loudness range", an.lra.toFixed(1) + " LU"],
+     ["Stereo width", Math.round(an.sideRatio * 100) + "% side energy"],
+     ["Tempo (estimate)", r.tempo ? "≈ " + r.tempo + " BPM" :
+       "no steady pulse found"],
+     ["Key (estimate)", r.key ?
+       r.key.label + " · " + r.key.confidence + " confidence" :
+       "not confident enough to name"],
+     ["Energy (derived)", r.energy + " of 10"],
+     ["Genre family (guess)", r.family.label]
+    ].forEach(function(spec){
+      var cell = h("div", "rev-stat");
+      cell.appendChild(h("small", null, spec[0]));
+      cell.appendChild(h("b", null, spec[1]));
+      stats.appendChild(cell);
+    });
+    readSheet.appendChild(stats);
+    var bars = h("div", "band-bars");
+    bars.setAttribute("aria-label", "Band energy shares");
+    an.regions.forEach(function(region){
+      var row = h("div", "band-row");
+      row.appendChild(h("span", null, region.name));
+      var track = h("div", "band-track");
+      var fill = h("i");
+      fill.style.width = Math.min(100, region.share * 2.4) + "%";
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(h("output", null, region.share.toFixed(0) + "%"));
+      bars.appendChild(row);
+    });
+    readSheet.appendChild(bars);
+    readSheet.appendChild(h("p", "suite-note",
+      "In words: " + r.lowWords + "; " + r.brightness + "; " +
+      r.widthWords + "; " + r.dynamics + "."));
+    resultWrap.appendChild(readSheet);
+
+    var promptSheet = sheet("Drafted style prompt",
+      "Fenrir's format, from the measurements. Edit freely — it's a " +
+      "starting point in the same territory, not a copy of anyone.");
+    promptSheet.style.marginTop = "16px";
+    var block = suiteBlock("Style prompt (draft)", null, r.prompt, 5,
+      "Copy prompt", "copy");
+    promptSheet.appendChild(block);
+    var suggest = h("p", "suite-note",
+      "Suggested builder settings: " +
+      (r.genreKey ? GENRES[r.genreKey].label : r.family.genre) +
+      " (genre guess), " +
+      (r.moodKey ? MOODS[r.moodKey].label + " mood" : r.family.mood) +
+      (r.tempo ? ", ≈" + r.tempo + " BPM" : "") +
+      ", energy " + r.energy + " of 10. The measured flavour rides " +
+      "into Style; your title, theme and lyrics stay untouched.");
+    promptSheet.appendChild(suggest);
+    var sendStatus = h("p", "suite-note", "");
+    sendStatus.setAttribute("role", "status");
+    var actions = h("div", "suite-actions");
+    var sendBtn = btn("btn-blue", "Send to builder →", function(){
+      if (typeof state === "undefined"){
+        sendStatus.textContent = "The builder isn't reachable from here.";
+        return;
+      }
+      if (r.genreKey) state.genre = r.genreKey;
+      if (r.moodKey) state.mood = r.moodKey;
+      state.preset = -1;
+      if (r.tempo) $("tempo").value = r.tempo;
+      $("energy").value = r.energy;
+      window.__fenrirBlend = {
+        phrase:"measured flavour: " + r.flavour,
+        genreKey:state.genre, moodKey:state.mood
+      };
+      refreshBuilderFromSuite();
+      sendStatus.textContent = "Sent: " + GENRES[state.genre].label +
+        ", " + MOODS[state.mood].label + " mood" +
+        (r.tempo ? ", " + r.tempo + " BPM" : "") + ", energy " +
+        r.energy + ". Style now carries the measured flavour. " +
+        "Make it yours from there.";
+      celebrate(sendBtn, 12);
+      sayClip("reverse_done", true);
+    });
+    var pasteBtn = btn("btn-pink", "Send & see the prompt", function(){
+      sendBtn.click();
+      openScene("output");
+    });
+    actions.appendChild(sendBtn); actions.appendChild(pasteBtn);
+    promptSheet.appendChild(actions);
+    promptSheet.appendChild(sendStatus);
+    resultWrap.appendChild(promptSheet);
+  }
+  renderResult();
+
+  footPrimary("Mastering desk →", function(){ openScene("master"); });
+  footGhost("Descriptor Labs", function(){ openScene("labs"); });
+  footGhost("Suite map", function(){ openScene("suite"); });
+}
+/* Leaving any room stops the preview too. */
+var cleanupBeforeReverse = cleanupSuiteAudio;
+cleanupSuiteAudio = function(){
+  reverseStopPreview();
+  if (suiteState.reverse) suiteState.reverse.ui = null;
+  cleanupBeforeReverse();
+};
+window.__lumaWave4 = {
+  labGenerate:function(){ return labGenerate(suiteState.lab, true); },
+  storyGenerate:function(){ return storyGenerate(suiteState.story); },
+  reverseAnalyse:reverseAnalyse,
+  reverseSynthetic:reverseSyntheticBuffer,
+  state:{lab:suiteState.lab, story:suiteState.story,
+    reverse:suiteState.reverse}
+};
+
 var BUILDERS = {
   cast:buildCast, write:buildWrite, output:buildOutput, ab:buildAB,
   shelf:buildShelf, lessons:buildLessons, master:buildMaster,
@@ -14833,7 +16037,8 @@ var BUILDERS = {
   slider:buildSlider, text:buildText, suite:buildSuiteMap,
   lyric:buildLyric, cover:buildCover, release:buildRelease,
   chord:buildChord, practice:buildPractice, structure:buildStructure,
-  dj:buildDj, recorder:buildRecorder, mixer:buildMixer
+  dj:buildDj, recorder:buildRecorder, mixer:buildMixer,
+  labs:buildLabs, story:buildStoryboard, reverse:buildReverse
 };
 
 /* ---------- scene particles (capped, paused offscreen) ---------- */
@@ -14966,6 +16171,9 @@ function roomLaunch(title, sub, glyph, sceneId, opts){
     dock.appendChild(roomLaunch("Influence Mixer", "Blend your own sound", "✦", "mixer"));
     dock.appendChild(roomLaunch("DJ Deck", "Two decks & crossfader", "♬", "dj"));
     dock.appendChild(roomLaunch("Multitrack Recorder", "Layer yourself, mix to WAV", "♪", "recorder"));
+    dock.appendChild(roomLaunch("Descriptor Labs", "Feeling → sensory words", "♬", "labs"));
+    dock.appendChild(roomLaunch("Storyboard Studio", "8 shots, paste-ready", "✎", "story"));
+    dock.appendChild(roomLaunch("Track-to-Prompt", "Read a track's DNA", "♪", "reverse"));
     dock.appendChild(roomLaunch("Suite map", "Every room in the studio", "♫", "suite"));
     presets.parentNode.insertBefore(dock, presets);
   }

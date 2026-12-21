@@ -107,12 +107,46 @@ python3 build_complete.py
 This verifies the v6 markers in the complete file and rebuilds
 `suno_toolkit.pyz`, the single-file runnable package.
 
+## The full music suite
+
+Beyond the prompt builder and mastering studio, the app now includes
+Luma-guided rooms for the whole creator workflow, all on-device:
+
+- **Lyric Lab** — syllable counts, rhyme schemes, chorus consistency,
+  hook and singability checks before you spend a generation.
+- **Chord & Key Studio** — modes, diatonic palettes, progression
+  presets with playback, transpose, capo, and Suno-ready outputs
+  (a strong hint for Suno, never a guarantee).
+- **Structure Map** — your song's sections as a timeline with an
+  energy curve and alternative maps.
+- **Cover Studio** — art prompts per image generator plus a canvas
+  finisher with typography, safe zones, and 3000×3000 export.
+- **Release Kit** — TikTok/YouTube copy with platform limits,
+  distributor metadata, AI-disclosure checklist, release planner.
+- **Practice Room** — metronome, tap tempo, reference tones, mic
+  tuner (audio never leaves the device), vocal warmups.
+- **Influence Mixer** — blend up to three genres, moods, and accent
+  packs with influence sliders into your own sound. No artist-clone
+  prompting, by design: your influences, your flavour.
+- **Descriptor Labs** — describe a feeling or set the axes, get
+  mood/energy/vibe/beat/voice word sets that drop into your build.
+- **Storyboard Studio** — eight shots from your song's sections,
+  paste-ready image and video prompts with camera detail.
+- **Track-to-Prompt** — upload a track, get a style prompt drafted
+  from measured bands, dynamics, tempo and key estimates (labelled).
+- **DJ Deck** — two decks from your own files, crossfader, filter,
+  3-band EQ, BPM estimate and beatmatch, all on-device.
+- **Multitrack Recorder** — record and overdub parts in the browser,
+  mix down to WAV. Audio never leaves the device.
+
 ## Make it your own
 
 Fork this repo and enable GitHub Pages (Settings → Pages → deploy from
 `main`, `/docs` folder) and you have your own copy of the studio at
 `https://<your-username>.github.io/suno-prompt-toolkit/app/` — prompt
-builder, teaching layer, and mastering studio included. Everything runs
+builder, teaching layer, mastering studio, and suite rooms included.
+Note the Luma voice clips and artwork are carved out of the MIT
+licence (see `AUDIO-LICENSE.md`) — replace them in a fork. Everything runs
 in the visitor's browser: no server, no account, no uploads, and no
 keys or credentials anywhere in the code, so a fork exposes nothing of
 yours or theirs. Saved builds and never-repeat memory live in each
