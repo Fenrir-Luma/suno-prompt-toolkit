@@ -1,7 +1,7 @@
 /* Cyberwolf Fenrir — Suno Prompt Studio service worker.
    Caches the studio shell so it opens offline after the first visit.
    Bump CACHE when the shell changes so visitors pick up the new build. */
-var CACHE = "fenrir-studio-v11";
+var CACHE = "fenrir-studio-v12";
 var SHELL = [
   "./",
   "./index.html",

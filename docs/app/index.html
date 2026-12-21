@@ -1377,7 +1377,7 @@
             <span aria-hidden="true">♪</span>
             <span data-sound-label>Studio sound: on</span>
           </button>
-          <p class="voice-note"><b>Tap anything and I’ll talk you through it.</b> My voice uses your device’s speech — quality varies by device. Prefer quiet? Switch me off; the words stay in my bubble either way.</p>
+          <p class="voice-note"><b>Tap anything and I’ll talk you through it.</b> That’s Luma’s voice, recorded for this studio. Prefer quiet? Switch me off; the words stay in my bubble either way.</p>
         </div>
         <div class="hero-actions">
           <a class="start" href="#build">Start building <span class="arrow" aria-hidden="true">↓</span></a>
@@ -7109,8 +7109,8 @@ paintGuideVisibility();
    IMMERSION PASS — Luma's voice, synthesized sound design,
    and the animation system. Pure presentation layer: it
    listens to the studio, never changes engine behaviour.
-   Voice uses the device's speech synthesis; quality varies
-   by device, and the text bubble always carries the words.
+   Luma's voice is pre-recorded clips (assets/voice/*.mp3),
+   one short line per event; the text bubble carries the words.
    ============================================================ */
 (function(){
 "use strict";
@@ -7127,7 +7127,6 @@ var armed = false;           /* no speech/sound before a user gesture */
 var greeted = false;
 var speaking = false;
 var lastSpokeAt = 0;
-var pendingLine = null;      /* latest line waiting its turn */
 var coalesceTimer = null;
 var candidate = null;        /* line being coalesced this tick */
 var poolIndex = {};
@@ -7138,131 +7137,188 @@ function pickLine(key, pool){
   return pool[i % pool.length];
 }
 
-/* ---------------- voice selection ---------------- */
-var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
-var chosenVoice = null;
-var FEMALE_HINTS = ["zira","samantha","aria","jenny","michelle","karen","moira",
-  "fiona","tessa","veena","female","google uk english female","microsoft aria",
-  "microsoft jenny","microsoft michelle","siri","catherine","allison","ava",
-  "susan","helena","luciana","paulina"];
-var MALE_HINTS = ["david","daniel","alex","fred","thomas","george","male",
-  "microsoft david","google us english"];
-function scoreVoice(v){
-  var name = (v.name || "").toLowerCase();
-  var lang = (v.lang || "").toLowerCase();
-  var score = 0;
-  if (lang.indexOf("en") === 0) score += 40;
-  if (lang === "en-us" || lang === "en-gb" || lang === "en-ca") score += 8;
-  FEMALE_HINTS.forEach(function(h){ if (name.indexOf(h) !== -1) score += 30; });
-  MALE_HINTS.forEach(function(h){
-    if (name.indexOf(h) !== -1 && name.indexOf("female") === -1) score -= 35;
-  });
-  if (v.default) score += 4;
-  if (/natural|neural|premium|enhanced/.test(name)) score += 10;
-  return score;
-}
-function chooseVoice(){
-  if (!synth) return;
-  var voices = [];
-  try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
-  if (!voices.length) return;
-  chosenVoice = voices.slice().sort(function(a,b){
-    return scoreVoice(b) - scoreVoice(a);
-  })[0] || null;
-}
-if (synth){
-  chooseVoice();
-  if (typeof synth.addEventListener === "function"){
-    synth.addEventListener("voiceschanged", chooseVoice);
-  } else {
-    synth.onvoiceschanged = chooseVoice;
-  }
-}
+/* ---------------- Luma's recorded voice ----------------
+   41 short clips recorded for this studio, one per event.
+   A single Audio element is reused; lines never overlap —
+   priority lines interrupt, others queue briefly or drop.
+   Unmapped dynamic text stays text-only in the bubble;
+   the device robot voice is never the default experience. */
+var CLIP_TEXT = {
+  greet1:"Hey, I'm Luma. Fenrir built this studio, and I'll walk you through it.",
+  greet2:"Welcome in. Pick a sound, and we'll make it paste-ready together.",
+  pick1:"Ooh, good pick.", pick2:"Nice. That one's got teeth.",
+  pick3:"Love it. Keep going.", pick4:"Solid choice.",
+  preset1:"Running start loaded. Make it yours.",
+  pack1:"Pack loaded. Voice, accent, the whole outfit.",
+  shuffle1:"Shuffled. Fresh flavour, same bones.",
+  shuffle2:"New roll. Never the same prompt twice on this device.",
+  shuffle3:"There we go. Hear the difference?",
+  build1:"Built. Style, Exclude, Lyrics, all checked.",
+  build2:"That's your prompt. Ready for Suno.",
+  checker_good:"Checker loves it. Clean and inside the lines.",
+  checker_ok:"Checker says workable. A tweak could sharpen it.",
+  checker_warn:"Checker flagged something. Worth a look before you paste.",
+  copy1:"Copied. Go make some noise.",
+  copy2:"On your clipboard. Suno's waiting.",
+  save1:"Saved to your shelf.",
+  share1:"Share link copied. Send it to your people.",
+  ab1:"Two variants, one variable changed. That's how you learn.",
+  master_enter:"The mastering desk. Bring me the finished track.",
+  master_file:"Got it. Let me listen to what Suno gave you.",
+  master_scan:"Scan done. I can see what needs repair.",
+  master_done:"Mastered. Loud enough, honest, and still breathing.",
+  master_download:"Yours. Go release it.",
+  tip1:"Tip: duration leads the Style field. Suno listens to the first instruction.",
+  tip2:"Tip: exclusions live in their own field. Negatives in Style backfire.",
+  tip3:"Tip: shuffle changes flavour, never your lyrics.",
+  tip4:"Tip: accents hold when competing accents are excluded.",
+  spark1:"Today's spark is loaded. Try it, it's a fun one.",
+  library1:"One hundred to choose from. Take your time.",
+  exclude1:"Kept out. The track breathes better without it.",
+  tempo1:"Tempo set. Feel that pulse.",
+  voice_pick:"Voice locked in.",
+  lyrics1:"Your words, word for word. I never touch those.",
+  celebrate1:"Yes! That's the one.",
+  celebrate2:"Haha, listen to that. Beautiful.",
+  return1:"Back again? The studio missed you.",
+  guide_next:"Next step's right here. Follow me.",
+  error1:"Hmm, that didn't work. Try again, I'm right here."
+};
+var CLIP_GROUPS = {
+  greet:["greet1","greet2"], pick:["pick1","pick2","pick3","pick4"],
+  shuffle:["shuffle1","shuffle2","shuffle3"], build:["build1","build2"],
+  copy:["copy1","copy2"], tip:["tip1","tip2","tip3","tip4"],
+  celebrate:["celebrate1","celebrate2"]
+};
+var clipEl = document.createElement("audio");
+clipEl.id = "lumaVoiceClip";
+clipEl.preload = "none";
+clipEl.setAttribute("aria-hidden", "true");
+clipEl.hidden = true;
+document.body.appendChild(clipEl);
+var pendingClip = null;      /* {key, at} waiting for current line */
+var lastClipKey = "", lastClipAt = 0;
 
-/* ---------------- speaking engine ----------------
-   Short lines, never overlapping, stale lines dropped,
-   a breath between lines. Priority lines interrupt. */
+function resolveClip(key){
+  if (CLIP_GROUPS[key]) return pickLine("clip:" + key, CLIP_GROUPS[key]);
+  return CLIP_TEXT[key] ? key : null;
+}
 function setSpeakingUI(on){
   speaking = on;
   document.body.classList.toggle("luma-speaking", on);
 }
-function utter(text){
-  if (!synth || !voiceOn || !armed) return;
-  if (masterPlaying()) return; /* never talk over the track */
-  var u;
-  try { u = new SpeechSynthesisUtterance(text); }
-  catch (e) { return; }
-  if (chosenVoice) u.voice = chosenVoice;
-  u.lang = chosenVoice && chosenVoice.lang ? chosenVoice.lang : "en-US";
-  u.rate = 1.02;
-  u.pitch = 1.05;
-  u.volume = 0.95;
-  var done = false;
-  function finish(){
-    if (done) return;
-    done = true;
-    setSpeakingUI(false);
-    if (pendingLine && Date.now() - pendingLine.at < 4500){
-      var next = pendingLine;
-      pendingLine = null;
-      var wait = Math.max(0, 850 - (Date.now() - lastSpokeAt));
-      setTimeout(function(){ utter(next.text); }, wait);
-    } else {
-      pendingLine = null;
-    }
-  }
-  u.onend = finish;
-  u.onerror = finish;
-  lastSpokeAt = Date.now();
-  setSpeakingUI(true);
-  /* safety: some engines never fire onend */
-  setTimeout(finish, Math.max(2600, text.length * 130));
-  try { synth.speak(u); } catch (e) { finish(); }
+function paintBubble(text){
+  var g = $("lumaGuideText"), h = $("lumaHeroLine");
+  if (g) g.textContent = text;
+  if (h) h.textContent = text;
 }
-function speakNow(text, priority){
-  if (!synth || !voiceOn || !armed || !text) return;
-  if (masterPlaying() && !priority) return;
-  var sinceLast = Date.now() - lastSpokeAt;
-  if (speaking || (synth && synth.speaking)){
+function stopClip(){
+  pendingClip = null;
+  candidate = null;
+  try { clipEl.pause(); } catch (e) {}
+  setSpeakingUI(false);
+}
+function clipFinished(){
+  setSpeakingUI(false);
+  if (pendingClip && Date.now() - pendingClip.at < 6500 && voiceOn && armed){
+    var next = pendingClip;
+    pendingClip = null;
+    setTimeout(function(){ playClip(next.key); }, 260);
+  } else {
+    pendingClip = null;
+  }
+}
+clipEl.addEventListener("ended", clipFinished);
+clipEl.addEventListener("error", function(){ if (speaking) clipFinished(); });
+function playClip(key){
+  if (!key || !CLIP_TEXT[key]) return false;
+  paintBubble(CLIP_TEXT[key]);       /* bubble carries the same line */
+  if (!voiceOn || !soundOn || !armed) return false;
+  if (masterPlaying()) return false; /* never talk over the track */
+  lastClipKey = key;
+  lastClipAt = Date.now();
+  lastSpokeAt = lastClipAt;
+  var src = "assets/voice/" + key + ".mp3";
+  try {
+    if (clipEl.getAttribute("src") !== src) clipEl.src = src;
+    clipEl.currentTime = 0;
+    clipEl.volume = 0.95;
+    setSpeakingUI(true);
+    var pr = clipEl.play();
+    if (pr && pr.catch) pr.catch(function(){ clipFinished(); });
+  } catch (e) { clipFinished(); return false; }
+  return true;
+}
+function speakClip(key, priority){
+  if (!voiceOn || !soundOn || !armed || !key) return;
+  if (speaking){
     if (priority){
-      pendingLine = null;
-      try { synth.cancel(); } catch (e) {}
+      pendingClip = null;
+      try { clipEl.pause(); } catch (e) {}
       setSpeakingUI(false);
-      setTimeout(function(){ utter(text); }, 90);
+      setTimeout(function(){ playClip(key); }, 70);
     } else {
-      pendingLine = {text:text, at:Date.now()};
+      pendingClip = {key:key, at:Date.now()};
     }
     return;
   }
-  if (sinceLast < 850 && !priority){
-    pendingLine = {text:text, at:Date.now()};
-    setTimeout(function(){
-      if (pendingLine && pendingLine.text === text && !speaking){
-        pendingLine = null;
-        utter(text);
-      }
-    }, 850 - sinceLast);
+  playClip(key);
+}
+/* Coalesce bursts (preset = genre + mood + preset in one tick)
+   into the single most specific line. queueAfter lines (the
+   checker verdict after a build) wait their turn instead. */
+function sayClip(keyOrGroup, priority, queueAfter){
+  var key = resolveClip(keyOrGroup);
+  if (!key || !armed) return;
+  if (!priority && key === lastClipKey && Date.now() - lastClipAt < 3000) return;
+  /* the bubble carries her line even when she's muted */
+  if (!queueAfter) paintBubble(CLIP_TEXT[key]);
+  if (!voiceOn || !soundOn){
+    if (queueAfter) setTimeout(function(){ paintBubble(CLIP_TEXT[key]); }, 2600);
     return;
   }
-  utter(text);
-}
-/* Coalesce bursts (preset = genre + mood + preset lines in one
-   tick) into the single most specific line. */
-function say(text, priority){
-  if (!text) return;
+  if (queueAfter && (speaking || candidate)){
+    pendingClip = {key:key, at:Date.now()};
+    return;
+  }
   if (!candidate || priority || !candidate.priority){
-    candidate = {text:text, priority:!!priority};
+    candidate = {key:key, priority:!!priority};
   }
   clearTimeout(coalesceTimer);
   coalesceTimer = setTimeout(function(){
     var c = candidate;
     candidate = null;
-    if (c) speakNow(c.text, c.priority);
+    if (c) speakClip(c.key, c.priority);
   }, 170);
 }
+/* Legacy text lines with no recorded clip: text-only.
+   The guide bubble already carries them. */
+function say(text, priority){ return; }
 function masterPlaying(){
   var btn = $("masterPlayBtn");
   return !!(btn && /Pause/.test(btn.textContent || ""));
+}
+/* Lazy preload: common lines on first gesture, the rest on
+   idle, staggered — first paint never waits on audio, and
+   once cached the clips work offline. */
+var preloaded = {};
+function preloadClips(keys, stagger){
+  keys.forEach(function(key, i){
+    if (preloaded[key]) return;
+    preloaded[key] = true;
+    setTimeout(function(){
+      var a = new Audio();
+      a.preload = "auto";
+      a.src = "assets/voice/" + key + ".mp3";
+    }, i * (stagger || 160));
+  });
+}
+function preloadVoice(){
+  preloadClips(["greet1","greet2","return1","pick1","pick2","pick3","pick4",
+    "build1","build2","shuffle1","copy1","copy2","save1","preset1","pack1"]);
+  var rest = Object.keys(CLIP_TEXT);
+  var idle = window.requestIdleCallback || function(fn){ setTimeout(fn, 900); };
+  idle(function(){ preloadClips(rest, 220); });
 }
 
 /* ---------------- synthesized sound design ---------------- */
@@ -7363,9 +7419,7 @@ function paintToggles(){
   voiceBtns.forEach(function(btn){
     btn.setAttribute("aria-pressed", voiceOn ? "true" : "false");
     var label = btn.querySelector("[data-voice-label]");
-    if (label) label.textContent = !synth ? "Luma’s voice: unavailable here"
-      : "Luma’s voice: " + (voiceOn ? "on" : "off");
-    if (!synth) btn.disabled = true;
+    if (label) label.textContent = "Luma’s voice: " + (voiceOn ? "on" : "off");
   });
   soundBtns.forEach(function(btn){
     btn.setAttribute("aria-pressed", soundOn ? "true" : "false");
@@ -7381,17 +7435,11 @@ voiceBtns.forEach(function(btn){
     paintToggles();
     if (voiceOn){
       ensureAudio();
+      preloadVoice();
       sfx("confirm");
-      speakNow(pickLine("voiceOn", [
-        "Voice on. I’m right here with you.",
-        "There we go. Now you can hear me.",
-        "Voice on — let’s make something."
-      ]), true);
-    } else if (synth){
-      pendingLine = null;
-      candidate = null;
-      try { synth.cancel(); } catch (e) {}
-      setSpeakingUI(false);
+      sayClip("celebrate", true);
+    } else {
+      stopClip();
     }
   });
 });
@@ -7411,14 +7459,14 @@ function arm(){
   if (armed) return;
   armed = true;
   ensureAudio();
+  preloadVoice();
   setTimeout(function(){
-    if (!greeted && voiceOn && !speaking && !candidate && !pendingLine){
+    if (!greeted && voiceOn && !speaking && !candidate && !pendingClip){
       greeted = true;
-      speakNow(pickLine("greet", [
-        "Hey, I’m Luma. Let’s make something.",
-        "Hey — I’m Luma, your guide. Pick a sound.",
-        "Hi, I’m Luma. Ready when you are."
-      ]), false);
+      var shelf = ($("shelfList") || {}).textContent || "";
+      var returning = (shelf && shelf.indexOf("Nothing saved yet") === -1) ||
+        (parseInt(($("statGenerated") || {}).textContent, 10) || 0) > 1;
+      sayClip(returning ? "return1" : "greet", false);
     } else {
       greeted = true;
     }
@@ -7828,12 +7876,11 @@ function line(key, value){
   if (value != null) text = text.replace("{v}", value);
   return text;
 }
-function checkerTierLine(){
+function checkerTierClip(){
   var notes = $("notes");
   var warnings = notes ? notes.querySelectorAll(".warn").length : 0;
-  if (!warnings) return line("checkerClean");
-  return line("checkerWarn",
-    warnings + (warnings === 1 ? " thing" : " things"));
+  if (!warnings) return "checker_good";
+  return warnings <= 2 ? "checker_ok" : "checker_warn";
 }
 
 /* ---------------- wiring: decisions get a voice ---------------- */
@@ -7856,19 +7903,18 @@ function watchText(id, fn){
 watchText("genreValue", function(label){
   if (!armed) return;
   sfx("pick");
-  say(line("genre", label));
+  sayClip("pick");
 });
 watchText("moodValue", function(label){
   if (!armed) return;
   sfx("pick");
-  say(line("mood", label));
+  sayClip("pick");
 });
 ["genreLaunch", "moodLaunch", "excludeLaunch"].forEach(function(id){
   on(id, "click", function(){
     sfx("open");
     var kind = id.replace("Launch", "");
-    say(line(kind === "genre" ? "pickerGenre"
-      : kind === "mood" ? "pickerMood" : "pickerExclude"));
+    sayClip("library1");
   });
 });
 document.querySelectorAll("[data-close-picker]").forEach(function(btn){
@@ -7876,7 +7922,7 @@ document.querySelectorAll("[data-close-picker]").forEach(function(btn){
 });
 document.querySelectorAll("[data-random]").forEach(function(btn){
   btn.addEventListener("click", function(){
-    setTimeout(function(){ say(line("surprise"), true); }, 60);
+    setTimeout(function(){ sayClip("pick", true); }, 60);
   });
 });
 on("excludeClear", "click", function(){
@@ -7892,7 +7938,7 @@ document.addEventListener("click", function(e){
     chip.classList.add("just-picked");
     if (chip.classList.contains("excl")){
       sfx("confirm");
-      if (chip.getAttribute("aria-pressed") === "true") say(line("exclude"));
+      if (chip.getAttribute("aria-pressed") === "true") sayClip("exclude1");
     }
   }
   var preset = e.target.closest(".preset");
@@ -7900,34 +7946,33 @@ document.addEventListener("click", function(e){
     preset.classList.add("just-picked");
     setTimeout(function(){ preset.classList.remove("just-picked"); }, 750);
     sfx("confirm");
-    say(line("preset"), true);
+    sayClip("preset1", true);
   }
   var pack = e.target.closest(".pack");
   if (pack){
     pack.classList.add("just-picked");
     setTimeout(function(){ pack.classList.remove("just-picked"); }, 750);
     sfx("confirm");
-    say(line("pack"), true);
+    sayClip("pack1", true);
   }
 });
 on("sparkBtn", "click", function(){
   sfx("sparkle");
-  setTimeout(function(){ say(line("spark"), true); }, 80);
+  setTimeout(function(){ sayClip("spark1", true); }, 80);
 });
 
 /* casting + sliders (release only, never per tick) */
 on("voice", "change", function(){
   sfx("confirm");
-  say(line("voice", this.options[this.selectedIndex].textContent));
+  sayClip("voice_pick");
 });
 on("accent", "change", function(){
   sfx("confirm");
-  say(this.value === "none" ? line("accentNone")
-    : line("accent", this.options[this.selectedIndex].textContent));
+  sayClip("pick");
 });
 on("tempo", "change", function(){
   sfx("confirm");
-  say(line("tempo", this.value));
+  sayClip("tempo1");
 });
 on("energy", "change", function(){
   sfx("confirm");
@@ -7951,7 +7996,8 @@ function freshDraw(kind, btn){
   scramble($("statFingerprint"));
   sfx(kind === "shuffle" ? "shuffle" : "build");
   setTimeout(function(){
-    say(line(kind) + " " + checkerTierLine(), true);
+    sayClip(kind, true);
+    sayClip(checkerTierClip(), false, true);
   }, 120);
   if (kind === "build") celebrate(btn, 12);
 }
@@ -7964,66 +8010,71 @@ document.querySelectorAll("[data-copy]").forEach(function(btn){
     var names = {styleOut:"Style", excludeOut:"Exclude", lyricsOut:"Lyrics"};
     sfx("sparkle");
     celebrate(btn, 10);
-    say(line("copy", names[btn.getAttribute("data-copy")] || "Field"), true);
+    sayClip("copy", true);
   });
 });
 ["copyAllBtn", "mobileCopy"].forEach(function(id){
   on(id, "click", function(){
     sfx("sparkle");
     celebrate(this, 18);
-    say(line("copyAll"), true);
+    sayClip("copy", true);
   });
 });
 on("downloadBtn", "click", function(){
   sfx("save");
-  say(line("download"), true);
+  sayClip("celebrate", true);
 });
 on("shareLinkBtn", "click", function(){
   sfx("sparkle");
   celebrate(this, 12);
-  say(line("share"), true);
+  sayClip("share1", true);
 });
 on("saveBuildBtn", "click", function(){
   sfx("save");
   celebrate(this, 14);
-  say(line("save"), true);
+  sayClip("save1", true);
 });
 on("abBtn", "click", function(){
   sfx("shuffle");
-  setTimeout(function(){ say(line("ab"), true); }, 90);
+  setTimeout(function(){ sayClip("ab1", true); }, 90);
 });
 on("importSetupBtn", "click", function(){
   setTimeout(function(){
     var status = ($("shareStatus") || {}).textContent || "";
-    if (/loaded/i.test(status)){ sfx("confirm"); say(line("importOk"), true); }
-    else { sfx("warn"); say(line("importBad"), true); }
+    if (/loaded/i.test(status)){ sfx("confirm"); sayClip("celebrate", true); }
+    else { sfx("warn"); sayClip("error1", true); }
   }, 90);
 });
-on("exportShelfBtn", "click", function(){ sfx("save"); say(line("shelfExport"), true); });
+on("exportShelfBtn", "click", function(){ sfx("save"); sayClip("save1", true); });
 on("importShelfFile", "change", function(){
   setTimeout(function(){
     var status = ($("shelfStatus") || {}).textContent || "";
-    if (/import/i.test(status)){ sfx("confirm"); say(line("shelfImport"), true); }
+    if (/import/i.test(status)){ sfx("confirm"); sayClip("celebrate", true); }
   }, 350);
 });
-on("submitPresetBtn", "click", function(){ sfx("sparkle"); say(line("submit"), true); });
-on("feedbackBtn", "click", function(){ sfx("sparkle"); say(line("feedback"), true); });
+on("submitPresetBtn", "click", function(){ sfx("sparkle"); sayClip("copy", true); });
+on("feedbackBtn", "click", function(){ sfx("sparkle"); sayClip("copy", true); });
+
+on("userLyrics", "paste", function(){
+  var el = this;
+  setTimeout(function(){
+    if (el.value.trim()) sayClip("lyrics1");
+  }, 60);
+});
 
 /* guide + journey */
-on("lumaTip", "click", function(){ sfx("open"); say(line("tip")); });
-on("lumaNext", "click", function(){ sfx("open"); say(line("next")); });
+on("lumaTip", "click", function(){ sfx("open"); sayClip("tip"); });
+on("lumaNext", "click", function(){ sfx("open"); sayClip("guide_next"); });
 on("lumaMinimize", "click", function(){ sfx("close"); });
 on("lumaReopen", "click", function(){
   sfx("open");
-  say("Back with you. Where were we?", true);
+  sayClip("return1", true);
 });
 document.querySelectorAll("[data-journey]").forEach(function(a){
   a.addEventListener("click", function(){
     sfx("open");
     var stage = a.getAttribute("data-journey");
-    var key = {build:"journeyBuild", output:"journeyOutput",
-      mastering:"journeyMastering", further:"journeyFurther"}[stage];
-    if (key) say(line(key));
+    sayClip(stage === "mastering" ? "master_enter" : "guide_next");
   });
 });
 /* entering mastering by scroll — once per visit to the section */
@@ -8035,7 +8086,7 @@ document.querySelectorAll("[data-journey]").forEach(function(a){
     var isIn = entries[0].isIntersecting;
     if (isIn && !inside && armed && !announced){
       announced = true;
-      say(line("masteringEnter"));
+      sayClip("master_enter");
     }
     inside = isIn;
   }, {rootMargin:"-18% 0px -55% 0px", threshold:0}).observe(el);
@@ -8045,11 +8096,11 @@ document.querySelectorAll("[data-journey]").forEach(function(a){
 on("masterFile", "change", function(){
   if (this.files && this.files.length){
     sfx("open");
-    say(line(this.files.length > 1 ? "albumLoaded" : "fileLoaded"), true);
+    sayClip("master_file", true);
   }
 });
 on("refFile", "change", function(){
-  if (this.files && this.files.length){ sfx("open"); say(line("refLoaded"), true); }
+  if (this.files && this.files.length){ sfx("open"); sayClip("master_file", true); }
 });
 on("platformPreset", "change", function(){ sfx("confirm"); say(line("platform")); });
 document.querySelectorAll("[data-intensity]").forEach(function(btn){
@@ -8062,17 +8113,13 @@ on("rerenderBtn", "click", function(){ sfx("open"); say(line("rerender"), true);
 on("assistantBtn", "click", function(){ sfx("open"); say(line("assistant"), true); });
 on("masterPlayBtn", "click", function(){
   /* speech/sound stay out of the way while the track plays */
-  if (synth && voiceOn){
-    try { synth.cancel(); } catch (e) {}
-    setSpeakingUI(false);
-    pendingLine = null;
-  }
+  stopClip(); /* her line yields to the track */
   setTimeout(function(){
     if (!masterPlaying()) say(line("pause"));
   }, 120);
 });
 ["dlWav24","dlWav16","dlMp3","dlFlac","dlReport"].forEach(function(id){
-  on(id, "click", function(){ sfx("save"); say(line("exportDone"), true); });
+  on(id, "click", function(){ sfx("save"); sayClip("master_download", true); });
 });
 watchText("masterStatus", function(text){
   if (!text || !armed) return;
@@ -8083,19 +8130,19 @@ watchText("masterStatus", function(text){
       document.body.classList.remove("master-complete");
     }, 1300);
     celebrate($("mastering"), 26);
-    say(line("masterDone"), true);
+    sayClip("master_done", true);
   } else if (/Could not|hit a problem|too large|silent/i.test(text)){
     sfx("warn");
-    say(line("masterError"), true);
+    sayClip("error1", true);
   } else if (/Reference loaded/.test(text)){
     sfx("confirm");
-    say(line("refLoaded"), true);
+    sayClip("master_file", true);
   }
 });
 watchText("masterFileLine", function(text){
   if (text && armed && /LUFS/.test(text)){
     sfx("confirm");
-    say(line("analysisDone"));
+    sayClip("master_scan");
   }
 });
 watchText("exportStatus", function(text){
@@ -8103,10 +8150,9 @@ watchText("exportStatus", function(text){
   if (/^Downloaded/.test(text)){
     sfx("sparkle");
     celebrate(null, 14);
-    say(line("exportDone"), true);
   } else if (/isn't available|hit a problem|pushed peaks over/i.test(text)){
     sfx("warn");
-    say(line("masterError"), true);
+    sayClip("error1", true);
   }
 });
 
@@ -8131,7 +8177,11 @@ window.__lumaImmersion = {
   get soundOn(){ return soundOn; },
   get armed(){ return armed; },
   get speaking(){ return speaking; },
-  get voiceName(){ return chosenVoice ? chosenVoice.name : null; },
+  get lastClip(){ return lastClipKey || null; },
+  clip: clipEl,
+  clipText: CLIP_TEXT,
+  playClip: function(key){ armed = true; return playClip(resolveClip(key) || key); },
+  sayClip: sayClip,
   say: say,
   sfx: sfx,
   celebrate: celebrate
